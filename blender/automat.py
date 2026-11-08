@@ -46,6 +46,7 @@ BASE_Z = (FEET, 0.112)
 BODY_Z = (0.112, 0.600)
 CROWN_Z = (0.600, 0.790)
 CROWN_ARCH = 0.085  # Höhe des Bogens oben auf der Krone
+SHADOW_FADE = (0.045, 0.06)   # Schatten läuft seitlich bzw. vorn/hinten so weit neben dem Sockel aus
 
 REEL_H = 0.132      # sichtbare Höhe einer Walze (wie .reel im alten HTML-Gerüst, im Verhältnis)
 REEL_W = 0.352
@@ -526,6 +527,57 @@ def holdout_material(name):
     return m
 
 
+def shadow_floor_material(name, x0, x1, y0, y1, fade_x, fade_y):
+    """Boden für den Schattenfänger: unter dem Sockel (x0..x1, y0..y1) voll da, nach außen weich auslaufend – nach
+    fade_x seitlich bzw. fade_y vorn und hinten ist er für die Kamera durchsichtig. So endet der Schatten nicht hart
+    am Bildrand. Für alle übrigen Strahlen bleibt der Boden ganz, das Licht auf dem Automaten ändert sich nicht."""
+    m, nt, bsdf = node_mat(name)
+    bsdf.inputs["Base Color"].default_value = (0.2, 0.2, 0.2, 1)
+    bsdf.inputs["Roughness"].default_value = 0.9
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+
+    def vmath(op, a, b=None):
+        n = nt.nodes.new("ShaderNodeVectorMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, tuple):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs["Value" if op == "LENGTH" else "Vector"]
+    # Abstand vom Rechteck unter dem Sockel, je Richtung auf die Auslaufbreite bezogen (1 = ganz ausgelaufen)
+    d = vmath("SUBTRACT", geo.outputs["Position"], ((x0 + x1) / 2, (y0 + y1) / 2, 0))
+    d = vmath("ABSOLUTE", d)
+    d = vmath("SUBTRACT", d, ((x1 - x0) / 2, (y1 - y0) / 2, 1))
+    d = vmath("MAXIMUM", d, (0, 0, 0))
+    d = vmath("MULTIPLY", d, (1 / fade_x, 1 / fade_y, 0))
+    d = vmath("LENGTH", d)
+    keep = nt.nodes.new("ShaderNodeMapRange")
+    keep.interpolation_type = "SMOOTHSTEP"
+    keep.inputs["To Min"].default_value = 1
+    keep.inputs["To Max"].default_value = 0
+    nt.links.new(d, keep.inputs["Value"])
+    # nur Kamerastrahlen sehen durch: Deckkraft = 1 − Kamerastrahl · (1 − keep)
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    gone = nt.nodes.new("ShaderNodeMath"); gone.operation = "SUBTRACT"; gone.inputs[0].default_value = 1
+    nt.links.new(keep.outputs[0], gone.inputs[1])
+    cam = nt.nodes.new("ShaderNodeMath"); cam.operation = "MULTIPLY"
+    nt.links.new(lp.outputs["Is Camera Ray"], cam.inputs[0])
+    nt.links.new(gone.outputs[0], cam.inputs[1])
+    opaque = nt.nodes.new("ShaderNodeMath"); opaque.operation = "SUBTRACT"; opaque.inputs[0].default_value = 1
+    nt.links.new(cam.outputs[0], opaque.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    nt.links.new(opaque.outputs[0], mix.inputs["Fac"])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(bsdf.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
 def materials():
     M = {}
     M["brass"] = metal("Messing", (0.93, 0.70, 0.34), rough=0.14, rough_var=0.10)
@@ -549,7 +601,9 @@ def materials():
     M["holdout"] = holdout_material("Walze (Holdout)")
     M["reel_white"] = principled("Walze weiß", **{"Base Color": (0.8, 0.8, 0.8, 1), "Roughness": 0.55,
                                                   "Specular IOR Level": 0.3})
-    M["shadow"] = principled("Boden", **{"Base Color": (0.2, 0.2, 0.2, 1), "Roughness": 0.9})
+    # Schatten nur rund um den Sockel: so viel Boden, wie render.py (frame_points) neben und vor dem Sockel ins Bild nimmt
+    M["shadow"] = shadow_floor_material("Boden", -BASE_W / 2, BASE_W / 2, -(BASE_W - W) / 2 - 0.004, D + 0.02,
+                                        fade_x=SHADOW_FADE[0], fade_y=SHADOW_FADE[1])
     M["red_ball"] = principled("Knauf rot", **{"Base Color": (0.42, 0.012, 0.01, 1), "Roughness": 0.18,
                                                "Coat Weight": 1.0, "Coat Roughness": 0.02, "Subsurface Weight": 0.15,
                                                "Subsurface Radius": (0.02, 0.003, 0.002)})
