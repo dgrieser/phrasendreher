@@ -68,7 +68,7 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
    |---|---|---|
    | `meaning` | ähnliche Bedeutung („Nur Bahnhof verstehen“ ↔ „Auf dem Schlauch stehen“) | `server/data/partners.json` |
    | `image` | ähnliches Bild oder Wort („Auf Granit beißen“ ↔ „Ins Gras beißen“) | `server/data/partners.json` |
-   | `sound` | ähnlicher Klang oder Reim („Sinn“ ↔ „Finn“, „Schnippchen“ ↔ „Schnäppchen“) | Kölner Phonetik, beim Start berechnet |
+   | `sound` | ähnlicher Klang oder Reim („Sinn“ ↔ „Finn“, „Schnippchen“ ↔ „Schnäppchen“) | `server/data/partners.json` (Kölner Phonetik, Reime) |
    | `grammar` | gleicher Artikel vor einem Substantiv oder gemeinsames Gelenkwort („in den“, „wie“) | Mischmotor `public/dreher.js` |
 
    Die Quelle wird nach `PAIR_WEIGHTS` gewürfelt – nur unter denen, die für die Redewendung Partner haben.
@@ -79,9 +79,9 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
    Mischmotors – es kommt also immer etwas heraus.
 
 `server/data/partners.json` enthält zu jeder Redewendung eine Umschreibung ihrer Bedeutung (per LLM, von Hand
-korrigiert) und die jeweils zehn nächsten Nachbarn nach Bedeutung und nach Bild (Embeddings mit
-`Qwen3-Embedding-8B`). Erzeugt wird die Datei mit `scripts/build-partners.js` – nach jeder Änderung an der
-Liste, siehe [`AGENT.md`](AGENT.md).
+korrigiert), die jeweils zehn nächsten Nachbarn nach Bedeutung und nach Bild (Embeddings mit
+`Qwen3-Embedding-8B`) und die Klang-Partner. Erzeugt wird die Datei mit `make partners`
+(`scripts/build-partners.js`) – nach jeder Änderung an der Liste, siehe [`AGENT.md`](AGENT.md).
 
 ## Der Automat in 3D
 
@@ -143,4 +143,4 @@ mit der Handmischung des Mischmotors statt des LLM –, das Testlabor zeigt die 
 Die Zähler liegen im Speicher und gelten pro Container-Instanz.
 
 Neue Redewendungen: eine Zeile in `public/redewendungen.js` ergänzen und danach die Partnerdaten aktualisieren
-(`LLM_API_KEY=… node scripts/build-partners.js`, Details in [`AGENT.md`](AGENT.md)).
+(`LLM_API_KEY=… make partners`, Details in [`AGENT.md`](AGENT.md)).

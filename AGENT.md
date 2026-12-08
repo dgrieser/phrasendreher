@@ -9,17 +9,18 @@ der Liste müssen diese Daten nachgezogen werden:**
 1. Partnerdaten aktualisieren (braucht einen API-Key für mittwald AI Hosting):
 
    ```sh
-   LLM_API_KEY=… node scripts/build-partners.js
+   LLM_API_KEY=… make partners
    ```
 
-   Das Skript erzeugt nur für neue Einträge eine Umschreibung der Bedeutung (`meaning`), übernimmt alle
-   vorhandenen – auch von Hand korrigierte – und berechnet danach die Nachbarn (`similar`, `image`) für die
+   Das ruft `scripts/build-partners.js` auf und prüft danach mit `--check`. Das Skript erzeugt nur für neue
+   Einträge eine Umschreibung der Bedeutung (`meaning`), übernimmt alle vorhandenen – auch von Hand
+   korrigierte – und berechnet danach die Nachbarn (`similar`, `image`) und die Klang-Partner (`sound`) für die
    ganze Liste neu. Entfernte Redewendungen fallen dabei automatisch heraus. Bei einer geänderten Redewendung
    gilt der neue Wortlaut als neuer Eintrag.
 
 2. Die neuen Umschreibungen in `server/data/partners.json` prüfen. Das LLM liegt bei Ironie, Regionalismen
    und seltenen Redewendungen öfter daneben (z. B. „Reibach machen“ = großer Gewinn, nicht Verlust). Falsche
-   Umschreibungen direkt in der Datei korrigieren und das Skript erneut ausführen, damit die Nachbarn zur
+   Umschreibungen direkt in der Datei korrigieren und `make partners` erneut ausführen, damit die Nachbarn zur
    Korrektur passen.
 
 3. Prüfen, dass Liste und Daten zusammenpassen:
@@ -30,8 +31,8 @@ der Liste müssen diese Daten nachgezogen werden:**
 
 4. `public/redewendungen.js` und `server/data/partners.json` gemeinsam committen.
 
-Klang-Partner (Kölner Phonetik, Reime) und grammatische Partner (Mischmotor in `public/dreher.js`) berechnet der
-Server beim Start selbst – dafür ist nichts zu tun.
+Grammatische Partner (Mischmotor in `public/dreher.js`) berechnet der Server beim Start selbst – dafür ist
+nichts zu tun.
 
 `--all` erzeugt alle Umschreibungen neu und **überschreibt dabei alle Handkorrekturen**. Nur verwenden, wenn
 das ausdrücklich gewünscht ist.

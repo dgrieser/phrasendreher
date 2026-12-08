@@ -219,7 +219,7 @@ server.listen(PORT, () => {
     ? `LLM: ${config.settings.model} @ ${config.baseUrl} (Thinking: ${config.settings.thinking ? config.settings.effort : "aus"})`
     : "Kein LLM_API_KEY gesetzt – es dreht nur der eingebaute Mischmotor.");
   console.log(`Paare: ${Object.entries(picker.weights).map(([k, v]) => `${k} ${v}`).join(", ")}`
-    + (picker.missing ? ` – ${picker.missing} Redewendungen fehlen in server/data/partners.json (scripts/build-partners.js ausführen)` : ""));
+    + (picker.missing ? ` – ${picker.missing} Redewendungen fehlen in server/data/partners.json (make partners ausführen)` : ""));
   const show = (r) => (r ? `${r.limit} pro ${r.windowMs / 1000} s` : "aus");
   console.log(`Ratenbegrenzung: Automat ${show(limits.dreh)}, Testlabor ${show(limits.test)} (Proxy-IP: ${TRUST_PROXY ? "ja" : "nein"})`);
   if (TEST_PAGE) {
