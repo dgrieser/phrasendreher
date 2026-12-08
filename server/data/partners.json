@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T11:02:32.082Z",
+ "generated": "2026-12-08T11:26:24.362Z",
  "models": {
   "meaning": "Qwen3.8-27B-NVFP4",
   "embeddings": "Qwen3-Embedding-8B"
@@ -21,14 +21,14 @@
    ],
    "image": [
     "Aus den Augen, aus dem Sinn",
-    "Auf der faulen Haut liegen",
     "Auf der Matte stehen",
-    "Zwischen Tür und Angel",
+    "Auf der faulen Haut liegen",
     "Auf Achse sein",
+    "Zwischen Tür und Angel",
     "Mit Haut und Haaren",
     "Wie der Ochs vorm Berg stehen",
-    "Mit allen Wassern gewaschen sein",
     "Im Rampenlicht stehen",
+    "Mit allen Wassern gewaschen sein",
     "Aus dem Schneider sein"
    ],
    "sound": []
@@ -41,8 +41,8 @@
     "Das Handtuch werfen",
     "Etwas an den Nagel hängen",
     "Etwas in den Sand setzen",
-    "Im Sande verlaufen",
     "Einen Strich durch die Rechnung machen",
+    "Im Sande verlaufen",
     "Soll mich der Kuckuck holen",
     "In den Sack hauen",
     "Es ist im Eimer"
@@ -89,9 +89,9 @@
     "Jemandem auf den Schlips treten",
     "Jemanden vor die Tür setzen",
     "Jemandem Steine in den Weg legen",
-    "Etwas auf die hohe Kante legen",
     "Quitt sein",
-    "Jemandem den Wind aus den Segeln nehmen"
+    "Jemandem den Wind aus den Segeln nehmen",
+    "Etwas auf die hohe Kante legen"
    ],
    "sound": [
     "Zwischen den Zeilen lesen",
@@ -112,8 +112,8 @@
     "Eine andere Sau durchs Dorf treiben",
     "Mit allen Wassern gewaschen sein",
     "Bei jemandem auf den Busch klopfen",
-    "Neben der Spur",
-    "Über den Tellerrand schauen"
+    "Über den Tellerrand schauen",
+    "Neben der Spur"
    ],
    "image": [
     "Etwas anzetteln",
@@ -191,9 +191,9 @@
    "similar": [
     "Bis zum Hals in Arbeit stecken",
     "Etwas abklappern",
+    "Zwischen Tür und Angel",
     "Sich den Arsch aufreißen",
     "Ein Hansdampf in allen Gassen",
-    "Zwischen Tür und Angel",
     "Fleißig wie eine Biene",
     "Neben der Spur",
     "Auf dem Holzweg sein",
@@ -355,8 +355,8 @@
     "Einen Affenzirkus veranstalten",
     "Ein Affentheater aufführen",
     "Auf Teufel komm raus",
-    "Dich sticht wohl der Hafer",
-    "Fünfe gerade sein lassen"
+    "Fünfe gerade sein lassen",
+    "Dich sticht wohl der Hafer"
    ],
    "image": [
     "Den Affen für jemanden spielen",
@@ -1141,8 +1141,8 @@
   "Sich den Arsch aufreißen": {
    "meaning": "sehr hart arbeiten und viel Mühe geben",
    "similar": [
-    "Sich ins Zeug legen",
     "Sich ein Bein ausreißen",
+    "Sich ins Zeug legen",
     "Die Ärmel hochkrempeln",
     "Blut und Wasser schwitzen",
     "Dicke Bretter bohren",
@@ -1206,7 +1206,7 @@
     "Da herrscht Sodom und Gomorrha",
     "Mit dem Rücken zur Wand stehen",
     "Aus der untersten Schublade",
-    "An allen Ecken und Enden"
+    "Das ist der Gipfel"
    ],
    "image": [
     "Der Arsch auf Grundeis",
@@ -1263,8 +1263,8 @@
     "Das ist nicht mein Bier",
     "Etwas auf die leichte Schulter nehmen",
     "Kein Hahn kräht danach",
-    "Das kannst du halten wie der auf dem Dach",
     "Auf taube Ohren stoßen",
+    "Das kannst du halten wie der auf dem Dach",
     "Den Schuss nicht gehört haben"
    ],
    "image": [
@@ -1439,8 +1439,8 @@
    "meaning": "einen verborgenen Vorteil oder Trumpf bereithalten",
    "similar": [
     "Die Arschkarte haben",
-    "Genug Wasser unter dem Kiel haben",
     "Mit etwas hinter dem Berg halten",
+    "Genug Wasser unter dem Kiel haben",
     "Das hat einen Haken",
     "Das ist Trick 17",
     "Besser der Spatz in der Hand",
@@ -2117,7 +2117,7 @@
     "Mäuschen spielen",
     "Ach du grüne Neune",
     "Wie der Ochs vorm Berg stehen",
-    "Seine Schäfchen ins Trockene bringen"
+    "Die Kuh vom Eis holen"
    ],
    "sound": []
   },
@@ -2953,8 +2953,8 @@
     "Die Klappe halten",
     "Sich den Mund fusselig reden",
     "Die Schnauze voll haben",
-    "Kein Hahn kräht danach",
     "Den Hals nicht voll kriegen",
+    "Kein Hahn kräht danach",
     "Sein Herz auf der Zunge tragen",
     "Alles über einen Kamm scheren",
     "Etwas durch die Blume sagen"
@@ -3122,8 +3122,8 @@
     "Etwas liegt mir auf der Zunge",
     "Sein Herz auf der Zunge tragen",
     "Ein Strohwitwer sein",
-    "Sich ins Fäustchen lachen",
     "Das Blaue vom Himmel lügen",
+    "Sich ins Fäustchen lachen",
     "Etwas auf die leichte Schulter nehmen",
     "Jemandem in den Ohren liegen",
     "Etwas in den falschen Hals bekommen",
@@ -3447,8 +3447,8 @@
     "Wie Pilze aus dem Boden schießen",
     "Sich etwas aus dem Ärmel schütteln",
     "Etwas anzetteln",
-    "Das Rad neu erfinden",
     "Den Stein ins Rollen bringen",
+    "Das Rad neu erfinden",
     "Von der Pike auf gelernt haben",
     "Kein Stein bleibt auf dem anderen",
     "Aus dem Stegreif",
@@ -3484,8 +3484,8 @@
     "Von Tuten und Blasen keine Ahnung haben",
     "Das kommt mir spanisch vor",
     "Vor einem Rätsel stehen",
-    "Im Dunkeln tappen",
     "Nicht auf dem Schirm haben",
+    "Im Dunkeln tappen",
     "Nur Bahnhof verstehen",
     "Das ist mir Wurst"
    ],
@@ -3533,8 +3533,8 @@
     "Wie Kraut und Rüben",
     "Das ist mir Wurst",
     "Die Grätsche machen",
-    "Ins Kraut schießen",
     "Schwitzen wie ein Schwein",
+    "Ins Kraut schießen",
     "In die Pötte kommen",
     "Ein armes Schwein",
     "Ach du grüne Neune",
@@ -3561,8 +3561,8 @@
     "Das hat einen Haken",
     "Ins offene Messer laufen",
     "Wind von etwas bekommen",
-    "Da ist der Wurm drin",
     "Flöhe husten hören",
+    "Da ist der Wurm drin",
     "Zwischen den Zeilen lesen",
     "Wo Rauch ist, ist auch Feuer"
    ],
@@ -3724,8 +3724,8 @@
     "Grün hinter den Ohren sein",
     "Den Kopf in den Sand stecken",
     "Etwas in den falschen Hals bekommen",
-    "Ein Auge zudrücken",
     "Dumm wie Bohnenstroh",
+    "Ein Auge zudrücken",
     "Den Knall nicht gehört haben"
    ],
    "image": [
@@ -3776,8 +3776,8 @@
     "Fix und fertig",
     "Schmiere stehen",
     "Jemandem etwas aufs Butterbrot schmieren",
-    "Jemandem etwas ins Stammbuch schreiben",
-    "Es steht Spitz auf Knopf"
+    "Es steht Spitz auf Knopf",
+    "Etwas anzetteln"
    ],
    "sound": [
     "Zu tief ins Glas schauen",
@@ -4019,8 +4019,8 @@
     "In der Kreide stehen",
     "Die Ohren steif halten",
     "Ein Schlitzohr",
-    "Ein Strohwitwer sein",
-    "Ein alter Zopf"
+    "Ein alter Zopf",
+    "Ein Strohwitwer sein"
    ],
    "sound": [
     "Den Bach runter gehen",
@@ -4058,8 +4058,8 @@
     "Kein Schwein kann das lesen",
     "Das kommt mir spanisch vor",
     "Das übersteigt meinen Horizont",
-    "Auf der Leitung stehen",
     "Mit etwas hinter dem Berg halten",
+    "Auf der Leitung stehen",
     "Das geht auf keine Kuhhaut",
     "Nur Bahnhof verstehen",
     "Mein Name ist Hase"
@@ -4071,8 +4071,8 @@
     "Am Sankt-Nimmerleins-Tag",
     "Auf der Matte stehen",
     "In der Kreide stehen",
-    "Das A und O",
     "Sein Licht unter den Scheffel stellen",
+    "Das A und O",
     "Das Zünglein an der Waage",
     "Mit allen Wassern gewaschen sein"
    ],
@@ -4357,7 +4357,7 @@
     "Jemandem ein Kuckucksei ins Nest legen",
     "Sich nicht die Butter vom Brot nehmen lassen",
     "Jemandem in die Suppe spucken",
-    "Jemandem die Suppe versalzen"
+    "Salz in die Wunde streuen"
    ],
    "image": [
     "Jemandem Brei ums Maul schmieren",
@@ -4435,8 +4435,8 @@
     "In Sack und Asche gehen",
     "Den Hut ziehen",
     "Asche auf dein Haupt",
-    "Kleinere Brötchen backen",
     "Wie ein begossener Pudel",
+    "Kleinere Brötchen backen",
     "Jemandem den Hof machen",
     "Kein Zacken aus der Krone brechen",
     "Da geht es zu wie beim Papst im Kettenhemd",
@@ -4517,8 +4517,8 @@
     "Ein Sturm im Wasserglas",
     "Ein Dauerbrenner",
     "Das A und O",
-    "Auf der Leitung stehen",
-    "Das Blaue vom Himmel lügen"
+    "Das Blaue vom Himmel lügen",
+    "Auf der Leitung stehen"
    ],
    "sound": [
     "Den Bach runter gehen",
@@ -4576,9 +4576,9 @@
     "Ach du heilig's Blechle",
     "Das ist so sicher wie das Amen in der Kirche",
     "Da kannst du warten, bis du schwarz wirst",
-    "Du kannst mir den Hobel blasen",
-    "Etwas auf dem Buckel haben",
-    "Das ist ja die Höhe"
+    "Das ist ja die Höhe",
+    "Auf dem Schlauch stehen",
+    "Hü sagen und Hott meinen"
    ],
    "sound": [
     "Einen Gang nach Canossa machen",
@@ -4820,9 +4820,9 @@
     "Im Handumdrehen",
     "Die Ohren steif halten",
     "Eins aufs Dach bekommen",
+    "Das A und O",
     "Am Ball bleiben",
     "Der springende Punkt",
-    "Das A und O",
     "Auf die Spitze treiben"
    ],
    "sound": [
@@ -5416,8 +5416,8 @@
     "Besser der Spatz in der Hand",
     "Auf Nummer sicher gehen",
     "Alle Register ziehen",
-    "Um Kopf und Kragen",
     "Lieber den Spatz in der Hand als die Taube auf dem Dach",
+    "Um Kopf und Kragen",
     "Sich auf dünnem Eis bewegen",
     "Das ist ein schmaler Grat",
     "Sich die Pfoten verbrennen"
@@ -5672,8 +5672,8 @@
     "Tomaten auf den Augen haben",
     "Ein Auge zudrücken",
     "Die Spatzen pfeifen es von den Dächern",
-    "Um den heißen Brei herumreden",
     "Etwas durch die Blume sagen",
+    "Um den heißen Brei herumreden",
     "Da ist der Wurm drin",
     "Mit etwas hinter dem Berg halten"
    ],
@@ -5878,15 +5878,15 @@
    ],
    "image": [
     "Ein armes Schwein",
-    "Sich zum Affen machen",
     "Bekannt wie ein bunter Hund",
+    "Sich zum Affen machen",
     "Wie der Ochs vorm Berg stehen",
     "Das schwarze Schaf",
     "Den Bock zum Gärtner machen",
     "Die Hühner satteln",
     "Das Fell über die Ohren ziehen",
-    "Schimpfen wie ein Rohrspatz",
-    "Alles über einen Kamm scheren"
+    "Der Hahn im Korb sein",
+    "Schimpfen wie ein Rohrspatz"
    ],
    "sound": [
     "Den Stier bei den Hörnern packen",
@@ -6028,7 +6028,7 @@
     "Zwischen Tür und Angel",
     "Am Sankt-Nimmerleins-Tag",
     "Wie der Ochs vorm Berg stehen",
-    "Im Wolkenkuckucksheim leben",
+    "Der Hahn im Korb sein",
     "An allen Ecken und Enden"
    ],
    "sound": [
@@ -6085,8 +6085,8 @@
     "Aus den Augen, aus dem Sinn"
    ],
    "image": [
-    "Wenn alle Stricke reißen",
     "Ein Strohwitwer sein",
+    "Wenn alle Stricke reißen",
     "Der Knoten platzt",
     "Den Kopf verlieren",
     "Der Geduldsfaden reißt",
@@ -6267,8 +6267,8 @@
    "image": [
     "Die alte Leier",
     "Sein Licht unter den Scheffel stellen",
-    "Seemannsgarn",
     "Auf Gedeih und Verderb",
+    "Seemannsgarn",
     "Mit Haut und Haaren",
     "Mit dem eisernen Rechen",
     "Öl auf die Wogen gießen",
@@ -6320,9 +6320,9 @@
     "Sich nicht grün sein",
     "Das Blaue vom Himmel lügen",
     "Aus den Augen, aus dem Sinn",
-    "Bekannt wie ein bunter Hund",
     "In der Tinte sitzen",
-    "Im Rampenlicht stehen"
+    "Im Rampenlicht stehen",
+    "Bekannt wie ein bunter Hund"
    ],
    "sound": [
     "Kalte Füße bekommen",
@@ -6361,8 +6361,8 @@
    "image": [
     "Knall und Fall",
     "Auf die Pauke hauen",
-    "Alles über einen Leisten schlagen",
     "Auf den Putz hauen",
+    "Alles über einen Leisten schlagen",
     "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Kein Stein bleibt auf dem anderen",
     "Auf die Schnauze fallen",
@@ -6524,7 +6524,7 @@
     "Alles über einen Kamm scheren",
     "Ein Wolf im Schafspelz",
     "Auf der faulen Haut liegen",
-    "Ein Strohwitwer sein"
+    "Es faustdick hinter den Ohren haben"
    ],
    "sound": [
     "Auf den fahrenden Zug aufspringen",
@@ -7128,7 +7128,7 @@
     "Nicht das Gelbe vom Ei",
     "Das Wasser läuft im Mund zusammen",
     "Ins Gras beißen",
-    "Ein gefundenes Fressen"
+    "Wie die Made im Speck leben"
    ],
    "sound": [
     "Wieder auf der Matte stehen",
@@ -7408,8 +7408,8 @@
    "meaning": "schnell verschwinden, abhauen",
    "similar": [
     "Sich aus dem Staub machen",
-    "Die Grätsche machen",
     "Die Beine in die Hand nehmen",
+    "Die Grätsche machen",
     "Leine ziehen",
     "Eine Eintagsfliege",
     "Fersengeld geben",
@@ -7705,8 +7705,8 @@
     "Eine Kröte schlucken müssen",
     "Den Mund halten",
     "Die Klappe halten",
-    "Schimpfen wie ein Rohrspatz",
     "Etwas liegt mir auf der Zunge",
+    "Schimpfen wie ein Rohrspatz",
     "Wie ein Fisch auf dem Trockenen",
     "Sich den Mund verbrennen",
     "Eine Krawatte haben"
@@ -7763,11 +7763,11 @@
     "Gut Ding will Weile haben",
     "Wie Kraut und Rüben",
     "Lieber Scholli",
+    "Der Hahn im Korb sein",
     "Kauderwelsch reden",
     "Alles hat ein Ende, nur die Wurst hat zwei",
     "Viele Köche verderben den Brei",
-    "Jemandem den Marsch blasen",
-    "Hinz und Kunz"
+    "Jemandem den Marsch blasen"
    ],
    "sound": [
     "Es wurde auf die lange Bank geschoben",
@@ -7898,8 +7898,8 @@
     "Gut Ding will Weile haben",
     "Schuster, bleib bei deinen Leisten",
     "Einen Stein im Brett haben",
-    "Alles über einen Leisten schlagen",
     "Das fünfte Rad am Wagen sein",
+    "Alles über einen Leisten schlagen",
     "Das Hornberger Schießen"
    ],
    "sound": [
@@ -7939,8 +7939,8 @@
     "Brief und Siegel darauf geben",
     "Im wahrsten Sinne des Wortes",
     "Nach Strich und Faden",
-    "Ins Schwarze treffen",
     "Schwarz auf weiß",
+    "Ins Schwarze treffen",
     "Im Lot sein"
    ],
    "image": [
@@ -8161,8 +8161,8 @@
     "Der Apfel fällt nicht weit vom Stamm",
     "Über seinen Schatten springen",
     "In die Bresche springen",
-    "Einen Schlussstrich ziehen",
     "Mit der Zeit gehen",
+    "Einen Schlussstrich ziehen",
     "Etwas ausbaden müssen"
    ],
    "image": [
@@ -8255,8 +8255,8 @@
     "Der Geduldsfaden reißt",
     "Einen dicken Hals haben",
     "Das Messer in der Hose haben",
-    "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Die Wände hochgehen",
+    "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Gift und Galle spucken",
     "Sich die Haare raufen",
     "Aus der Haut fahren",
@@ -8264,8 +8264,8 @@
    ],
    "image": [
     "Von der Leber weg reden",
-    "Ins offene Messer laufen",
     "Öl auf die Wogen gießen",
+    "Ins offene Messer laufen",
     "Mit allen Wassern gewaschen sein",
     "Ins gewetzte Messer rennen",
     "Das schlägt dem Fass den Boden aus",
@@ -8396,8 +8396,8 @@
     "Krokodilstränen weinen"
    ],
    "image": [
-    "Ach du grüne Neune",
     "Der Hahn im Korb sein",
+    "Ach du grüne Neune",
     "In die Binsen gehen",
     "Auf der faulen Haut liegen",
     "Von der Schippe springen",
@@ -8421,16 +8421,16 @@
     "Perlen vor die Säue werfen",
     "Sich nicht die Butter vom Brot nehmen lassen",
     "Ein blindes Huhn findet auch mal ein Korn",
-    "Sich auf die Zunge beißen",
     "Die Katze im Sack kaufen",
+    "Sich auf die Zunge beißen",
     "Einem den Pelz waschen, ohne ihn nass zu machen",
     "Geld stinkt nicht",
     "Kein Blatt vor den Mund nehmen"
    ],
    "image": [
     "Besser der Spatz in der Hand",
-    "Gut Ding will Weile haben",
     "Der Hahn im Korb sein",
+    "Gut Ding will Weile haben",
     "Perlen vor die Säue werfen",
     "Alles über einen Kamm scheren",
     "Keinen Hund vom Ofen locken",
@@ -8555,8 +8555,8 @@
     "Das Zünglein an der Waage",
     "Auf der Matte stehen",
     "Mit Hängen und Würgen",
-    "Das A und O",
     "An den Haaren herbeigezogen",
+    "Das A und O",
     "Sein Licht unter den Scheffel stellen",
     "Aus dem Kreuz leiern",
     "Die alte Leier"
@@ -8573,8 +8573,8 @@
    "similar": [
     "Mir platzt der Kragen",
     "Die Galle läuft über",
-    "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Sich die Haare raufen",
+    "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Das geht über die Hutschnur",
     "Die Wände hochgehen",
     "Das schlägt dem Fass den Boden aus",
@@ -8733,8 +8733,8 @@
     "Auf den Wecker gehen",
     "Jemandem in den Ohren liegen",
     "Jemandem auf den Keks gehen",
-    "Jemandem läuft eine Laus über die Leber",
     "Jemandem auf den Magen schlagen",
+    "Jemandem läuft eine Laus über die Leber",
     "Jemandem auf den Schlips treten",
     "Ein Stein des Anstoßes",
     "Jemandem etwas aufs Butterbrot schmieren",
@@ -8882,9 +8882,9 @@
     "Vom Leder ziehen",
     "Zeter und Mordio schreien",
     "Mir platzt der Kragen",
-    "Das Messer in der Hose haben",
     "Rot sehen",
-    "Jemandem den Hals umdrehen"
+    "Jemandem den Hals umdrehen",
+    "Das Messer in der Hose haben"
    ],
    "image": [
     "Die Galle läuft über",
@@ -8895,8 +8895,8 @@
     "Perlen vor die Säue werfen",
     "Salz in die Wunde streuen",
     "Die Schnauze voll haben",
-    "Blut und Wasser schwitzen",
-    "Hals- und Beinbruch"
+    "Hals- und Beinbruch",
+    "Blut und Wasser schwitzen"
    ],
    "sound": [
     "Einem geschenkten Gaul schaut man nicht ins Maul",
@@ -9498,8 +9498,8 @@
     "Nachtigall, ick hör dir trapsen",
     "Dich sticht wohl der Hafer",
     "Ins Kraut schießen",
-    "Die Hose mit der Beißzange anziehen",
     "Ein Sturm im Wasserglas",
+    "Die Hose mit der Beißzange anziehen",
     "Aus einer Mücke einen Elefanten machen",
     "Das ist doch Jägerlatein",
     "Jemanden über den grünen Klee loben"
@@ -10217,8 +10217,8 @@
    "meaning": "an einer Sache einen kleinen Mangel bemängeln",
    "similar": [
     "Ein Zacken in der Krone",
-    "Da ist der Wurm drin",
     "Ein Sturm im Wasserglas",
+    "Da ist der Wurm drin",
     "Die Sache hat einen Pferdefuß",
     "Das hat einen Haken",
     "Aus einer Mücke einen Elefanten machen",
@@ -10383,8 +10383,8 @@
     "Mir platzt der Kragen",
     "Alles über einen Kamm scheren",
     "Soll mich der Kuckuck holen",
-    "Kein Schwein kann das lesen",
     "Keinen Hund vom Ofen locken",
+    "Kein Schwein kann das lesen",
     "Den Hals nicht voll kriegen",
     "Wie auf Eiern gehen"
    ],
@@ -10449,19 +10449,19 @@
     "Ein Hansdampf in allen Gassen",
     "Ein schräger Vogel",
     "Einen Stein im Brett haben",
-    "Wie ein Fisch auf dem Trockenen",
     "Unter dem Pantoffel stehen",
+    "Wie ein Fisch auf dem Trockenen",
     "Wie ein aufgescheuchtes Huhn"
    ],
    "image": [
     "Kein Hahn kräht danach",
     "Wie ein aufgescheuchtes Huhn",
     "Die Hühner satteln",
-    "Da liegt der Hase im Pfeffer",
     "In Gänsefüßchen",
+    "Da liegt der Hase im Pfeffer",
     "Soll mich der Kuckuck holen",
-    "Alles über einen Kamm scheren",
     "Besser der Spatz in der Hand",
+    "Alles über einen Kamm scheren",
     "Jemandem einen Vogel zeigen",
     "Mit Kind und Kegel"
    ],
@@ -10496,7 +10496,7 @@
     "Es ist nicht alles Gold, was glänzt",
     "Ein Haar in der Suppe finden",
     "Ein zweischneidiges Schwert",
-    "Ein Auge zudrücken",
+    "Mit etwas hinter dem Berg halten",
     "Da haben wir den Salat"
    ],
    "image": [
@@ -10508,8 +10508,8 @@
     "Den Hut aufhaben",
     "Kein Hahn kräht danach",
     "Leine ziehen",
-    "In die Hose gehen",
-    "Jemandem um den Bart gehen"
+    "Jemandem um den Bart gehen",
+    "Die Sache hat einen Pferdefuß"
    ],
    "sound": [
     "Jemanden ins Bockshorn jagen",
@@ -10608,11 +10608,11 @@
     "Auf Holz klopfen",
     "Sich ein Bein ausreißen",
     "Auf Gedeih und Verderb",
-    "Mit heiler Haut davonkommen",
     "Jemandem auf den Schlips treten",
-    "Von der Schippe springen",
+    "Mit heiler Haut davonkommen",
     "Jetzt haben wir die Bescherung",
-    "Soll mich doch der Geier holen"
+    "Von der Schippe springen",
+    "Danke für die Blumen"
    ],
    "image": [
     "Hals über Kopf",
@@ -10623,8 +10623,8 @@
     "Knall und Fall",
     "Mit Haut und Haaren",
     "Den Kopf verlieren",
-    "Die Beine in die Hand nehmen",
-    "Eine Lanze für jemanden brechen"
+    "Eine Lanze für jemanden brechen",
+    "Die Beine in die Hand nehmen"
    ],
    "sound": [
     "Wissen, wo der Barthel den Most holt",
@@ -10764,8 +10764,8 @@
     "Einen Frosch im Hals haben",
     "Den Schalk im Nacken haben",
     "Einen Knall haben",
-    "Den Hals nicht voll kriegen",
     "Einen Vogel haben",
+    "Den Hals nicht voll kriegen",
     "Etwas in den falschen Hals bekommen",
     "Es faustdick hinter den Ohren haben",
     "Flausen im Kopf haben",
@@ -10800,7 +10800,7 @@
     "Vom Leder ziehen",
     "Jemandem den Kopf waschen",
     "Zur Strecke bringen",
-    "Saures geben"
+    "Jemandem ein Bein stellen"
    ],
    "image": [
     "Jemandem Beine machen",
@@ -10844,8 +10844,8 @@
     "Zwei Fliegen mit einer Klappe schlagen",
     "Mit jemandem durch dick und dünn gehen",
     "Der frühe Vogel fängt den Wurm",
-    "Morgenstund hat Gold im Mund",
     "Ein zweischneidiges Schwert",
+    "Morgenstund hat Gold im Mund",
     "Sich nicht die Butter vom Brot nehmen lassen",
     "Gleiches mit Gleichem vergelten",
     "Das Pack schlägt sich, das Pack verträgt sich"
@@ -11281,8 +11281,8 @@
     "Jemandem in die Suppe spucken",
     "Jemandem das Handwerk legen",
     "Stolpersteine in den Weg legen",
-    "Jemandem auf den Schlips treten",
     "Jemandem in den Ohren liegen",
+    "Jemandem auf den Schlips treten",
     "Jemandem Knüppel zwischen die Beine werfen",
     "Jemandem auf den Senkel gehen"
    ],
@@ -11442,8 +11442,8 @@
    "similar": [
     "Da liegt der Hund begraben",
     "Der springende Punkt",
-    "Da ist der Wurm drin",
     "Es geht um die Wurst",
+    "Da ist der Wurm drin",
     "Wissen, wo einen der Schuh drückt",
     "Die Sache hat einen Pferdefuß",
     "Das hat einen Haken",
@@ -11702,8 +11702,8 @@
     "Unter einer Decke stecken",
     "Unter dem Pantoffel stehen",
     "Die Hörner aufsetzen",
-    "Eine Krawatte haben",
     "Ein Herz und eine Seele sein",
+    "Eine Krawatte haben",
     "Einen Knopf dran machen",
     "Den Hut aufhaben",
     "Den Hut in den Ring werfen",
@@ -11775,10 +11775,10 @@
     "Ein Hansdampf in allen Gassen",
     "Im Wald stehen",
     "In Gänsefüßchen",
+    "Der Hahn im Korb sein",
     "Auf der Matte stehen",
     "Mit Kind und Kegel",
     "Der Hecht im Karpfenteich sein",
-    "Der Hahn im Korb sein",
     "Hinter schwedischen Gardinen"
    ],
    "sound": [
@@ -12473,8 +12473,8 @@
     "Sich ins Fäustchen lachen",
     "Mir fällt ein Stein vom Herzen",
     "Das Fell über die Ohren ziehen",
-    "Aufs Kreuz legen",
-    "Alles über einen Leisten schlagen"
+    "Alles über einen Leisten schlagen",
+    "Aufs Kreuz legen"
    ],
    "sound": [
     "Sich den Arsch aufreißen",
@@ -12650,8 +12650,8 @@
     "Die Katze hat sieben Leben",
     "Sich wie ein Fisch im Wasser fühlen",
     "Im Lot sein",
-    "Wie die Made im Speck leben",
     "Schwein haben",
+    "Wie die Made im Speck leben",
     "Ich bin auf dem Zenit meines Schaffens",
     "Aus allen Wolken fallen"
    ],
@@ -12887,8 +12887,8 @@
     "Auf Biegen und Brechen",
     "Asche auf dein Haupt",
     "Frieren wie ein Schneider",
-    "Wie Phönix aus der Asche",
     "Die Zeche zahlen",
+    "Wie Phönix aus der Asche",
     "Verflucht und zugenäht",
     "Nur noch ein Schatten seiner selbst",
     "Am Ende der Welt"
@@ -12965,7 +12965,7 @@
     "Das Fell über die Ohren ziehen",
     "Hü sagen und Hott meinen",
     "Der Hahn im Korb sein",
-    "Kein Hahn kräht danach"
+    "Auf den Trichter kommen"
    ],
    "sound": [
     "Fix und fertig",
@@ -13024,8 +13024,8 @@
     "Etwas abklappern",
     "Auf den Wecker gehen",
     "Das schlägt dem Fass den Boden aus",
-    "Jemandem den Marsch blasen",
-    "Den Lückenbüßer spielen"
+    "Den Lückenbüßer spielen",
+    "Jemandem den Marsch blasen"
    ],
    "sound": [
     "Wissen, wo der Barthel den Most holt",
@@ -13117,9 +13117,9 @@
     "Ein Brett vor dem Kopf haben",
     "Auf Holz klopfen",
     "Die Ohren spitzen",
-    "Ein Auge zudrücken",
     "Eine Schraube locker haben",
     "Flöhe husten hören",
+    "Ein Auge zudrücken",
     "Ins Auge fallen",
     "Ganz Ohr sein"
    ],
@@ -13546,7 +13546,7 @@
     "Sich ins Fäustchen lachen",
     "Soll mich der Kuckuck holen",
     "Kein Hahn kräht danach",
-    "Alles über einen Kamm scheren"
+    "Der Hahn im Korb sein"
    ],
    "sound": [
     "Zeigen, was eine Harke ist",
@@ -13747,17 +13747,17 @@
     "Soll mich der Kuckuck holen",
     "Fleißig wie eine Biene",
     "Wie ein Tiger im Käfig",
+    "In den Startlöchern stehen",
     "Zwischen Tür und Angel",
     "Auf der faulen Haut liegen",
-    "In den Startlöchern stehen",
     "Wie ein aufgescheuchtes Huhn"
    ],
    "image": [
     "Flöhe husten hören",
     "Schmetterlinge im Bauch haben",
     "Hü sagen und Hott meinen",
-    "Die Hose mit der Beißzange anziehen",
     "Schwein haben",
+    "Die Hose mit der Beißzange anziehen",
     "Die Fliege machen",
     "Jemandem Zucker in den Hintern blasen",
     "Es faustdick hinter den Ohren haben",
@@ -13796,9 +13796,9 @@
     "Keinen Hund vom Ofen locken",
     "Das ist ein dicker Hund",
     "Wie ein begossener Pudel",
+    "Bekannt wie ein bunter Hund",
     "Sich die Pfoten verbrennen",
     "Auf den Hund kommen",
-    "Bekannt wie ein bunter Hund",
     "Vor die Hunde gehen",
     "In die Pötte kommen",
     "Wie ein aufgescheuchtes Huhn",
@@ -13846,8 +13846,8 @@
     "Auf die Schnauze fallen",
     "Auf Messers Schneide stehen",
     "Mit dem Rücken zur Wand stehen",
-    "Ins Fettnäpfchen treten",
     "Auf die Nase fallen",
+    "Ins Fettnäpfchen treten",
     "In der Zwickmühle stecken"
    ],
    "image": [
@@ -14156,10 +14156,10 @@
     "Wie Schmidts Katze",
     "Keinen Hund vom Ofen locken",
     "Vor die Hunde gehen",
-    "Für die Katz sein",
     "Bekannt wie ein bunter Hund",
-    "Die Ohren spitzen",
+    "Für die Katz sein",
     "Wie ein begossener Pudel",
+    "Die Ohren spitzen",
     "Ein Hundeleben führen",
     "Auf den Hund kommen",
     "Das ist zum Mäusemelken"
@@ -14508,8 +14508,8 @@
     "Alles über einen Kamm scheren",
     "Das Fell über die Ohren ziehen",
     "Leine ziehen",
-    "Das hat einen Haken",
-    "Über den Berg sein"
+    "Über den Berg sein",
+    "Das hat einen Haken"
    ],
    "sound": [
     "Stur wie ein Esel",
@@ -14654,7 +14654,7 @@
     "In Gänsefüßchen",
     "Das ist so sicher wie das Amen in der Kirche",
     "Den Nagel auf den Kopf treffen",
-    "Mit Fug und Recht"
+    "Etwas auf die leichte Schulter nehmen"
    ],
    "image": [
     "Wie es im Buche steht",
@@ -14666,7 +14666,7 @@
     "Das ist die Spitze des Eisbergs",
     "In der Tinte sitzen",
     "Sein Herz auf der Zunge tragen",
-    "Mit allen Wassern gewaschen sein"
+    "Das Blaue vom Himmel lügen"
    ],
    "sound": [
     "Nur Bahnhof verstehen",
@@ -15113,8 +15113,8 @@
    "meaning": "so etwas darf nicht einreißen, das geht nicht",
    "similar": [
     "Der Kopf wird nicht abreißen",
-    "Das ist der Gipfel",
     "Ende Gelände",
+    "Das ist der Gipfel",
     "Das Ende der Fahnenstange",
     "Das geht über die Hutschnur",
     "Das geht auf keine Kuhhaut",
@@ -15128,10 +15128,10 @@
     "Die Ruhe weg haben",
     "Zur Strecke bringen",
     "Auf dem Holzweg sein",
-    "Wir werden das Kind schon schaukeln",
     "Weg vom Fenster sein",
     "In die Röhre gucken",
     "In die Binsen gehen",
+    "Wir werden das Kind schon schaukeln",
     "Den Bach runter gehen",
     "Auf den fahrenden Zug aufspringen"
    ],
@@ -15382,8 +15382,8 @@
     "Das Hornberger Schießen",
     "Alles über einen Kamm scheren",
     "Einen Bock schießen",
-    "Alles über einen Leisten schlagen",
     "Das Ende der Fahnenstange",
+    "Alles über einen Leisten schlagen",
     "Knall und Fall",
     "Kein Hahn kräht danach",
     "Auf den Trichter kommen"
@@ -15429,8 +15429,8 @@
     "Reibach machen",
     "Den Kuckuck aufkleben",
     "Seinen Obolus entrichten",
-    "Sich etwas an den Hut stecken können",
-    "Mit etwas hinter dem Berg halten"
+    "Mit etwas hinter dem Berg halten",
+    "Sich etwas an den Hut stecken können"
    ],
    "image": [
     "Etwas auf die leichte Schulter nehmen",
@@ -16218,8 +16218,8 @@
     "Keinen Hund vom Ofen locken",
     "Wie Schmidts Katze",
     "In die Pötte kommen",
-    "Ein Schnäppchen machen",
     "Der Hahn im Korb sein",
+    "Ein Schnäppchen machen",
     "Soll mich der Kuckuck holen"
    ],
    "sound": [
@@ -16403,8 +16403,8 @@
     "Besser spät als nie",
     "Auf Gedeih und Verderb",
     "Der Kopf wird nicht abreißen",
-    "Es ist noch nicht aller Tage Abend",
     "Kommt Zeit, kommt Rat",
+    "Es ist noch nicht aller Tage Abend",
     "Wer zuletzt lacht, lacht am besten",
     "Mit etwas zu Rande kommen"
    ],
@@ -16606,7 +16606,7 @@
     "Breit sein",
     "Einen Knall haben",
     "Die Suppe auslöffeln müssen",
-    "Die Zeche zahlen"
+    "Sich wie gerädert fühlen"
    ],
    "image": [
     "Für die Katz sein",
@@ -16770,8 +16770,8 @@
     "Nochmal dasselbe in Grün",
     "Alles über einen Leisten schlagen",
     "Mit der Tür ins Haus fallen",
-    "Jede Woche eine neue Sau durchs Dorf jagen",
-    "Sich gleichen wie ein Ei dem anderen"
+    "Sich gleichen wie ein Ei dem anderen",
+    "Jede Woche eine neue Sau durchs Dorf jagen"
    ],
    "image": [
     "Auf den Putz hauen",
@@ -16933,8 +16933,8 @@
     "Eulen nach Athen tragen",
     "Die Hose mit der Beißzange anziehen",
     "Öl ins Feuer gießen",
-    "Wasser in den Bach tragen",
     "Ein Sturm im Wasserglas",
+    "Wasser in den Bach tragen",
     "Wasser predigen und Wein trinken",
     "Etwas übers Knie brechen"
    ],
@@ -17045,8 +17045,8 @@
     "Etwas anzetteln",
     "Aus dem Quark kommen",
     "Etwas auf die leichte Schulter nehmen",
-    "Jemanden um den kleinen Finger wickeln",
-    "Das ist Trick 17"
+    "Das ist Trick 17",
+    "Jemanden um den kleinen Finger wickeln"
    ],
    "image": [
     "Das Kind beim Namen nennen",
@@ -17108,8 +17108,8 @@
     "Ach du grüne Neune",
     "In der Kreide stehen",
     "Auf dem Schlauch stehen",
-    "Das A und O",
     "Eine Schippe drauflegen",
+    "Das A und O",
     "Das Kind schon schaukeln",
     "Mit dem eisernen Rechen"
    ],
@@ -17432,7 +17432,7 @@
     "Eine andere Sau durchs Dorf treiben",
     "Stur wie ein Esel",
     "Das falsche Schwein schlachten",
-    "Ich glaub, mein Pferd kotzt"
+    "Wie die Made im Speck leben"
    ],
    "sound": [
     "Jemandem die Daumenschrauben anziehen",
@@ -17802,8 +17802,8 @@
     "Schindluder treiben",
     "Sich die Pfoten verbrennen",
     "Es ist höchste Eisenbahn",
-    "Auf den letzten Drücker",
     "Die Notbremse ziehen",
+    "Auf den letzten Drücker",
     "Einen Schnitzer machen"
    ],
    "image": [
@@ -18173,8 +18173,8 @@
     "Jemandem aufs Dach steigen",
     "Eins aufs Dach bekommen",
     "Jemandem ins Gewissen reden",
-    "Saures geben",
-    "Jemandem zeigen, wo der Hammer hängt"
+    "Jemandem zeigen, wo der Hammer hängt",
+    "Saures geben"
    ],
    "image": [
     "Jemandem den Kopf verdrehen",
@@ -18249,8 +18249,8 @@
     "Um Kopf und Kragen",
     "Aufs Kreuz legen",
     "Sich den Kopf zerbrechen",
-    "Kein Stein bleibt auf dem anderen",
-    "Der Knoten platzt"
+    "Auf Messers Schneide stehen",
+    "Kein Stein bleibt auf dem anderen"
    ],
    "sound": [
     "Der Fisch stinkt vom Kopfe her",
@@ -18334,7 +18334,7 @@
     "Im Regen stehen lassen",
     "Die Flinte ins Korn werfen",
     "Der Hahn im Korb sein",
-    "Keinen grünen Zweig gewinnen"
+    "Jemandem die kalte Schulter zeigen"
    ],
    "image": [
     "Die Grätsche machen",
@@ -18344,8 +18344,8 @@
     "Ein Schnäppchen machen",
     "Etwas auf die Reihe bekommen",
     "In die Hose gehen",
-    "Der Hahn im Korb sein",
     "Das Handtuch werfen",
+    "Der Hahn im Korb sein",
     "Am Ball bleiben"
    ],
    "sound": [
@@ -18551,8 +18551,8 @@
     "Etwas ausbaden müssen"
    ],
    "image": [
-    "Das Messer in der Hose haben",
     "Auf Messers Schneide stehen",
+    "Das Messer in der Hose haben",
     "Jemanden um die Ecke bringen",
     "Ins offene Messer laufen",
     "In Sack und Asche gehen",
@@ -18759,9 +18759,9 @@
     "Knall und Fall",
     "Das schlägt dem Fass den Boden aus",
     "Sich den Arsch aufreißen",
-    "Alles über einen Leisten schlagen",
     "Kauderwelsch reden",
-    "Die Schnauze voll haben"
+    "Die Schnauze voll haben",
+    "Alles über einen Leisten schlagen"
    ],
    "sound": [
     "Es ist noch nicht aller Tage Abend",
@@ -18824,8 +18824,8 @@
     "Schief gewickelt sein"
    ],
    "image": [
-    "Sich etwas an den Hut stecken können",
     "Eine weiße Weste haben",
+    "Sich etwas an den Hut stecken können",
     "Einen Knopf dran machen",
     "Den Gürtel enger schnallen",
     "Eine Marotte haben",
@@ -18962,8 +18962,8 @@
     "Über den Berg sein",
     "Aus dem Kreuz haben",
     "Einen Schlussstrich ziehen",
-    "Klappe zu, Affe tot",
     "In trockenen Tüchern sein",
+    "Klappe zu, Affe tot",
     "Der Knoten platzt",
     "Die Ruhe weg haben",
     "Aus dem Schneider sein",
@@ -18974,8 +18974,8 @@
     "Aufs Kreuz legen",
     "Zu Kreuze kriechen",
     "Aus dem Kreuz haben",
-    "Das A und O",
     "Auf der Matte stehen",
+    "Das A und O",
     "Einen Gang nach Canossa machen",
     "In der Kreide stehen",
     "Mit allen Wassern gewaschen sein",
@@ -19341,7 +19341,7 @@
     "Etwas auf dem Kerbholz haben",
     "Einen Fehler ausmerzen",
     "Kein Zacken aus der Krone brechen",
-    "Das schwarze Schaf"
+    "Mit einem blauen Auge davonkommen"
    ],
    "image": [
     "Die Krone aufsetzen",
@@ -19573,8 +19573,8 @@
     "Kein Stein bleibt auf dem anderen",
     "Alles über einen Kamm scheren",
     "Es ist nicht alles Gold, was glänzt",
-    "Kein Hahn kräht danach",
     "Der Groschen ist gefallen",
+    "Kein Hahn kräht danach",
     "Geld stinkt nicht",
     "Reden ist Silber, Schweigen ist Gold",
     "Auf großem Fuß leben",
@@ -19781,8 +19781,8 @@
     "Soll mich doch der Geier holen",
     "Die Ruhe weg haben",
     "Ach du grüne Neune",
-    "Schuster, bleib bei deinen Leisten",
     "Der Hahn im Korb sein",
+    "Schuster, bleib bei deinen Leisten",
     "Mit Kind und Kegel",
     "Schlafende Hunde wecken",
     "Von der Schippe springen",
@@ -20354,8 +20354,8 @@
     "Das ist ein Schlag ins Gesicht",
     "Sich zum Affen machen",
     "Jemandem auf den Schlips treten",
-    "Jemandem läuft eine Laus über die Leber",
     "Ein dickes Fell haben",
+    "Jemandem läuft eine Laus über die Leber",
     "Den Zampano spielen",
     "Jemandem auf den Keks gehen",
     "Sich ins Fäustchen lachen"
@@ -20364,8 +20364,8 @@
     "Den Lückenbüßer spielen",
     "Ach du heilig's Blechle",
     "Schuster, bleib bei deinen Leisten",
-    "Es faustdick hinter den Ohren haben",
     "Zeter und Mordio schreien",
+    "Es faustdick hinter den Ohren haben",
     "Die Ruhe weg haben",
     "Kauderwelsch reden",
     "Lieber Scholli",
@@ -20401,8 +20401,8 @@
     "Den Hals nicht voll kriegen",
     "Von der Rolle sein",
     "Die Löffel abgeben",
-    "Die Ruhe weg haben",
     "Alles über einen Leisten schlagen",
+    "Die Ruhe weg haben",
     "Das Blaue vom Himmel lügen",
     "Ein Strohwitwer sein",
     "Eine bittere Pille schlucken",
@@ -20843,8 +20843,8 @@
     "Auf der Matte stehen",
     "Auf der faulen Haut liegen",
     "Mit allen Wassern gewaschen sein",
-    "Das A und O",
     "Wie der Ochs vorm Berg stehen",
+    "Das A und O",
     "Im Lot sein",
     "Sein letztes Hemd geben",
     "Zwischen Tür und Angel"
@@ -20990,12 +20990,12 @@
     "Die Ruhe weg haben",
     "Mit Kind und Kegel",
     "Wie auf Eiern gehen",
-    "Ein Strohwitwer sein",
     "Ein Sturm im Wasserglas",
+    "Ein Strohwitwer sein",
     "Die Beine in die Hand nehmen",
     "Jemandem ein Bein stellen",
-    "Das Wasser läuft im Mund zusammen",
-    "Das Handtuch werfen"
+    "Das A und O",
+    "Das Wasser läuft im Mund zusammen"
    ],
    "sound": [
     "Die Suppe auslöffeln müssen",
@@ -21146,8 +21146,8 @@
   "Lügen wie gedruckt": {
    "meaning": "sehr flüssig und überzeugend Unwahrheiten erzählen",
    "similar": [
-    "Sich etwas aus den Fingern saugen",
     "Das Blaue vom Himmel lügen",
+    "Sich etwas aus den Fingern saugen",
     "In die Tasche lügen",
     "Seemannsgarn",
     "Das ist doch Jägerlatein",
@@ -21214,7 +21214,7 @@
     "Wo der Pfeffer wächst",
     "Auf dem Schlauch stehen",
     "In der Kreide stehen",
-    "Schnee von gestern"
+    "Wie das blühende Leben aussehen"
    ],
    "sound": [
     "Den Bach runter gehen",
@@ -21501,13 +21501,13 @@
     "Auf der Matte stehen",
     "Unter den Teppich kehren",
     "Auf die Spitze treiben",
-    "Auf Achse sein",
     "Aufs Kreuz legen",
+    "Auf Achse sein",
     "Auf der Leitung stehen",
     "Auf eigenen Beinen stehen",
     "Mit beiden Beinen im Leben stehen",
-    "Auf dem Schlauch stehen",
-    "Die Ruhe weg haben"
+    "Die Ruhe weg haben",
+    "Auf dem Schlauch stehen"
    ],
    "sound": [
     "Weder Fisch noch Fleisch",
@@ -21541,8 +21541,8 @@
    "meaning": "sehr schüchterner Mensch, der sich nicht zeigt",
    "similar": [
     "Sein Licht unter den Scheffel stellen",
-    "Wie ein begossener Pudel",
     "Ins Schneckenhaus kriechen",
+    "Wie ein begossener Pudel",
     "Sich aus dem Staub machen",
     "Ein Wolf im Schafspelz",
     "Grün hinter den Ohren sein",
@@ -21561,7 +21561,7 @@
     "Es ist noch kein Meister vom Himmel gefallen",
     "Blau sein",
     "Ins Kraut schießen",
-    "Luftschlösser bauen"
+    "Wie das blühende Leben aussehen"
    ],
    "sound": [
     "Wenn der Kuchen spricht, schweigen die Krümel"
@@ -21588,10 +21588,10 @@
     "Wenn die Katze aus dem Haus ist, tanzen die Mäuse",
     "Von der Schippe springen",
     "In Gänsefüßchen",
+    "Der Hahn im Korb sein",
     "Das ist kein Pappenstiel",
     "Keinen Hund vom Ofen locken",
-    "Es ist noch kein Meister vom Himmel gefallen",
-    "Der Hahn im Korb sein"
+    "Es ist noch kein Meister vom Himmel gefallen"
    ],
    "sound": [
     "Das passt wie die Faust aufs Auge",
@@ -21746,8 +21746,8 @@
    ],
    "image": [
     "Ins offene Messer laufen",
-    "Jemanden um die Ecke bringen",
     "Ein Schuss in den Ofen",
+    "Jemanden um die Ecke bringen",
     "Ins gewetzte Messer rennen",
     "An den Kragen gehen",
     "Auf Messers Schneide stehen",
@@ -21801,9 +21801,9 @@
     "Ein Brett vor dem Kopf haben",
     "Ins Fettnäpfchen treten",
     "Auf das falsche Pferd setzen",
+    "Sich ins eigene Fleisch schneiden",
     "Auf den Leim gehen",
-    "Sich auf dünnem Eis bewegen",
-    "Sich ins eigene Fleisch schneiden"
+    "Sich auf dünnem Eis bewegen"
    ],
    "image": [
     "Ins gewetzte Messer rennen",
@@ -22044,8 +22044,8 @@
    "meaning": "jemanden loswerden wollen, weit fortwünschen",
    "similar": [
     "In die Wüste schicken",
-    "Jemandem den Laufpass geben",
     "Jemanden vor die Tür setzen",
+    "Jemandem den Laufpass geben",
     "Scher dich zum Henker",
     "Bei Mondschein begegnen",
     "Rutsch mir den Buckel runter",
@@ -22537,7 +22537,7 @@
     "Das ist doch Jägerlatein",
     "Schuster, bleib bei deinen Leisten",
     "In die Binsen gehen",
-    "Eine Nachteule sein"
+    "Der Hahn im Korb sein"
    ],
    "sound": [
     "Es ist noch nicht aller Tage Abend",
@@ -22805,7 +22805,7 @@
     "Die Flinte ins Korn werfen",
     "Klappe zu, Affe tot",
     "Einen Knopf dran machen",
-    "Es ist im Eimer"
+    "Die Nase voll haben"
    ],
    "image": [
     "Etwas auf die Reihe bekommen",
@@ -22957,8 +22957,8 @@
     "Jemandem sein Herz ausschütten",
     "Offen wie ein Scheunentor",
     "Tacheles reden",
-    "Sein Herz auf der Zunge tragen",
     "Unter vier Augen",
+    "Sein Herz auf der Zunge tragen",
     "Die Karten auf den Tisch legen",
     "Kein Blatt vor den Mund nehmen",
     "Seemannsgarn",
@@ -23483,8 +23483,8 @@
     "Zeigen, was eine Harke ist",
     "Das ist einsame Spitze",
     "Das setzt der Sache die Krone auf",
-    "Das A und O",
     "Jemanden aus den Socken hauen",
+    "Das A und O",
     "Große Stücke auf jemanden halten",
     "Das ist kein Pappenstiel",
     "Jemandem die Show stehlen",
@@ -23516,7 +23516,7 @@
     "Jemandem einen Floh ins Ohr setzen",
     "Das ist Trick 17",
     "Sich etwas an den Hut stecken können",
-    "Es faustdick hinter den Ohren haben"
+    "Mit etwas hinter dem Berg halten"
    ],
    "image": [
     "Ganz Ohr sein",
@@ -23620,8 +23620,8 @@
     "Nicht auf dem Schirm haben",
     "Von Tuten und Blasen keine Ahnung haben",
     "Im Dunkeln tappen",
-    "Offen wie ein Scheunentor",
-    "Es ist noch kein Meister vom Himmel gefallen"
+    "Es ist noch kein Meister vom Himmel gefallen",
+    "Offen wie ein Scheunentor"
    ],
    "image": [
     "Ach du grüne Neune",
@@ -23774,7 +23774,7 @@
     "Jemandem in die Suppe spucken",
     "Sich den Mund verbrennen",
     "Auf die Spitze treiben",
-    "In ein Wespennest stechen"
+    "Ein Tropfen auf den heißen Stein"
    ],
    "image": [
     "Öl auf die Wogen gießen",
@@ -23820,8 +23820,8 @@
     "Einen langen Atem haben",
     "Bis zum bitteren Ende",
     "Die Klappe halten",
-    "Stur wie ein Esel",
     "Mit dem Kopf durch die Wand wollen",
+    "Stur wie ein Esel",
     "Sich auf die Zunge beißen",
     "Ein dickes Fell haben"
    ],
@@ -24019,15 +24019,15 @@
    "meaning": "von seiner Partnerin dominiert werden",
    "similar": [
     "Die Hosen anhaben",
-    "Der Hahn im Korb sein",
     "Eine Krawatte haben",
+    "Der Hahn im Korb sein",
     "Unter die Haube kommen",
-    "Unter die Räder kommen",
     "Ein Strohwitwer sein",
+    "Unter die Räder kommen",
     "In den Schatten stellen",
     "Jemanden um den kleinen Finger wickeln",
     "Die Hörner aufsetzen",
-    "Wie ein begossener Pudel"
+    "Die Arschkarte haben"
    ],
    "image": [
     "Zwei Paar Stiefel",
@@ -24038,8 +24038,8 @@
     "Auf der faulen Haut liegen",
     "In die Pötte kommen",
     "Das sind zwei Paar Schuhe",
-    "Ein Hansdampf in allen Gassen",
-    "Von den Socken sein"
+    "Von den Socken sein",
+    "Ein Hansdampf in allen Gassen"
    ],
    "sound": [
     "Rin in die Kartoffeln, raus aus die Kartoffeln",
@@ -24144,9 +24144,9 @@
     "In der Kreide stehen",
     "Da liegt der Hase im Pfeffer",
     "Da liegt der Hund begraben",
-    "Kein Hahn kräht danach",
     "Das ist kein Hexenwerk",
     "Im Rampenlicht stehen",
+    "Kein Hahn kräht danach",
     "Es ist noch kein Meister vom Himmel gefallen",
     "Kein Stein bleibt auf dem anderen",
     "Mir platzt der Kragen",
@@ -24204,14 +24204,14 @@
    "image": [
     "Einen Gang nach Canossa machen",
     "Von Pontius zu Pilatus laufen",
-    "Da geht es zu wie beim Papst im Kettenhemd",
     "Eine graue Eminenz",
+    "Da geht es zu wie beim Papst im Kettenhemd",
     "Das ist kein Pappenstiel",
     "In der Kreide stehen",
     "Wie die Jungfrau zum Kind kommen",
     "Alle Jubeljahre",
     "Kein Stein bleibt auf dem anderen",
-    "Kein Hahn kräht danach"
+    "Alle Wege führen nach Rom"
    ],
    "sound": [
     "Das ist so sicher wie das Amen in der Kirche",
@@ -24239,7 +24239,7 @@
     "Jemandem auf den Schlips treten",
     "Jemandem den Wind aus den Segeln nehmen",
     "Jemandem Steine in den Weg legen",
-    "Etwas in den Sand setzen"
+    "Jemandem ein Kuckucksei ins Nest legen"
    ],
    "image": [
     "Auf den fahrenden Zug aufspringen",
@@ -24304,12 +24304,12 @@
     "Kauderwelsch reden",
     "Saures geben",
     "Die alte Leier",
-    "Mit Haut und Haaren",
     "Hals- und Beinbruch",
+    "Mit Haut und Haaren",
     "Der Hahn im Korb sein",
     "In der Kreide stehen",
-    "Seemannsgarn",
-    "Eulen nach Athen tragen"
+    "Eulen nach Athen tragen",
+    "Etepetete"
    ],
    "sound": [
     "Der Apfel fällt nicht weit vom Stamm",
@@ -24459,9 +24459,9 @@
     "In trockenen Tüchern sein",
     "Wie ein begossener Pudel",
     "Ein Haar in der Suppe finden",
-    "Seine Schäfchen ins Trockene bringen",
     "Keinen Hund vom Ofen locken",
-    "Jemandem schwimmen die Felle weg"
+    "Jemandem schwimmen die Felle weg",
+    "Seine Schäfchen ins Trockene bringen"
    ],
    "sound": [
     "Blut und Wasser schwitzen",
@@ -24689,8 +24689,8 @@
     "Auf der Matte stehen",
     "Mit allen Wassern gewaschen sein",
     "Ums Verrecken",
-    "Ein Rohrkrepierer",
-    "Hals- und Beinbruch"
+    "Hals- und Beinbruch",
+    "Ein Rohrkrepierer"
    ],
    "sound": [
     "Das Fell über die Ohren ziehen",
@@ -24835,8 +24835,8 @@
     "Im Handumdrehen",
     "Aus dem Stegreif",
     "Bei einem Handbreit Wasser",
-    "Etwas aus dem Bauch heraus entscheiden",
-    "Hals über Kopf"
+    "Hals über Kopf",
+    "Etwas aus dem Bauch heraus entscheiden"
    ],
    "image": [
     "Über den Daumen peilen",
@@ -24914,7 +24914,7 @@
     "Auf die Pauke hauen",
     "Jemandem um den Bart gehen",
     "Jemandem den Hals umdrehen",
-    "Jemanden um die Ecke bringen"
+    "In den Sack hauen"
    ],
    "sound": [
     "Ein alter Mann ist doch kein D-Zug",
@@ -25107,7 +25107,7 @@
     "Ich hab schon Pferde vor der Apotheke kotzen sehen",
     "Da wird der Hund in der Pfanne verrückt",
     "Lieber Schwan",
-    "Das geht auf keine Kuhhaut"
+    "Aus allen Wolken fallen"
    ],
    "image": [
     "Einem etwas vom Pferd erzählen",
@@ -25297,8 +25297,8 @@
     "Die Ohren spitzen",
     "Auf dem Schlauch stehen",
     "Wie Hechtsuppe ziehen",
-    "Die Radieschen von unten betrachten",
     "Wie das blühende Leben aussehen",
+    "Die Radieschen von unten betrachten",
     "Ein Rohrkrepierer",
     "Ein Windei ausbrüten",
     "In die Hose gehen"
@@ -25336,8 +25336,8 @@
    "similar": [
     "Fix und fertig",
     "Sich wie gerädert fühlen",
-    "Die Kräfte verlassen einen",
     "Auf dem Zahnfleisch gehen",
+    "Die Kräfte verlassen einen",
     "Aus dem letzten Loch pfeifen",
     "Aus dem Kreuz haben",
     "Mit seinem Latein am Ende sein",
@@ -25383,8 +25383,8 @@
     "In die Brüche gehen",
     "Ein Griff ins Klo",
     "Es ist im Eimer",
-    "Aus dem letzten Loch pfeifen",
     "Auf die Nase fallen",
+    "Aus dem letzten Loch pfeifen",
     "Platt sein"
    ],
    "image": [
@@ -25943,8 +25943,8 @@
     "Für die Katz sein",
     "Keinen Heller wert sein",
     "Keinen grünen Zweig gewinnen",
-    "Ein Rohrkrepierer",
     "Luftschlösser bauen",
+    "Ein Rohrkrepierer",
     "Es ist im Eimer"
    ],
    "image": [
@@ -26027,7 +26027,7 @@
     "Die Hölle friert zu",
     "In die Binsen gehen",
     "Kein Schwein kann das lesen",
-    "Pustekuchen"
+    "Eine harte Nuss zu knacken haben"
    ],
    "image": [
     "Das Ei des Kolumbus",
@@ -26207,8 +26207,8 @@
     "Aus sicherer Quelle",
     "Wind von etwas bekommen",
     "Lange Rede, kurzer Sinn",
-    "Das A und O",
     "Der springende Punkt",
+    "Das A und O",
     "Butter bei die Fische",
     "Wo Rauch ist, ist auch Feuer",
     "Der frühe Vogel fängt den Wurm",
@@ -26931,8 +26931,8 @@
     "Mit dem Rücken zur Wand stehen",
     "Wo der Zimmermann das Loch gelassen hat",
     "Auf den Hund kommen",
-    "Die Ratten verlassen das sinkende Schiff",
-    "Jemandem den Laufpass geben"
+    "Jemandem den Laufpass geben",
+    "Die Ratten verlassen das sinkende Schiff"
    ],
    "image": [
     "Im Stich lassen",
@@ -27495,8 +27495,8 @@
     "Auf Messers Schneide stehen",
     "Auf die Spitze treiben",
     "Auf den letzten Drücker",
-    "Knall und Fall",
     "Wieder auf der Matte stehen",
+    "Knall und Fall",
     "Sich aus dem Staub machen",
     "In die Bresche springen",
     "Gegen den Strich gehen",
@@ -27693,8 +27693,8 @@
     "Wo der Pfeffer wächst",
     "In die Pötte kommen",
     "Auf die Nase fallen",
-    "In die Wüste schicken",
     "Der Hahn im Korb sein",
+    "In die Wüste schicken",
     "Von der Schippe springen",
     "Zur Schnecke machen"
    ],
@@ -27996,8 +27996,8 @@
     "In die Tasche lügen",
     "Aufs Kreuz legen",
     "Einem etwas vom Pferd erzählen",
-    "Auf den Leim gehen",
-    "Jemandem ein Kuckucksei ins Nest legen"
+    "Jemandem ein Kuckucksei ins Nest legen",
+    "Auf den Leim gehen"
    ],
    "image": [
     "Etwas in den Sand setzen",
@@ -28005,8 +28005,8 @@
     "Ein Auge zudrücken",
     "Salz in die Wunde streuen",
     "Im Sande verlaufen",
-    "Ein Sturm im Wasserglas",
     "Jemandem ein Bein stellen",
+    "Ein Sturm im Wasserglas",
     "Jemandem auf den Schlips treten",
     "Mit einem blauen Auge davonkommen",
     "Etwas in den falschen Hals bekommen"
@@ -28275,7 +28275,7 @@
     "Wie der Ochs vorm Berg stehen",
     "Die Hühner satteln",
     "Alles über einen Kamm scheren",
-    "Im Wolkenkuckucksheim leben"
+    "Mit Kind und Kegel"
    ],
    "sound": [
     "Eins aufs Dach bekommen"
@@ -28373,8 +28373,8 @@
     "Aus der untersten Schublade",
     "Das geht auf keine Kuhhaut",
     "Das Schwein pfeift",
-    "Das ist ja die Höhe",
     "Auf dem Nullpunkt angelangt",
+    "Das ist ja die Höhe",
     "Das geht über die Hutschnur",
     "Ein Griff ins Klo",
     "Ums Verrecken"
@@ -28496,8 +28496,8 @@
     "Mit Kind und Kegel",
     "Das Hornberger Schießen",
     "Fünfe gerade sein lassen",
-    "Der Hahn im Korb sein",
     "Eine Schippe drauflegen",
+    "Der Hahn im Korb sein",
     "Leine ziehen",
     "Schuster, bleib bei deinen Leisten"
    ],
@@ -28626,9 +28626,9 @@
     "Käse reden",
     "Eine Nullnummer",
     "Quark im Schaufenster",
+    "Hinz und Kunz",
     "Wasser in den Bach tragen",
     "Für die Katz sein",
-    "Hinz und Kunz",
     "Ein Sturm im Wasserglas",
     "Nur Bahnhof verstehen"
    ],
@@ -28854,8 +28854,8 @@
     "Über seinen Schatten springen",
     "Nur noch ein Schatten seiner selbst",
     "Auf der Leitung stehen",
-    "Auf der Matte stehen",
     "Auf Messers Schneide stehen",
+    "Auf der Matte stehen",
     "Ins offene Messer laufen",
     "An den Haaren herbeigezogen",
     "An den Kragen gehen",
@@ -29134,8 +29134,8 @@
     "Mit offenen Karten spielen",
     "Sein Herz auf der Zunge tragen",
     "Reinen Wein einschenken",
-    "Die Karten auf den Tisch legen",
     "Tacheles reden",
+    "Die Karten auf den Tisch legen",
     "Klar wie Kloßbrühe",
     "Offene Türen einrennen",
     "Die Katze aus dem Sack lassen",
@@ -29151,7 +29151,7 @@
     "Mit dem Zaunpfahl winken",
     "Weg vom Fenster sein",
     "Auf der faulen Haut liegen",
-    "Ein Strohwitwer sein"
+    "In der Kreide stehen"
    ],
    "sound": [
     "Den Affen für jemanden spielen",
@@ -29403,9 +29403,9 @@
     "Auf Messers Schneide stehen",
     "Das ist ein schmaler Grat",
     "Um Kopf und Kragen",
+    "Sich auf dünnem Eis bewegen",
     "Über die Wupper gehen",
     "Den Kopf aus der Schlinge ziehen",
-    "Sich auf dünnem Eis bewegen",
     "Ins Gras beißen"
    ],
    "image": [
@@ -29678,9 +29678,9 @@
     "Nach Strich und Faden",
     "Einen Strich durch die Rechnung machen",
     "Die Zeit ist abgelaufen",
+    "Ein Strohwitwer sein",
     "Das letzte Wort haben",
-    "Den Faden verlieren",
-    "Ein Strohwitwer sein"
+    "Den Faden verlieren"
    ],
    "sound": [
     "Nicht päpstlicher als der Papst sein",
@@ -29727,8 +29727,8 @@
     "Wie warme Semmeln weggehen",
     "Die Katze hat sieben Leben",
     "Es faustdick hinter den Ohren haben",
-    "Wie gebuttert laufen",
     "Die Beine in die Hand nehmen",
+    "Wie gebuttert laufen",
     "Wie ein aufgescheuchtes Huhn",
     "Ein Schlitzohr",
     "Wissen, wie der Hase läuft"
@@ -30001,8 +30001,8 @@
    "image": [
     "Zur Schnecke machen",
     "Ins Gras beißen",
-    "Im Wolkenkuckucksheim leben",
     "Ins Kraut schießen",
+    "Im Wolkenkuckucksheim leben",
     "Auf dem Schlauch stehen",
     "In die Binsen gehen",
     "Auf der faulen Haut liegen",
@@ -30045,8 +30045,8 @@
     "Wer zuletzt lacht, lacht am besten",
     "Schwein haben",
     "Die Sau rauslassen",
-    "Auf die Pauke hauen",
-    "Bis über beide Ohren verliebt sein"
+    "Bis über beide Ohren verliebt sein",
+    "Auf die Pauke hauen"
    ],
    "image": [
     "Sich ins Fäustchen lachen",
@@ -30659,9 +30659,9 @@
     "Ein Schuss in den Ofen",
     "Das Messer in der Hose haben",
     "In Schuss sein",
-    "Jemanden um die Ecke bringen",
     "Nicht verknusen können",
     "Den Vogel abgeschossen haben",
+    "Jemanden um die Ecke bringen",
     "Auf taube Ohren stoßen",
     "Auf der Leitung stehen",
     "Nicht auf den Kopf gefallen sein"
@@ -30783,8 +30783,8 @@
     "In Schuss sein",
     "Die Flinte ins Korn werfen",
     "Die Hand ins Feuer legen",
-    "Jemanden um die Ecke bringen",
     "Ins offene Messer laufen",
+    "Jemanden um die Ecke bringen",
     "An den Kragen gehen",
     "Auf Messers Schneide stehen",
     "Die Zeche zahlen"
@@ -31026,8 +31026,8 @@
     "Ach du grüne Neune",
     "Der Hecht im Karpfenteich sein",
     "Auf der faulen Haut liegen",
-    "Wie es im Buche steht",
-    "Mit allen Wassern gewaschen sein"
+    "Der Hahn im Korb sein",
+    "Wie es im Buche steht"
    ],
    "sound": [
     "Jemandem läuft eine Laus über die Leber",
@@ -31075,10 +31075,10 @@
     "Mit Haut und Haaren",
     "Auf der faulen Haut liegen",
     "Mit allen Wassern gewaschen sein",
+    "Der Hahn im Korb sein",
     "Das A und O",
     "Sein Licht unter den Scheffel stellen",
-    "Der Hahn im Korb sein",
-    "Hals- und Beinbruch"
+    "Mit dem eisernen Rechen"
    ],
    "sound": [
     "Es ist noch nicht aller Tage Abend",
@@ -31162,8 +31162,8 @@
     "Den Teufel an die Wand malen",
     "Sein blaues Wunder erleben",
     "Das Schwarze unter den Nägeln",
-    "Den Kopf in den Sand stecken",
     "sich etwas abschminken",
+    "Den Kopf in den Sand stecken",
     "Ein Licht am Ende des Tunnels",
     "Die Radieschen von unten betrachten",
     "Die Flinte ins Korn werfen",
@@ -31261,9 +31261,9 @@
    "similar": [
     "Jemandem nicht das Schwarze unter den Fingernägeln gönnen",
     "Sich ins Fäustchen lachen",
-    "Jemandem etwas unter die Nase reiben",
     "Sich etwas an den Hut stecken können",
     "Sich nicht grün sein",
+    "Jemandem etwas unter die Nase reiben",
     "Sich etwas unter den Nagel reißen",
     "Das kommt nicht in die Tüte",
     "Aus der untersten Schublade",
@@ -31423,9 +31423,9 @@
     "In die Tasche lügen",
     "Das schwarze Schaf",
     "Das Fell über die Ohren ziehen",
-    "Schwitzen wie ein Schwein",
     "Aufs Kreuz legen",
-    "Auf der Matte stehen"
+    "Auf der Matte stehen",
+    "Schwitzen wie ein Schwein"
    ],
    "sound": [
     "Der Apfel fällt nicht weit vom Stamm",
@@ -31475,8 +31475,8 @@
    ],
    "image": [
     "Das falsche Schwein schlachten",
-    "Kein Hahn kräht danach",
     "Das Schwein pfeift",
+    "Kein Hahn kräht danach",
     "Eine Leseratte sein",
     "Nicht verknusen können",
     "Wie ein Buch reden",
@@ -31518,8 +31518,8 @@
     "In den sauren Apfel beißen",
     "Sich ein Bein ausreißen",
     "Sich ins Zeug legen",
-    "Bis zum bitteren Ende",
     "Die Zähne zusammenbeißen",
+    "Bis zum bitteren Ende",
     "In die Puschen kommen"
    ],
    "image": [
@@ -31597,8 +31597,8 @@
     "Da lachen ja die Hühner",
     "Unter aller Sau",
     "Das ist ein dicker Hund",
-    "Das ist ja die Höhe",
     "Ich glaub, mein Pferd kotzt",
+    "Das ist ja die Höhe",
     "Ich denke, mich laust der Affe",
     "Lieber Schwan"
    ],
@@ -31607,8 +31607,8 @@
     "Das falsche Schwein schlachten",
     "Von der Schippe springen",
     "In Gänsefüßchen",
-    "Schwitzen wie ein Schwein",
     "Kein Schwein kann das lesen",
+    "Schwitzen wie ein Schwein",
     "Schlafende Hunde wecken",
     "Soll mich der Kuckuck holen",
     "Wie der Ochs vorm Berg stehen",
@@ -31679,8 +31679,8 @@
     "Das ist doch Jägerlatein",
     "Das falsche Schwein schlachten",
     "Saures geben",
-    "Hinz und Kunz",
     "Kein Schwein kann das lesen",
+    "Hinz und Kunz",
     "Schwitzen wie ein Schwein",
     "Kleinvieh macht auch Mist"
    ],
@@ -31701,8 +31701,8 @@
     "Sich den Arsch aufreißen",
     "Sich zum Affen machen",
     "Sich aus dem Staub machen",
-    "Wie ein begossener Pudel",
     "Wie ein aufgescheuchtes Huhn",
+    "Wie ein begossener Pudel",
     "Die Sau rauslassen",
     "Dort steppt der Bär"
    ],
@@ -31713,10 +31713,10 @@
     "Am Arsch vorbeigehen",
     "Ein armes Schwein",
     "In die Hose gehen",
-    "Da ist der Wurm drin",
     "Die Ruhe weg haben",
+    "Da ist der Wurm drin",
     "Schwamm drüber",
-    "Sich zum Affen machen"
+    "Mir platzt der Kragen"
    ],
    "sound": [
     "Die Wahl zwischen Pest und Cholera",
@@ -31752,10 +31752,10 @@
     "Eulen nach Athen tragen",
     "Das Schwein pfeift",
     "Kein Schwein kann das lesen",
-    "In Gänsefüßchen",
     "Die Fliege machen",
-    "Der Hecht im Karpfenteich sein",
-    "Am Sankt-Nimmerleins-Tag"
+    "In Gänsefüßchen",
+    "Am Sankt-Nimmerleins-Tag",
+    "Der Hecht im Karpfenteich sein"
    ],
    "sound": [
     "Lieber Schwan",
@@ -31783,8 +31783,8 @@
     "Das geht auf keine Kuhhaut",
     "Offen wie ein Scheunentor",
     "Bei Mondschein begegnen",
-    "Dich sticht wohl der Hafer",
     "Das ist nicht auf meinem Mist gewachsen",
+    "Dich sticht wohl der Hafer",
     "Das falsche Schwein schlachten",
     "Scherz beiseite",
     "Das sind böhmische Dörfer für mich"
@@ -31797,9 +31797,9 @@
     "Das ist doch Jägerlatein",
     "Das geht auf keine Kuhhaut",
     "Das eine tun und das andere nicht lassen",
-    "Alles über einen Kamm scheren",
+    "Weder Fisch noch Fleisch",
     "Ein armes Schwein",
-    "Weder Fisch noch Fleisch"
+    "Alles über einen Kamm scheren"
    ],
    "sound": [
     "Lieber Schwan",
@@ -31903,9 +31903,9 @@
     "Sein Fähnlein nach dem Winde drehen",
     "Ums Verrecken",
     "Auf der faulen Haut liegen",
-    "Ach du grüne Neune",
-    "Lieber Scholli",
     "Schindluder treiben",
+    "Lieber Scholli",
+    "Ach du grüne Neune",
     "Unter aller Sau"
    ],
    "sound": []
@@ -32297,10 +32297,10 @@
     "Das sind böhmische Dörfer für mich",
     "Das ist mir ein Buch mit sieben Siegeln",
     "Das übersteigt meinen Horizont",
-    "Kauderwelsch reden",
     "Ich glaub, ich spinne",
-    "Auf der Leitung stehen",
+    "Kauderwelsch reden",
     "Vor einem Rätsel stehen",
+    "Auf der Leitung stehen",
     "Etwas in den falschen Hals bekommen",
     "Ich denke, mich laust der Affe",
     "Nur Bahnhof verstehen"
@@ -32355,18 +32355,18 @@
     "Die alte Leier",
     "An die große Glocke hängen",
     "Durch die Bank",
-    "Bekannt wie ein bunter Hund",
     "Kein Hahn kräht danach",
+    "Bekannt wie ein bunter Hund",
     "Der Elefant im Raum",
     "Wo Rauch ist, ist auch Feuer"
    ],
    "image": [
-    "Da liegt der Hase im Pfeffer",
     "Der Hahn im Korb sein",
+    "Da liegt der Hase im Pfeffer",
     "Schuster, bleib bei deinen Leisten",
     "Ach du heilig's Blechle",
-    "Kein Hahn kräht danach",
     "In Gänsefüßchen",
+    "Kein Hahn kräht danach",
     "Ein Hansdampf in allen Gassen",
     "Besser der Spatz in der Hand",
     "Das Schwein pfeift",
@@ -32400,8 +32400,8 @@
     "Ein blindes Huhn findet auch mal ein Korn",
     "Alle Eier in einen Korb legen",
     "Besser spät als nie",
-    "Morgenstund hat Gold im Mund",
     "Noch ein Ass im Ärmel haben",
+    "Morgenstund hat Gold im Mund",
     "Der frühe Vogel fängt den Wurm",
     "Es hängt an einem seidenen Faden",
     "Reden ist Silber, Schweigen ist Gold"
@@ -32665,8 +32665,8 @@
     "Das setzt der Sache die Krone auf",
     "Den Vogel abgeschossen haben",
     "Das ist ja die Höhe",
-    "Oberwasser bekommen",
     "Der Löwenanteil",
+    "Oberwasser bekommen",
     "Aus der Reihe tanzen",
     "Die erste Geige spielen"
    ],
@@ -32708,8 +32708,8 @@
     "Es ist nicht alles Gold, was glänzt",
     "Die Nadel im Heuhaufen suchen",
     "Etwas auf die Goldwaage legen",
-    "Sich gleichen wie ein Ei dem anderen",
     "Das Herz am rechten Fleck haben",
+    "Sich gleichen wie ein Ei dem anderen",
     "Reinen Wein einschenken",
     "Das schwarze Schaf",
     "Die Qual der Wahl"
@@ -32865,8 +32865,8 @@
     "Etwas übers Knie brechen",
     "Alle Brücken hinter sich abbrechen",
     "Der Knoten platzt",
-    "Das Eis brechen",
     "Hals- und Beinbruch",
+    "Das Eis brechen",
     "Kein Zacken aus der Krone brechen",
     "Wenn alle Stricke reißen"
    ],
@@ -32883,8 +32883,8 @@
     "Sich etwas unter den Nagel reißen",
     "Ein Stück vom Kuchen abhaben wollen",
     "Sich die Rosinen herauspicken",
-    "Sich nicht die Butter vom Brot nehmen lassen",
     "Lange Finger machen",
+    "Sich nicht die Butter vom Brot nehmen lassen",
     "Jemanden zur Ader lassen",
     "Einen Bärenhunger haben",
     "Über den Tisch ziehen",
@@ -33034,8 +33034,8 @@
     "Im Handumdrehen",
     "Schall und Rauch",
     "Sich die Haare raufen",
-    "Ein Sturm im Wasserglas",
     "Auf den Wecker gehen",
+    "Ein Sturm im Wasserglas",
     "Jemandem Sand in die Augen streuen",
     "Auf dem Schlauch stehen",
     "Öl auf die Wogen gießen"
@@ -33107,8 +33107,8 @@
    "image": [
     "Aus den Augen, aus dem Sinn",
     "Auf der faulen Haut liegen",
-    "Das A und O",
     "In der Kreide stehen",
+    "Das A und O",
     "Aus dem Schneider sein",
     "Im Handumdrehen",
     "Mit etwas zu Rande kommen",
@@ -33253,12 +33253,12 @@
     "In die Bresche springen",
     "Mit dem Rücken zur Wand stehen",
     "Mit jemandem durch dick und dünn gehen",
-    "Die Ratten verlassen das sinkende Schiff",
     "Ins kalte Wasser geworfen werden",
+    "Die Ratten verlassen das sinkende Schiff",
     "Auf den Hund kommen",
+    "Jemandem unter die Arme greifen",
     "Jemanden über die Klinge springen lassen",
-    "Wenn alle Stricke reißen",
-    "Die Stange halten"
+    "Wenn alle Stricke reißen"
    ],
    "image": [
     "Im Regen stehen lassen",
@@ -33268,9 +33268,9 @@
     "Auf Biegen und Brechen",
     "Aufs Kreuz legen",
     "Die Beine in die Hand nehmen",
+    "Ein Strohwitwer sein",
     "Sein letztes Hemd geben",
-    "Wie ein Fisch auf dem Trockenen",
-    "Ein Strohwitwer sein"
+    "Wie ein Fisch auf dem Trockenen"
    ],
    "sound": [
     "Große Stücke auf jemanden halten",
@@ -33758,8 +33758,8 @@
     "In der Tinte sitzen",
     "Auf der Leitung stehen",
     "Auf die Spitze treiben",
-    "Alles über einen Leisten schlagen",
     "Auf Messers Schneide stehen",
+    "Alles über einen Leisten schlagen",
     "Aufs Kreuz legen",
     "An den Kragen gehen",
     "Aus dem Schneider sein"
@@ -33925,8 +33925,8 @@
     "Auf der Leitung stehen",
     "Auf der Matte stehen",
     "Die Hand ins Feuer legen",
-    "Ein Schuss in den Ofen",
-    "Eine graue Eminenz"
+    "Eine graue Eminenz",
+    "Ein Schuss in den Ofen"
    ],
    "sound": [
     "Ein alter Mann ist doch kein D-Zug",
@@ -34056,8 +34056,8 @@
     "Auf meine Kappe nehmen",
     "Jemandem in die Suppe spucken",
     "Eine Kröte schlucken müssen",
-    "Die Pflicht ruft",
     "Sich ins eigene Fleisch schneiden",
+    "Die Pflicht ruft",
     "In den sauren Apfel beißen"
    ],
    "image": [
@@ -34185,8 +34185,8 @@
     "Schuster, bleib bei deinen Leisten",
     "Ums Verrecken",
     "Sich den Mund fusselig reden",
-    "Das A und O",
     "Auf der faulen Haut liegen",
+    "Das A und O",
     "Die Ruhe weg haben",
     "Mit beiden Beinen im Leben stehen"
    ],
@@ -34311,8 +34311,8 @@
    "similar": [
     "Sich etwas aus den Fingern saugen",
     "Jemanden übers Ohr hauen",
-    "Lügen wie gedruckt",
     "Das Blaue vom Himmel lügen",
+    "Lügen wie gedruckt",
     "Seemannsgarn",
     "Jemandem einen Bären aufbinden",
     "Aufs Kreuz legen",
@@ -34416,7 +34416,7 @@
     "Den Hals nicht voll kriegen",
     "In der Tinte sitzen",
     "Ein Haar in der Suppe finden",
-    "Ein Strohwitwer sein"
+    "Einen Zahn zulegen"
    ],
    "sound": []
   },
@@ -34430,8 +34430,8 @@
     "Grün hinter den Ohren sein",
     "Offen wie ein Scheunentor",
     "Ins Auge fallen",
-    "Ein Auge zudrücken",
     "Kein Blatt vor den Mund nehmen",
+    "Ein Auge zudrücken",
     "Aus der Reihe tanzen"
    ],
    "image": [
@@ -34632,7 +34632,7 @@
     "Nicht ohne sein",
     "Das setzt der Sache die Krone auf",
     "Mit Samthandschuhen anfassen",
-    "Bekannt wie ein bunter Hund"
+    "Ins Auge fallen"
    ],
    "image": [
     "Im Rampenlicht stehen",
@@ -34693,9 +34693,9 @@
     "Der Arsch auf Grundeis",
     "Ein Windei ausbrüten",
     "Da fress ich einen Besen",
+    "Es wird nichts so heiß gegessen, wie es gekocht wird",
     "Fisimatenten machen",
-    "Pustekuchen",
-    "Es wird nichts so heiß gegessen, wie es gekocht wird"
+    "Pustekuchen"
    ],
    "image": [
     "Die Rechnung ohne den Wirt machen",
@@ -34706,8 +34706,8 @@
     "In der Kreide stehen",
     "Auf den Putz hauen",
     "Da ist der Wurm drin",
-    "Schwitzen wie ein Schwein",
-    "Da liegt der Hund begraben"
+    "Da liegt der Hund begraben",
+    "Schwitzen wie ein Schwein"
    ],
    "sound": [
     "Durch den Wind sein",
@@ -35152,7 +35152,7 @@
     "Nur Bahnhof verstehen",
     "Butter bei die Fische",
     "Den Nagel auf den Kopf treffen",
-    "Licht ins Dunkel bringen"
+    "Etwas läuten hören"
    ],
    "image": [
     "Auf die Spitze treiben",
@@ -35231,7 +35231,7 @@
     "In die Hose gehen",
     "Einen Korb bekommen",
     "Das Handtuch werfen",
-    "Jemandem die Show stehlen"
+    "Alles auf eine Karte setzen"
    ],
    "sound": [
     "Durch die Bank",
@@ -35583,8 +35583,8 @@
     "Zwischen Tür und Angel",
     "Jemandem ein Bein stellen",
     "Hinz und Kunz",
-    "Ins Kraut schießen",
     "Ein Hansdampf in allen Gassen",
+    "Ins Kraut schießen",
     "Mit Kind und Kegel",
     "Das A und O",
     "Eulen nach Athen tragen",
@@ -35753,7 +35753,7 @@
     "Jemandem auf den Schlips treten",
     "Das ist nicht mein Bier",
     "Die beleidigte Leberwurst spielen",
-    "Etwas auf die leichte Schulter nehmen"
+    "Ein Auge zudrücken"
    ],
    "image": [
     "Etwas in den falschen Hals bekommen",
@@ -35928,8 +35928,8 @@
     "Das ist einsame Spitze",
     "Einen Gang nach Canossa machen",
     "Ums Verrecken",
-    "Das A und O",
     "Breit sein",
+    "Das A und O",
     "Das ist ein schmaler Grat",
     "Ab nach Kassel"
    ],
@@ -36492,8 +36492,8 @@
     "Auf Draht sein",
     "Mit Kanonen auf Spatzen schießen",
     "Das ist die Spitze des Eisbergs",
-    "Den Schuss nicht gehört haben",
     "Aus den Augen, aus dem Sinn",
+    "Den Schuss nicht gehört haben",
     "Auf dem Holzweg sein"
    ],
    "image": [
@@ -36826,8 +36826,8 @@
    "meaning": "Man hat großen Appetit auf etwas",
    "similar": [
     "Einen Bärenhunger haben",
-    "Wasser in den Augen haben",
     "Den Hals nicht voll kriegen",
+    "Wasser in den Augen haben",
     "Es brennt unter den Nägeln",
     "Schwitzen wie ein Schwein",
     "Die Kirschen in Nachbars Garten",
@@ -36841,8 +36841,8 @@
     "Wie Hechtsuppe ziehen",
     "Ins Gras beißen",
     "Den Braten riechen",
-    "Das Salz in der Suppe",
     "Den Hals nicht voll kriegen",
+    "Das Salz in der Suppe",
     "Die Löffel abgeben",
     "Da ist der Wurm drin",
     "Mit allen Wassern gewaschen sein",
@@ -36970,9 +36970,9 @@
     "Bei einem Handbreit Wasser",
     "Das ist ein schmaler Grat",
     "Stille Wasser sind tief",
+    "Das geht unter die Haut",
     "Wie ein Fisch auf dem Trockenen",
     "Kein Wasser halten können",
-    "Das geht unter die Haut",
     "Sich wie ein Fisch im Wasser fühlen"
    ],
    "image": [
@@ -37009,8 +37009,8 @@
    "similar": [
     "Ein gefundenes Fressen",
     "Wasser in den Bach tragen",
-    "Sich ins gemachte Bett legen",
     "Besser spät als nie",
+    "Sich ins gemachte Bett legen",
     "Das Wasser läuft im Mund zusammen",
     "Ein blindes Huhn findet auch mal ein Korn",
     "Schwein haben",
@@ -37131,8 +37131,8 @@
     "Mit dem eisernen Rechen",
     "Öl auf die Wogen gießen",
     "Ein Tropfen auf den heißen Stein",
-    "Das A und O",
     "Jemandem das Wasser abgraben",
+    "Das A und O",
     "Auf der Matte stehen",
     "In der Tinte sitzen",
     "Sein Licht unter den Scheffel stellen"
@@ -37263,8 +37263,8 @@
     "Rom wurde nicht an einem Tag erbaut",
     "Gut Ding will Weile haben",
     "Steter Tropfen höhlt den Stein",
-    "Der Drops ist noch nicht gelutscht",
     "Eine lange Leitung haben",
+    "Der Drops ist noch nicht gelutscht",
     "Es wurde auf die lange Bank geschoben",
     "Die Zeit drängt",
     "Der Rubel rollt",
@@ -37542,8 +37542,8 @@
     "Das A und O",
     "Auf der Matte stehen",
     "Auf taube Ohren stoßen",
-    "Kein Hahn kräht danach",
-    "Das ist kein Pappenstiel"
+    "Öl auf die Wogen gießen",
+    "Kein Hahn kräht danach"
    ],
    "sound": [
     "Kleinere Brötchen backen",
@@ -37592,8 +37592,8 @@
     "Schindluder treiben",
     "Hinter die Binde kippen",
     "Jemandem die Leviten lesen",
-    "Dich sticht wohl der Hafer",
     "Wasser in den Bach tragen",
+    "Dich sticht wohl der Hafer",
     "Eulen nach Athen tragen",
     "Sich den Mund verbrennen"
    ],
@@ -37604,8 +37604,8 @@
     "Mit allen Wassern gewaschen sein",
     "Das Wasser läuft im Mund zusammen",
     "Wasser auf die Mühle",
-    "Sekt oder Selters",
     "Ein Sturm im Wasserglas",
+    "Sekt oder Selters",
     "Öl auf die Wogen gießen",
     "Sein Licht unter den Scheffel stellen"
    ],
@@ -37728,8 +37728,8 @@
     "Ein Treppenwitz der Geschichte",
     "Auf Achse sein",
     "Seine Pappenheimer kennen",
-    "Mit beiden Beinen im Leben stehen",
-    "Öl auf die Wogen gießen"
+    "Öl auf die Wogen gießen",
+    "Mit beiden Beinen im Leben stehen"
    ],
    "sound": [
     "Dem Affen Zucker geben",
@@ -37859,8 +37859,8 @@
     "Rom wurde nicht an einem Tag erbaut",
     "Lange Rede, kurzer Sinn",
     "Am Scheideweg stehen",
-    "Auf Biegen und Brechen",
-    "An allen Ecken und Enden"
+    "An allen Ecken und Enden",
+    "Auf Biegen und Brechen"
    ],
    "image": [
     "Das A und O",
@@ -37939,8 +37939,8 @@
     "Gut Ding will Weile haben",
     "Ach du heilig's Blechle",
     "Sekt oder Selters",
-    "Das A und O",
     "Auf der faulen Haut liegen",
+    "Das A und O",
     "Schuster, bleib bei deinen Leisten"
    ],
    "sound": [
@@ -38110,8 +38110,8 @@
     "Es ist im Eimer",
     "Nicht das Gelbe vom Ei",
     "Das ist nicht auf meinem Mist gewachsen",
-    "Von der Rolle sein",
     "Keinen Heller wert sein",
+    "Von der Rolle sein",
     "In die Hose gehen"
    ],
    "sound": [
@@ -38166,7 +38166,7 @@
     "Das kommt nicht in die Tüte",
     "Da brat mir doch einer 'nen Storch",
     "Eher geht ein Kamel durch ein Nadelöhr",
-    "Das Blaue vom Himmel lügen"
+    "Wo der Pfeffer wächst"
    ],
    "image": [
     "Unter ferner liefen",
@@ -38242,8 +38242,8 @@
     "Auf die Spitze treiben",
     "An den Kragen gehen",
     "Ins gewetzte Messer rennen",
-    "Auf den Leim gehen",
     "Auf Messers Schneide stehen",
+    "Auf den Leim gehen",
     "Aufs Kreuz legen"
    ],
    "sound": [
@@ -38542,8 +38542,8 @@
     "Wie Hechtsuppe ziehen",
     "Ins Gras beißen",
     "Ein alter Zopf",
-    "Ein Strohwitwer sein",
     "Durch den Wind sein",
+    "Ein Strohwitwer sein",
     "Die Ohren spitzen"
    ],
    "sound": [
@@ -38642,14 +38642,14 @@
     "Schlafende Hunde wecken",
     "Jemandem etwas aufs Butterbrot schmieren",
     "Einen Affenzirkus veranstalten",
-    "Etwas aufs Tapet bringen"
+    "Jemandem in den Ohren liegen"
    ],
    "image": [
     "Eine andere Sau durchs Dorf treiben",
     "Alles über einen Kamm scheren",
     "Perlen vor die Säue werfen",
-    "Kein Hahn kräht danach",
     "Einen Bock schießen",
+    "Kein Hahn kräht danach",
     "Schindluder treiben",
     "Jemandem um den Bart gehen",
     "Den Bock zum Gärtner machen",
@@ -38733,7 +38733,7 @@
     "Jemanden übers Ohr hauen",
     "Böses im Schilde führen",
     "Jemandem ein Kuckucksei ins Nest legen",
-    "Jemanden an der Nase herumführen"
+    "Den Affen für jemanden spielen"
    ],
    "image": [
     "Das Fell über die Ohren ziehen",
@@ -39171,8 +39171,8 @@
   "In die Wüste schicken": {
    "meaning": "jemanden entlassen oder kaltstellen",
    "similar": [
-    "An die Luft setzen",
     "Jemanden vor die Tür setzen",
+    "An die Luft setzen",
     "Jemandem den Laufpass geben",
     "Jemanden zum Mond schießen",
     "Im Regen stehen lassen",
@@ -39230,8 +39230,8 @@
     "Aufs Kreuz legen",
     "Unter falscher Flagge",
     "Jemanden an der Nase herumführen",
-    "Jemandem einen Bären aufbinden",
     "Jemandem ein Kuckucksei ins Nest legen",
+    "Jemandem einen Bären aufbinden",
     "Das Fell über die Ohren ziehen",
     "Jemanden hinters Licht führen",
     "Jemandem Sand in die Augen streuen",
@@ -39336,8 +39336,8 @@
    "meaning": "Schneller arbeiten oder Tempo erhöhen",
    "similar": [
     "Eine Schippe drauflegen",
-    "Die Ärmel hochkrempeln",
     "Jemandem Beine machen",
+    "Die Ärmel hochkrempeln",
     "Sich ins Zeug legen",
     "Sich ein Bein ausreißen",
     "Die Zeit drängt",
@@ -39437,8 +39437,8 @@
     "Jemanden an der Nase herumführen",
     "Jemandem Sand in die Augen streuen",
     "Einen Strich durch die Rechnung machen",
-    "Jemandem ein X für ein U vormachen",
     "sich etwas abschminken",
+    "Jemandem ein X für ein U vormachen",
     "Jemanden auf den Arm nehmen"
    ],
    "image": [
@@ -39598,7 +39598,7 @@
     "Die Beine in die Hand nehmen",
     "Auf dem Schlauch stehen",
     "In der Kreide stehen",
-    "Im Rampenlicht stehen"
+    "Den Lückenbüßer spielen"
    ],
    "sound": [
     "Haus und Hof verspielen",
@@ -39694,8 +39694,8 @@
     "Ein alter Zopf",
     "Mit dem eisernen Rechen",
     "Offen wie ein Scheunentor",
-    "Ein Strohwitwer sein",
     "Ins Gras beißen",
+    "Ein Strohwitwer sein",
     "Wie der Ochs vorm Berg stehen"
    ],
    "sound": [
@@ -39864,8 +39864,8 @@
     "Sich ins Zeug legen",
     "Alles über einen Kamm scheren",
     "Ganz Ohr sein",
-    "Auf dem Schlauch stehen",
     "Den Hals nicht voll kriegen",
+    "Auf dem Schlauch stehen",
     "Mit etwas zu Rande kommen"
    ],
    "sound": [
@@ -40125,9 +40125,9 @@
     "Auf dem Holzweg sein",
     "Dreck am Stecken haben",
     "Sich die Beine in den Bauch stehen",
-    "Auf Messers Schneide stehen",
     "Das hat einen Haken",
-    "In die Wolle geraten"
+    "In die Wolle geraten",
+    "Zwei Fliegen mit einer Klappe schlagen"
    ],
    "sound": [
     "Wasser auf die Mühle",
@@ -40499,8 +40499,8 @@
     "Ein zweischneidiges Schwert",
     "Mit Ach und Krach",
     "Eine Kröte schlucken müssen",
-    "Zwei Paar Stiefel",
     "Eine harte Nuss zu knacken haben",
+    "Zwei Paar Stiefel",
     "Schief gewickelt sein"
    ],
    "image": [
@@ -40539,8 +40539,8 @@
     "Ein Hundeleben führen",
     "Das ist kein Hexenwerk",
     "Mit Ach und Krach",
-    "Dort steppt der Bär",
     "Eine harte Nuss zu knacken haben",
+    "Dort steppt der Bär",
     "Die Sache hat einen Pferdefuß",
     "Da beißt die Maus keinen Faden ab"
    ],
@@ -40552,9 +40552,9 @@
     "Mit beiden Beinen im Leben stehen",
     "Von der Rolle sein",
     "Besser der Spatz in der Hand",
-    "Kein Hahn kräht danach",
     "Bekannt wie ein bunter Hund",
-    "Es ist noch kein Meister vom Himmel gefallen"
+    "Es ist noch kein Meister vom Himmel gefallen",
+    "Kein Hahn kräht danach"
    ],
    "sound": [
     "Durch die Lappen gehen",
@@ -40594,8 +40594,8 @@
     "Bis zum bitteren Ende",
     "Eine harte Nuss zu knacken haben",
     "Unter verschärften Bedingungen",
-    "Die Zähne zusammenbeißen",
-    "Aller Anfang ist schwer"
+    "Aller Anfang ist schwer",
+    "Die Zähne zusammenbeißen"
    ],
    "image": [
     "Das Leben ist kein Ponyhof",
@@ -40744,10 +40744,10 @@
     "Die beleidigte Leberwurst spielen",
     "Nichts für ungut",
     "Das geht unter die Haut",
-    "Jemandem das Herz brechen",
     "Jemandem etwas unter die Nase reiben",
-    "An den Pranger stellen",
-    "Das Herz blutet mir"
+    "Jemandem das Herz brechen",
+    "Ein dickes Fell haben",
+    "An den Pranger stellen"
    ],
    "image": [
     "Jemandem auf den Magen schlagen",
@@ -41146,8 +41146,8 @@
     "Gut Ding will Weile haben",
     "Das ist so sicher wie das Amen in der Kirche",
     "Die Ruhe weg haben",
-    "Mir fällt ein Stein vom Herzen",
     "Den Lückenbüßer spielen",
+    "Mir fällt ein Stein vom Herzen",
     "Ich bin bedient"
    ],
    "sound": [
@@ -41231,7 +41231,7 @@
     "Einen Schlussstrich ziehen",
     "Es ist höchste Eisenbahn",
     "Die Ruhe weg haben",
-    "Eine andere Sau durchs Dorf treiben"
+    "Abwarten und Tee trinken"
    ],
    "image": [
     "Ich gehe mal in die Sonne",
@@ -41470,8 +41470,8 @@
     "Einen Vogel haben",
     "Ach du grüne Neune",
     "Sich nicht grün sein",
-    "Sich etwas an den Hut stecken können",
-    "Die Petersilie verhagelt"
+    "Die Petersilie verhagelt",
+    "Sich etwas an den Hut stecken können"
    ],
    "sound": [
     "Jemandem kein Haar krümmen",
@@ -41495,8 +41495,8 @@
     "Ein Sack Reis fällt um"
    ],
    "image": [
-    "Den Bach runter gehen",
     "Schwitzen wie ein Schwein",
+    "Den Bach runter gehen",
     "Rutsch mir den Buckel runter",
     "Jemandem schwimmen die Felle weg",
     "Es ist im Eimer",
@@ -41688,8 +41688,8 @@
     "Es geht um die Wurst",
     "Besser der Spatz in der Hand",
     "Am Scheideweg stehen",
-    "Ein Treppenwitz der Geschichte",
     "Das Blatt hat sich gewendet",
+    "Ein Treppenwitz der Geschichte",
     "Besser spät als nie",
     "Da ist noch Luft nach oben"
    ],
@@ -41733,8 +41733,8 @@
     "Wie ein aufgescheuchtes Huhn",
     "Im Dunkeln tappen",
     "Eine Krawatte haben",
-    "Wie ein begossener Pudel",
     "Das schwarze Schaf",
+    "Wie ein begossener Pudel",
     "Auf den Hund kommen",
     "In der Tinte sitzen",
     "In der Zwickmühle stecken"
@@ -41790,8 +41790,8 @@
     "Da wird der Hund in der Pfanne verrückt",
     "Wie ein aufgescheuchtes Huhn",
     "Da brat mir doch einer 'nen Storch",
-    "Das ist ja die Höhe",
     "Einen Vogel haben",
+    "Das ist ja die Höhe",
     "Den Vogel abgeschossen haben",
     "Die Hühner satteln",
     "Das ist zum Mäusemelken"
@@ -41853,8 +41853,8 @@
     "Die Hühner satteln",
     "Jemandem einen Vogel zeigen",
     "Ein schräger Vogel",
-    "Kein Hahn kräht danach",
     "Wie auf Eiern gehen",
+    "Kein Hahn kräht danach",
     "In Gänsefüßchen",
     "Wie ein begossener Pudel",
     "Mir platzt der Kragen",
@@ -41881,8 +41881,8 @@
     "Die Katze fällt immer auf die Füße",
     "Es ist noch kein Meister vom Himmel gefallen",
     "Ohne Fleiß kein Preis",
-    "Morgenstund hat Gold im Mund",
     "Nicht aller Tage Abend",
+    "Morgenstund hat Gold im Mund",
     "Das Zeug dazu haben",
     "Ein Schuss ins Blaue",
     "Besser der Spatz in der Hand",
@@ -42130,9 +42130,9 @@
    "similar": [
     "Wie ein aufgescheuchtes Huhn",
     "Aussehen wie ein Affe auf dem Schleifstein",
+    "In Sack und Asche gehen",
     "Ein Mauerblümchen sein",
     "Wie ein Fisch auf dem Trockenen",
-    "In Sack und Asche gehen",
     "Schwitzen wie ein Schwein",
     "Auf den Hund kommen",
     "Sich zum Affen machen",
@@ -42147,8 +42147,8 @@
     "Da wird der Hund in der Pfanne verrückt",
     "Wie Schmidts Katze",
     "Ein armes Schwein",
-    "Wie ein Fisch auf dem Trockenen",
     "Schwitzen wie ein Schwein",
+    "Wie ein Fisch auf dem Trockenen",
     "Von der Schippe springen"
    ],
    "sound": [
@@ -42244,8 +42244,8 @@
     "Ins Gras beißen",
     "Am Hungertuch nagen",
     "Alles über einen Kamm scheren",
-    "Wie Hechtsuppe ziehen",
     "Das Wasser läuft im Mund zusammen",
+    "Wie Hechtsuppe ziehen",
     "Die Hühner satteln",
     "Zur Schnecke machen",
     "Ein armes Schwein",
@@ -42381,8 +42381,8 @@
     "Den Hals nicht voll kriegen",
     "Schwitzen wie ein Schwein",
     "Einen dicken Hals haben",
-    "Sich die Beine in den Bauch stehen",
     "Das ist ein dicker Hund",
+    "Sich die Beine in den Bauch stehen",
     "Es brennt unter den Nägeln",
     "Die Schnauze voll haben"
    ],
@@ -42395,8 +42395,8 @@
     "Schwein haben",
     "Ein Stück vom Kuchen abhaben wollen",
     "Das Wasser läuft im Mund zusammen",
-    "Ein gefundenes Fressen",
-    "Dort steppt der Bär"
+    "Das ist doch Jägerlatein",
+    "Ein gefundenes Fressen"
    ],
    "sound": [
     "Das Pendel schlägt in die andere Richtung aus",
@@ -42417,8 +42417,8 @@
    "meaning": "heimlich zuhören, unbemerkt dabei sein",
    "similar": [
     "Die Ohren spitzen",
-    "Katz und Maus spielen",
     "Flöhe husten hören",
+    "Katz und Maus spielen",
     "Ganz Ohr sein",
     "Sich aus dem Staub machen",
     "Auf Draht sein",
@@ -42460,8 +42460,8 @@
     "Jemandem Brei ums Maul schmieren",
     "Wie die Made im Speck leben",
     "Das Fell über die Ohren ziehen",
-    "Auf den Leim gehen",
-    "Zwei Fliegen mit einer Klappe schlagen"
+    "Zwei Fliegen mit einer Klappe schlagen",
+    "Den Braten riechen"
    ],
    "image": [
     "Da beißt die Maus keinen Faden ab",
@@ -42469,10 +42469,10 @@
     "Das ist zum Mäusemelken",
     "Wie die Made im Speck leben",
     "Keinen Hund vom Ofen locken",
+    "Der Hahn im Korb sein",
     "Ein armes Schwein",
     "Das Schwein pfeift",
     "In Gänsefüßchen",
-    "Der Hahn im Korb sein",
     "Das ist doch Jägerlatein"
    ],
    "sound": [
@@ -42521,9 +42521,9 @@
     "Das sind kleine Fische",
     "Seine Schäfchen im Trockenen haben",
     "Sich auf die Zunge beißen",
-    "Es wird nichts so heiß gegessen, wie es gekocht wird",
     "Das ist doch Jägerlatein",
-    "Die Klappe halten"
+    "Die Klappe halten",
+    "Es wird nichts so heiß gegessen, wie es gekocht wird"
    ],
    "image": [
     "Keinen Hund vom Ofen locken",
@@ -42720,7 +42720,7 @@
     "Jemandem auf den Schlips treten",
     "Jemandem auf den Magen schlagen",
     "Stolpersteine in den Weg legen",
-    "Die Suppe auslöffeln müssen"
+    "Jemandem einen Strick drehen"
    ],
    "image": [
     "Das Salz in der Suppe",
@@ -42752,13 +42752,13 @@
    "meaning": "wenn alle mitreden, wird es schlecht",
    "similar": [
     "Viel Porzellan zerschlagen",
-    "Jemandem die Suppe versalzen",
     "Jemandem in die Suppe spucken",
+    "Jemandem die Suppe versalzen",
     "Kleinvieh macht auch Mist",
     "Wenn der Kuchen spricht, schweigen die Krümel",
     "Eine Schwalbe macht noch keinen Sommer",
-    "Auch nur mit Wasser kochen",
     "Öl ins Feuer gießen",
+    "Auch nur mit Wasser kochen",
     "Die Qual der Wahl",
     "Alle Wasser laufen ins Meer"
    ],
@@ -42915,8 +42915,8 @@
     "Jemandem etwas aufs Butterbrot schmieren",
     "Jemandem einen Bären aufbinden",
     "Jemanden übers Ohr hauen",
-    "Jemanden an der Nase herumführen",
-    "Jemandem ein Kuckucksei ins Nest legen"
+    "Jemandem ein Kuckucksei ins Nest legen",
+    "Jemanden an der Nase herumführen"
    ],
    "image": [
     "Jemandem auf den Keks gehen",
@@ -43057,8 +43057,8 @@
    "image": [
     "Den Nagel auf den Kopf treffen",
     "Ein dickes Fell haben",
-    "Das hat einen Haken",
     "Ein Brett vor dem Kopf haben",
+    "Das hat einen Haken",
     "Sich den Kopf zerbrechen",
     "Einen Knall haben",
     "Sich etwas unter den Nagel reißen",
@@ -43131,8 +43131,8 @@
     "Ins Schwarze treffen",
     "Sich ins gemachte Bett legen",
     "Eine Extrawurst bekommen",
-    "Das Ei des Kolumbus",
     "Schwein haben",
+    "Das Ei des Kolumbus",
     "Wie die Made im Speck leben",
     "Die Chemie stimmt"
    ],
@@ -43341,8 +43341,8 @@
    "meaning": "Unsinn reden",
    "similar": [
     "Schall und Rauch",
-    "Das ist doch Jägerlatein",
     "Sich den Mund fusselig reden",
+    "Das ist doch Jägerlatein",
     "Das Blaue vom Himmel lügen",
     "Einem etwas vom Pferd erzählen",
     "Um den heißen Brei herumreden",
@@ -43450,8 +43450,8 @@
     "Ein Auge auf jemanden werfen",
     "Sich mit fremden Federn schmücken",
     "Quark im Schaufenster",
-    "Mit jemandem ist nicht gut Kirschen essen",
     "Lange Finger machen",
+    "Mit jemandem ist nicht gut Kirschen essen",
     "Das ist nicht auf meinem Mist gewachsen"
    ],
    "image": [
@@ -43617,8 +43617,8 @@
     "Die Beine in die Hand nehmen",
     "Einen Zahn zulegen",
     "Mit harten Bandagen kämpfen",
-    "Auf Biegen und Brechen",
-    "Aus dem Kreuz haben"
+    "Auf dem Zahnfleisch gehen",
+    "Auf Biegen und Brechen"
    ],
    "image": [
     "Die Beine in die Hand nehmen",
@@ -43725,8 +43725,8 @@
     "Auf taube Ohren stoßen",
     "Im Regen stehen lassen",
     "Den Kopf in den Sand stecken",
-    "Kalte Füße bekommen",
     "Um den heißen Brei herumreden",
+    "Kalte Füße bekommen",
     "In die Wüste schicken",
     "Einen Korb bekommen",
     "Im Stich lassen"
@@ -43827,16 +43827,16 @@
     "Etwas an den Nagel hängen",
     "Den Hals nicht voll kriegen",
     "Ende Gelände",
-    "Der Geduldsfaden reißt",
-    "Das ist kalter Kaffee"
+    "Das ist kalter Kaffee",
+    "Der Geduldsfaden reißt"
    ],
    "image": [
     "Die Schnauze voll haben",
     "Sich an die eigene Nase fassen",
     "Auf die Nase fallen",
     "Immer der Nase nach",
-    "Die Nase rümpfen",
     "Den Hals nicht voll kriegen",
+    "Die Nase rümpfen",
     "Seine Nase in alles stecken",
     "Etwas in den falschen Hals bekommen",
     "Die Ruhe weg haben",
@@ -43973,8 +43973,8 @@
     "Seine Nase in alles stecken",
     "Sich ins Fäustchen lachen",
     "Jemanden an der Nase herumführen",
-    "Die Schnauze voll haben",
     "Jemandem den Hals umdrehen",
+    "Die Schnauze voll haben",
     "Die beleidigte Leberwurst spielen"
    ],
    "image": [
@@ -44032,8 +44032,8 @@
     "Ein Hansdampf in allen Gassen",
     "Jemandem etwas unter die Nase reiben",
     "Die Nase voll haben",
-    "Auf Draht sein",
-    "Jemandem auf die Finger schauen"
+    "Jemandem auf die Finger schauen",
+    "Auf Draht sein"
    ],
    "image": [
     "Sich an die eigene Nase fassen",
@@ -44105,7 +44105,7 @@
     "Einem etwas vom Pferd erzählen",
     "Fisimatenten machen",
     "Lügen haben kurze Beine",
-    "Jemanden übers Ohr hauen"
+    "Luftschlösser bauen"
    ],
    "image": [
     "Sich etwas aus dem Ärmel schütteln",
@@ -44175,8 +44175,8 @@
    "similar": [
     "Mit Argusaugen",
     "Auf Draht sein",
-    "Auf der Pike haben",
     "Jemanden um den kleinen Finger wickeln",
+    "Auf der Pike haben",
     "In flagranti erwischen",
     "Jemandem auf den Zahn fühlen",
     "In die Karten sehen",
@@ -44273,8 +44273,8 @@
     "Sich etwas unter den Nagel reißen",
     "Über den Tisch ziehen",
     "Das Fell über die Ohren ziehen",
-    "Sich die Finger verbrennen",
     "Sich mit fremden Federn schmücken",
+    "Sich die Finger verbrennen",
     "Zwei linke Hände haben",
     "Den Kuckuck aufkleben",
     "Vom Stamme Nimm",
@@ -44337,8 +44337,8 @@
     "Hals- und Beinbruch",
     "Auf Holz klopfen",
     "Schwein haben",
-    "Ein blindes Huhn findet auch mal ein Korn",
     "Jemandem unter die Arme greifen",
+    "Ein blindes Huhn findet auch mal ein Korn",
     "Einen grünen Daumen haben",
     "Eine Hand wäscht die andere",
     "Jemandem nicht das Schwarze unter den Fingernägeln gönnen",
@@ -44431,8 +44431,8 @@
     "Jemandem sein Herz ausschütten",
     "Jemandem auf den Schlips treten",
     "Salz in die Wunde streuen",
-    "Das ist ein Schlag ins Gesicht",
     "Jemandem auf den Magen schlagen",
+    "Das ist ein Schlag ins Gesicht",
     "Das geht unter die Haut",
     "Wasser in den Augen haben",
     "In die Brüche gehen"
@@ -44549,8 +44549,8 @@
     "Nicht auf den Mund gefallen sein",
     "Das übersteigt meinen Horizont",
     "Etwas in den falschen Hals bekommen",
-    "Eine Schraube locker haben",
-    "Die Klappe halten"
+    "Die Klappe halten",
+    "Eine Schraube locker haben"
    ],
    "image": [
     "Sein Herz auf der Zunge tragen",
@@ -44600,8 +44600,8 @@
     "Etwas liegt mir auf der Zunge",
     "Die Zähne zusammenbeißen",
     "Sich den Mund verbrennen",
-    "Einen Frosch im Hals haben",
-    "Mit etwas hinter dem Berg halten"
+    "Mit etwas hinter dem Berg halten",
+    "Einen Frosch im Hals haben"
    ],
    "image": [
     "Sich die Zähne ausbeißen",
@@ -44651,15 +44651,15 @@
   "Sich die Haare raufen": {
    "meaning": "Man ist so frustriert, dass man fast durchdreht",
    "similar": [
-    "Das ist zum Mäusemelken",
     "Der Geduldsfaden reißt",
     "Mir platzt der Kragen",
+    "Das ist zum Mäusemelken",
     "Aus der Haut fahren",
     "Die Wände hochgehen",
     "Sich die Zähne ausbeißen",
     "Die Galle läuft über",
     "Schief gewickelt sein",
-    "Haare auf den Zähnen haben",
+    "Einen dicken Hals haben",
     "Den Kopf verlieren"
    ],
    "image": [
@@ -44708,12 +44708,12 @@
     "Mit heiler Haut davonkommen",
     "Jemandem auf den Schlips treten",
     "Kein Wässerchen trüben können",
-    "Mit einem blauen Auge davonkommen",
     "Kein Zacken aus der Krone brechen",
+    "Mit einem blauen Auge davonkommen",
     "Jemandem in die Suppe spucken",
     "Sich nicht die Butter vom Brot nehmen lassen",
     "Jemandem nicht das Schwarze unter den Fingernägeln gönnen",
-    "Einem den Pelz waschen, ohne ihn nass zu machen"
+    "Nicht verknusen können"
    ],
    "image": [
     "Jemandem den Kopf waschen",
@@ -44753,7 +44753,7 @@
     "Auf Messers Schneide stehen",
     "Mit Hängen und Würgen",
     "Es ist höchste Eisenbahn",
-    "Im Handumdrehen"
+    "Sich auf dünnem Eis bewegen"
    ],
    "image": [
     "Ein alter Zopf",
@@ -44900,10 +44900,10 @@
     "Mit dem Kopf durch die Wand wollen",
     "Sich die Haare raufen",
     "Grütze im Kopf haben",
-    "Sich die Zähne ausbeißen",
     "Mit seinem Latein am Ende sein",
-    "Flausen im Kopf haben",
-    "Das ist zum Mäusemelken"
+    "Sich die Zähne ausbeißen",
+    "Das ist zum Mäusemelken",
+    "Flausen im Kopf haben"
    ],
    "image": [
     "Flausen im Kopf haben",
@@ -45064,13 +45064,13 @@
   "Mit einem blauen Auge davonkommen": {
    "meaning": "Man kommt mit nur kleinen Folgen davon",
    "similar": [
-    "Mit heiler Haut davonkommen",
     "Ein Auge zudrücken",
+    "Mit heiler Haut davonkommen",
     "Das sind kleine Fische",
     "Das ist ein Klacks",
     "Von der Schippe springen",
-    "Jemandem kein Haar krümmen",
     "Ein Zacken in der Krone",
+    "Jemandem kein Haar krümmen",
     "Der Kopf wird nicht abreißen",
     "Etwas auf die leichte Schulter nehmen",
     "Ein Sack Reis fällt um"
@@ -45079,11 +45079,11 @@
     "Ein Auge zudrücken",
     "Aus den Augen, aus dem Sinn",
     "Unter vier Augen",
-    "Blau sein",
     "Das Blaue vom Himmel lügen",
+    "Blau sein",
     "Zu tief ins Glas schauen",
-    "Blau machen",
     "Jemandem Sand in die Augen streuen",
+    "Blau machen",
     "Wie auf Eiern gehen",
     "Im Handumdrehen"
    ],
@@ -45140,8 +45140,8 @@
    "similar": [
     "Im Rampenlicht stehen",
     "Ein Auge auf jemanden werfen",
-    "Ein Brett vor dem Kopf haben",
     "Jemandem die Show stehlen",
+    "Ein Brett vor dem Kopf haben",
     "Mit Argusaugen",
     "Auf Draht sein",
     "Große Augen machen",
@@ -45420,8 +45420,8 @@
     "Auf den Wecker gehen",
     "Jemandem auf den Senkel gehen",
     "Sich den Mund fusselig reden",
-    "Jemandem etwas aufs Butterbrot schmieren",
     "Jemandem einen Floh ins Ohr setzen",
+    "Jemandem etwas aufs Butterbrot schmieren",
     "Jemandem auf die Pelle rücken",
     "Auf taube Ohren stoßen",
     "Jemandem einen Blumenkohl ans Ohr quatschen",
@@ -45436,8 +45436,8 @@
     "Das Gras wachsen hören",
     "Auf taube Ohren stoßen",
     "Das Fell über die Ohren ziehen",
-    "Sich hinter die Ohren schreiben",
-    "Das Blaue vom Himmel lügen"
+    "Das Blaue vom Himmel lügen",
+    "Sich hinter die Ohren schreiben"
    ],
    "sound": [
     "Flöhe husten hören",
@@ -45576,8 +45576,8 @@
     "Jemandem einen Blumenkohl ans Ohr quatschen",
     "Einen Korb bekommen",
     "Ganz Ohr sein",
-    "Die Ohren spitzen",
     "Kein Hahn kräht danach",
+    "Die Ohren spitzen",
     "Den Knall nicht gehört haben",
     "Damit lockt man keinen Hund hinter dem Ofen hervor",
     "Weg vom Fenster sein"
@@ -45625,8 +45625,8 @@
     "Die beleidigte Leberwurst spielen",
     "Die Ohren steif halten",
     "Einen langen Atem haben",
-    "Stur wie ein Esel",
     "Kein Zacken aus der Krone brechen",
+    "Stur wie ein Esel",
     "Nicht auf den Mund gefallen sein",
     "Nichts für ungut",
     "Etwas auf die leichte Schulter nehmen",
@@ -45873,7 +45873,7 @@
     "Ums Verrecken",
     "Alles über einen Leisten schlagen",
     "Auf Gedeih und Verderb",
-    "Um Haaresbreite"
+    "Unter aller Sau"
    ],
    "image": [
     "Mit allen Wassern gewaschen sein",
@@ -45997,8 +45997,8 @@
     "Jemandem die Leviten lesen",
     "Einen Denkzettel verpassen",
     "Jemandem den Marsch blasen",
-    "Zeigen, was eine Harke ist",
     "Jemandem den Kopf waschen",
+    "Zeigen, was eine Harke ist",
     "Wo der Zimmermann das Loch gelassen hat",
     "An den Kragen gehen",
     "Das Ende der Fahnenstange"
@@ -46007,9 +46007,9 @@
     "Jemanden in die Pfanne hauen",
     "Jemandem um den Bart gehen",
     "Jemandem auf den Schlips treten",
-    "Das hat einen Haken",
     "Auf die Pauke hauen",
     "Jemandem auf den Magen schlagen",
+    "Das hat einen Haken",
     "Auf den Putz hauen",
     "Den Nagel auf den Kopf treffen",
     "Jemanden aufs Korn nehmen",
@@ -46140,8 +46140,8 @@
     "In den Startlöchern stehen",
     "Auf dem Zahnfleisch gehen",
     "Auf Krawall gebürstet sein",
-    "Alle Register ziehen",
-    "Um Kopf und Kragen"
+    "Um Kopf und Kragen",
+    "Alle Register ziehen"
    ],
    "image": [
     "Die Zähne zusammenbeißen",
@@ -46376,8 +46376,8 @@
     "Rot sehen",
     "Jemandem auf den Schlips treten",
     "Sich die Haare raufen",
-    "Nicht verknusen können",
     "Gift und Galle spucken",
+    "Nicht verknusen können",
     "Auf die Palme bringen"
    ],
    "image": [
@@ -46418,8 +46418,8 @@
     "Die Ärmel hochkrempeln",
     "Auf Achse sein",
     "Zwischen Tür und Angel",
-    "Eine Krawatte haben",
     "Mit dem Rücken zur Wand stehen",
+    "Eine Krawatte haben",
     "Sich den Arsch aufreißen"
    ],
    "image": [
@@ -46645,7 +46645,7 @@
     "Jemanden ins Bockshorn jagen",
     "Jemandem Knüppel zwischen die Beine werfen",
     "Die Zeit drängt",
-    "Sich die Beine in den Bauch stehen"
+    "Etwas anzetteln"
    ],
    "image": [
     "Jemandem ein Bein stellen",
@@ -46683,7 +46683,7 @@
     "Sich nicht die Butter vom Brot nehmen lassen",
     "Ein Fels in der Brandung",
     "Sich die Beine in den Bauch stehen",
-    "Klare Kante zeigen"
+    "In die Bresche springen"
    ],
    "image": [
     "Mit beiden Beinen im Leben stehen",
@@ -46798,11 +46798,11 @@
     "Auf Teufel komm raus",
     "Etwas übers Knie brechen",
     "Sein Herz auf der Zunge tragen",
-    "Knall und Fall",
     "Kein Blatt vor den Mund nehmen",
+    "Knall und Fall",
     "Ein Schuss ins Blaue",
     "Mit der Tür ins Haus fallen",
-    "Ins kalte Wasser geworfen werden"
+    "Etwas läuten hören"
    ],
    "image": [
     "Etwas auf die leichte Schulter nehmen",
@@ -46889,8 +46889,8 @@
     "Zur Schnecke machen",
     "Eine Schwalbe machen",
     "Sein Herz auf der Zunge tragen",
-    "Einen Frosch im Hals haben",
     "Wenn Schweine Flügel hätten",
+    "Einen Frosch im Hals haben",
     "Ein Mauerblümchen sein",
     "Etwas liegt mir auf der Zunge",
     "Eine Nachteule sein"
@@ -47030,8 +47030,8 @@
     "Über den Berg sein",
     "Drei Kreuze machen",
     "Die Ruhe weg haben",
-    "Der Knoten platzt",
     "Aus dem Schneider sein",
+    "Der Knoten platzt",
     "Den Kopf aus der Schlinge ziehen",
     "Seine Schäfchen im Trockenen haben",
     "In trockenen Tüchern sein",
@@ -47232,8 +47232,8 @@
     "Aller Anfang ist schwer",
     "Die Feuertaufe bestehen",
     "Steter Tropfen höhlt den Stein",
-    "Das Leben ist kein Ponyhof",
     "Grün hinter den Ohren sein",
+    "Das Leben ist kein Ponyhof",
     "Eine Schwalbe macht noch keinen Sommer"
    ],
    "image": [
@@ -47243,8 +47243,8 @@
     "Gut Ding will Weile haben",
     "Auf der faulen Haut liegen",
     "Wie es im Buche steht",
-    "Das A und O",
     "Die alte Leier",
+    "Das A und O",
     "Ach du grüne Neune",
     "Es faustdick hinter den Ohren haben"
    ],
@@ -47345,8 +47345,8 @@
     "Keinen grünen Zweig gewinnen",
     "Die Zeit drängt",
     "Steter Tropfen höhlt den Stein",
-    "Zeit ist Geld",
     "Der frühe Vogel fängt den Wurm",
+    "Zeit ist Geld",
     "Die Quittung erhalten",
     "Eine brotlose Kunst",
     "Übung macht den Meister"
@@ -47423,7 +47423,7 @@
     "Die Zeit drängt",
     "Der Zug ist abgefahren",
     "Wer zuletzt lacht, lacht am besten",
-    "Die Uhr ist abgelaufen"
+    "Morgenstund hat Gold im Mund"
    ],
    "image": [
     "Gut Ding will Weile haben",
@@ -47628,8 +47628,8 @@
    "meaning": "Manchmal bringt Stille mehr als viele Worte",
    "similar": [
     "Den Mund halten",
-    "Stille Wasser sind tief",
     "Die Klappe halten",
+    "Stille Wasser sind tief",
     "Sich auf die Zunge beißen",
     "Den Mantel des Schweigens über etwas breiten",
     "Wenn der Kuchen spricht, schweigen die Krümel",
@@ -47679,13 +47679,13 @@
    "similar": [
     "Quark im Schaufenster",
     "Das hat einen Haken",
-    "Die Sache hat einen Pferdefuß",
     "Nicht das Gelbe vom Ei",
+    "Die Sache hat einen Pferdefuß",
     "Stille Wasser sind tief",
     "Ein Wolf im Schafspelz",
     "Das ist die Spitze des Eisbergs",
-    "Es wird nichts so heiß gegessen, wie es gekocht wird",
     "Das ist ein falscher Film",
+    "Es wird nichts so heiß gegessen, wie es gekocht wird",
     "Eine Schwalbe macht noch keinen Sommer"
    ],
    "image": [
@@ -47779,8 +47779,8 @@
     "Alle Wasser laufen ins Meer",
     "Viel Wasser den Rhein hinunterfließen lassen",
     "Es ist noch nicht aller Tage Abend",
-    "Der Drops ist noch nicht gelutscht",
-    "Alle Wege führen nach Rom"
+    "Alle Wege führen nach Rom",
+    "Der Drops ist noch nicht gelutscht"
    ],
    "image": [
     "Ein Tropfen auf den heißen Stein",
@@ -47885,8 +47885,8 @@
     "Wasser predigen und Wein trinken",
     "Asche auf dein Haupt",
     "Als Prügelknabe herhalten",
-    "Ein Auge zudrücken",
     "Sich an die eigene Nase fassen",
+    "Ein Auge zudrücken",
     "Den schwarzen Peter zuschieben",
     "Der Sündenbock",
     "Sein Fett wegbekommen",
@@ -48609,9 +48609,9 @@
     "Auf dem Schlauch stehen",
     "Nicht auf dem Schirm haben",
     "Von Tuten und Blasen keine Ahnung haben",
-    "Mein Name ist Hase",
     "Weder Hand noch Fuß haben",
-    "Mit seinem Latein am Ende sein"
+    "Mit seinem Latein am Ende sein",
+    "Mein Name ist Hase"
    ],
    "image": [
     "In den Schatten stellen",
@@ -48644,8 +48644,8 @@
     "Die Katze aus dem Sack lassen",
     "Die Karten auf den Tisch legen",
     "Klar wie Kloßbrühe",
-    "Auf den Trichter kommen",
     "Im Trüben fischen",
+    "Auf den Trichter kommen",
     "Zwischen den Zeilen lesen",
     "Jemandem auf die Sprünge helfen",
     "Mit etwas hinter dem Berg halten",
@@ -48842,8 +48842,8 @@
     "Schmiere stehen",
     "In der Zwickmühle stecken",
     "Etwas anzetteln",
-    "Wieder auf der Matte stehen",
     "In die Puschen kommen",
+    "Wieder auf der Matte stehen",
     "In trockenen Tüchern sein",
     "Etwas auf dem Kasten haben",
     "Es steht Spitz auf Knopf",
@@ -48877,8 +48877,8 @@
     "Auf den letzten Drücker",
     "Jemandem das Handwerk legen",
     "Im Handumdrehen",
-    "Die Klappe halten",
     "In den Sack hauen",
+    "Die Klappe halten",
     "Einen Schlussstrich ziehen"
    ],
    "image": [
@@ -49063,8 +49063,8 @@
     "Es ist im Eimer",
     "Auf die Nase fallen",
     "Im Sande verlaufen",
-    "Vermasseln",
     "Das Kind ist in den Brunnen gefallen",
+    "Vermasseln",
     "Auf die Schnauze fallen",
     "Ein Rohrkrepierer"
    ],
@@ -49177,8 +49177,8 @@
    "similar": [
     "Mit offenen Karten spielen",
     "Die Katze aus dem Sack lassen",
-    "Offen wie ein Scheunentor",
     "In die Karten sehen",
+    "Offen wie ein Scheunentor",
     "Tacheles reden",
     "Reinen Wein einschenken",
     "Sein Herz auf der Zunge tragen",
@@ -49404,8 +49404,8 @@
    "meaning": "das Thema ist erledigt, nicht mehr drüber nachdenken",
    "similar": [
     "Schwamm drüber",
-    "Ende Gelände",
     "Einen Schlussstrich ziehen",
+    "Ende Gelände",
     "Etwas an den Nagel hängen",
     "Kein Hahn kräht danach",
     "Es ist im Eimer",
@@ -49442,10 +49442,10 @@
    "meaning": "eine winzige Hilfe, die nichts verändert",
    "similar": [
     "Wasser in den Bach tragen",
-    "Sisyphusarbeit",
     "Eulen nach Athen tragen",
-    "Für die Katz sein",
+    "Sisyphusarbeit",
     "Öl ins Feuer gießen",
+    "Für die Katz sein",
     "Pustekuchen",
     "Schall und Rauch",
     "Auch nur mit Wasser kochen",
@@ -49645,8 +49645,8 @@
     "Auf die Spitze treiben",
     "Das Ende der Fahnenstange",
     "Ein Stein des Anstoßes",
-    "Auf Granit beißen",
     "Auf Messers Schneide stehen",
+    "Auf Granit beißen",
     "Das ist die Spitze des Eisbergs"
    ],
    "sound": [
@@ -49751,8 +49751,8 @@
     "Sich die Haare raufen",
     "Aus dem letzten Loch pfeifen",
     "Schief gewickelt sein",
-    "Bis zum Hals in Arbeit stecken",
-    "Nur noch ein Schatten seiner selbst"
+    "Nur noch ein Schatten seiner selbst",
+    "Bis zum Hals in Arbeit stecken"
    ],
    "image": [
     "Sich wie ein Fisch im Wasser fühlen",
@@ -50170,16 +50170,16 @@
   "Auf Nummer sicher gehen": {
    "meaning": "sich absichern, nichts dem Zufall überlassen",
    "similar": [
-    "Besser der Spatz in der Hand",
     "Lieber den Spatz in der Hand als die Taube auf dem Dach",
+    "Besser der Spatz in der Hand",
     "Auf Draht sein",
     "Alle Eier in einen Korb legen",
     "Brief und Siegel darauf geben",
     "Das ist so sicher wie das Amen in der Kirche",
+    "Wie auf Eiern gehen",
     "Seine Schäfchen im Trockenen haben",
     "Alles auf eine Karte setzen",
-    "In trockenen Tüchern sein",
-    "Wie auf Eiern gehen"
+    "In trockenen Tüchern sein"
    ],
    "image": [
     "Wie auf Eiern gehen",
@@ -50649,8 +50649,8 @@
     "Die Zeit drängt",
     "Die Zeit ist abgelaufen",
     "Zeit ist Geld",
-    "Eine ruhige Kugel schieben",
     "Schindluder treiben",
+    "Eine ruhige Kugel schieben",
     "Die Uhr ist abgelaufen",
     "Sich die Beine in den Bauch stehen",
     "Fisimatenten machen"
@@ -50664,8 +50664,8 @@
     "Ins offene Messer laufen",
     "Aufs Kreuz legen",
     "Das Messer in der Hose haben",
-    "An den Kragen gehen",
-    "Auf Messers Schneide stehen"
+    "Auf Messers Schneide stehen",
+    "An den Kragen gehen"
    ],
    "sound": [
     "Es zieht sich wie ein roter Faden hindurch",
@@ -50727,9 +50727,9 @@
     "Auf den fahrenden Zug aufspringen",
     "Die Zeit ist abgelaufen",
     "Die Uhr ist abgelaufen",
+    "Das Blatt hat sich gewendet",
     "Schnee von gestern",
-    "Ein alter Mann ist doch kein D-Zug",
-    "Das Blatt hat sich gewendet"
+    "Ein alter Mann ist doch kein D-Zug"
    ],
    "image": [
     "Die Zeit drängt",
@@ -50838,7 +50838,7 @@
     "Die Katze beißt sich in den Schwanz",
     "Die Hose mit der Beißzange anziehen",
     "Es faustdick hinter den Ohren haben",
-    "Eine lange Leitung haben"
+    "Um den heißen Brei herumreden"
    ],
    "image": [
     "Das fünfte Rad am Wagen sein",
@@ -50894,8 +50894,8 @@
    "similar": [
     "Ein Hansdampf in allen Gassen",
     "Alle Wege führen nach Rom",
-    "Alle Register ziehen",
     "Etwas abklappern",
+    "Alle Register ziehen",
     "Alle Wasser laufen ins Meer",
     "Am Ende der Welt",
     "Durch die Bank",
@@ -51004,7 +51004,7 @@
     "Auch nur mit Wasser kochen",
     "Nicht das Gelbe vom Ei",
     "Nur Bahnhof verstehen",
-    "Käse reden"
+    "Bekannt wie ein bunter Hund"
    ],
    "image": [
     "Ein Hansdampf in allen Gassen",
@@ -51106,8 +51106,8 @@
     "Das ist ja die Höhe",
     "An der Waffel haben",
     "Einen Stich haben",
-    "Einen Bock schießen",
     "Einen Knall haben",
+    "Einen Bock schießen",
     "Ins offene Messer laufen",
     "Das geht über die Hutschnur",
     "Den Schalk im Nacken haben",
@@ -51209,8 +51209,8 @@
    "similar": [
     "Keinen Hund vom Ofen locken",
     "Kein Hahn kräht danach",
-    "Null Bock haben",
     "Auf taube Ohren stoßen",
+    "Null Bock haben",
     "Pustekuchen",
     "Das ist kalter Kaffee",
     "Quark im Schaufenster",
@@ -51306,8 +51306,8 @@
     "Einem sind die Pferde durchgegangen",
     "Kleinvieh macht auch Mist",
     "Das Pferd von hinten aufzäumen",
-    "Schwein haben",
     "Flöhe husten hören",
+    "Schwein haben",
     "Dich sticht wohl der Hafer",
     "Dreck am Stecken haben",
     "Die Pferde scheu machen"
@@ -51357,8 +51357,8 @@
    "similar": [
     "Das hat einen Haken",
     "Da ist der Wurm drin",
-    "Da liegt der Hase im Pfeffer",
     "Ein Zacken in der Krone",
+    "Da liegt der Hase im Pfeffer",
     "Das ist die Spitze des Eisbergs",
     "Ein Haar in der Suppe finden",
     "Wissen, wo einen der Schuh drückt",
@@ -52025,9 +52025,9 @@
     "Butter bei die Fische",
     "Den Affen für jemanden spielen",
     "Scher dich zum Henker",
+    "Das fünfte Rad am Wagen sein",
     "Den Schalk im Nacken haben",
-    "Dich sticht wohl der Hafer",
-    "Scherz beiseite"
+    "Du kannst mir den Hobel blasen"
    ],
    "image": [
     "Ach du grüne Neune",
@@ -52362,11 +52362,11 @@
    "similar": [
     "Das ist ein dicker Hund",
     "Das A und O",
-    "Das ist die Spitze des Eisbergs",
     "Das ist einsame Spitze",
+    "Das ist die Spitze des Eisbergs",
     "Die erste Geige spielen",
-    "Das ist kein Pappenstiel",
     "Das setzt der Sache die Krone auf",
+    "Das ist kein Pappenstiel",
     "Es geht um die Wurst",
     "Der springende Punkt",
     "Ein Stück vom Kuchen abhaben wollen"
@@ -52412,8 +52412,8 @@
     "Jemandem auf den Schlips treten",
     "Jemanden aufs Korn nehmen",
     "Jemandem ein Bein stellen",
-    "Jemandem auf den Magen schlagen",
     "Jemanden um die Ecke bringen",
+    "Jemandem auf den Magen schlagen",
     "Auf die Spitze treiben",
     "Jemandem auf den Keks gehen"
    ],
@@ -52752,8 +52752,8 @@
     "Sich ins Fäustchen lachen",
     "Jemanden durch den Kakao ziehen",
     "Jemanden aufs Korn nehmen",
-    "Jemanden an der Nase herumführen",
-    "Jemandem auf den Keks gehen"
+    "Jemandem auf den Keks gehen",
+    "Jemanden an der Nase herumführen"
    ],
    "image": [
     "Jemanden an der Nase herumführen",
@@ -52935,8 +52935,8 @@
     "Einen Knall haben",
     "Aus dem Ruder laufen",
     "Neben der Kappe sein",
-    "Den Faden verlieren",
-    "Sich die Haare raufen"
+    "Sich die Haare raufen",
+    "Den Faden verlieren"
    ],
    "image": [
     "Der Kopf wird nicht abreißen",
@@ -53117,10 +53117,10 @@
    "similar": [
     "Mit jemandem durch dick und dünn gehen",
     "Mit jemandem Pferde stehlen können",
-    "Sich gleichen wie ein Ei dem anderen",
     "Bis über beide Ohren verliebt sein",
-    "Die Chemie stimmt",
+    "Sich gleichen wie ein Ei dem anderen",
     "Mit jemandem auf gutem Fuß stehen",
+    "Die Chemie stimmt",
     "Ein gebrochenes Herz haben",
     "In jemanden verschossen sein",
     "Die Stange halten",
@@ -53165,8 +53165,8 @@
     "Offen wie ein Scheunentor",
     "Tacheles reden",
     "Mit offenen Karten spielen",
-    "Von der Leber weg reden",
-    "Kein Blatt vor den Mund nehmen"
+    "Kein Blatt vor den Mund nehmen",
+    "Von der Leber weg reden"
    ],
    "image": [
     "Sein Herz auf der Zunge tragen",
@@ -53208,7 +53208,7 @@
     "Jemandem ins Gewissen reden",
     "Mit jemandem durch dick und dünn gehen",
     "Eine weiße Weste haben",
-    "Jemandem sein Herz ausschütten"
+    "Den Nagel auf den Kopf treffen"
    ],
    "image": [
     "Sein Herz auf der Zunge tragen",
@@ -53267,10 +53267,10 @@
     "Eine Extrawurst bekommen",
     "Oberwasser bekommen",
     "Ein Stück vom Kuchen abhaben wollen",
-    "Das schwarze Schaf",
     "Aus der Reihe tanzen",
-    "Alles über einen Leisten schlagen",
+    "Das schwarze Schaf",
     "Ein gefundenes Fressen",
+    "Alles über einen Leisten schlagen",
     "Wie die Made im Speck leben",
     "Eine Schippe drauflegen",
     "Auch nur mit Wasser kochen"
@@ -53445,8 +53445,8 @@
     "Eine Extrawurst bekommen",
     "Eine Extrawurst braten",
     "Die Suppe auslöffeln müssen",
-    "Die Kirschen in Nachbars Garten",
-    "Seinen Senf dazugeben"
+    "Seinen Senf dazugeben",
+    "Die Kirschen in Nachbars Garten"
    ],
    "image": [
     "Wenn der Kuchen spricht, schweigen die Krümel",
@@ -53660,7 +53660,7 @@
     "Im Regen stehen lassen",
     "Sich vom Acker machen",
     "Jemandem das Handwerk legen",
-    "Im Stich lassen"
+    "Jemandem eine Abfuhr erteilen"
    ],
    "image": [
     "Jemandem auf den Schlips treten",
@@ -53699,8 +53699,8 @@
     "Aus der Haut fahren",
     "Die Galle läuft über",
     "Sich die Haare raufen",
-    "Einen dicken Hals haben",
     "Rot sehen",
+    "Einen dicken Hals haben",
     "Der Geduldsfaden reißt",
     "Zeter und Mordio schreien",
     "Das Messer in der Hose haben",
@@ -53711,8 +53711,8 @@
     "In die Hose gehen",
     "Auf Teufel komm raus",
     "Die Ruhe weg haben",
-    "Die Sau rauslassen",
     "Schwitzen wie ein Schwein",
+    "Die Sau rauslassen",
     "In die Röhre gucken",
     "Eins aufs Dach bekommen",
     "Den Bach runter gehen",
@@ -53834,8 +53834,8 @@
     "Einen Denkzettel verpassen",
     "Jemandem den Kopf waschen",
     "Auf die Schnauze fallen",
-    "Jemandem die Leviten lesen",
     "Jemandem auf den Keks gehen",
+    "Jemandem die Leviten lesen",
     "Einen Knall haben",
     "Zur Schnecke machen",
     "Sein Fett wegbekommen"
@@ -53921,19 +53921,19 @@
     "Luftschlösser bauen",
     "Jemandem einen Bären aufbinden",
     "Lügen haben kurze Beine",
-    "Käse reden"
+    "An den Haaren herbeigezogen"
    ],
    "image": [
     "In die Tasche lügen",
     "Blau sein",
     "Ein Strohwitwer sein",
     "Im wahrsten Sinne des Wortes",
-    "Lügen wie gedruckt",
     "Sein Herz auf der Zunge tragen",
     "Aus den Augen, aus dem Sinn",
     "Aufs Kreuz legen",
-    "Jemandem in den Ohren liegen",
-    "Mit einem blauen Auge davonkommen"
+    "Mit einem blauen Auge davonkommen",
+    "Lügen wie gedruckt",
+    "Jemandem in den Ohren liegen"
    ],
    "sound": [
     "Am Ball bleiben",
@@ -53997,13 +53997,13 @@
     "Blau sein",
     "Ach du grüne Neune",
     "Grün hinter den Ohren sein",
-    "Sich nicht grün sein",
     "Schwarz sehen",
+    "Sich nicht grün sein",
     "Blaumachen",
     "Schwarz auf weiß",
     "Mit einem blauen Auge davonkommen",
-    "Farbe bekennen",
-    "Ach du heilig's Blechle"
+    "Ach du heilig's Blechle",
+    "Farbe bekennen"
    ],
    "sound": [
     "Am Ball bleiben",
@@ -54046,15 +54046,15 @@
    ],
    "image": [
     "Blau machen",
+    "Oberwasser bekommen",
     "Blau sein",
     "Alle Wasser laufen ins Meer",
-    "Oberwasser bekommen",
     "Blaumachen",
     "Ach du grüne Neune",
     "Sich über Wasser halten",
     "Wasser bis zum Hals",
     "Bei einem Handbreit Wasser",
-    "Ganz Ohr sein"
+    "Wasser in den Augen haben"
    ],
    "sound": [
     "Blut und Wasser schwitzen",
@@ -54136,8 +54136,8 @@
     "Es ist noch nicht aller Tage Abend",
     "Die Uhr ist abgelaufen",
     "Die Zeit ist abgelaufen",
-    "Pustekuchen",
-    "Wenn Schweine Flügel hätten"
+    "Wenn Schweine Flügel hätten",
+    "Pustekuchen"
    ],
    "image": [
     "Blau sein",
@@ -54221,8 +54221,8 @@
     "Ein Rohrkrepierer",
     "Große Augen machen",
     "Aus den Augen, aus dem Sinn",
-    "Auf dem Schlauch stehen",
     "Um Haaresbreite",
+    "Auf dem Schlauch stehen",
     "Ins gewetzte Messer rennen",
     "Schlafende Hunde wecken",
     "Zur Schnecke machen"
@@ -54390,11 +54390,11 @@
     "Wie Hund und Katze",
     "Zwei Paar Stiefel",
     "Äpfel mit Birnen vergleichen",
-    "Sich gleichen wie ein Ei dem anderen",
     "Das passt wie die Faust aufs Auge",
+    "Sich gleichen wie ein Ei dem anderen",
     "Das ist Jacke wie Hose",
-    "Die Hölle friert zu",
     "Auch nur mit Wasser kochen",
+    "Die Hölle friert zu",
     "Das geht auf keine Kuhhaut"
    ],
    "image": [
@@ -54459,8 +54459,8 @@
     "Es hängt an einem seidenen Faden",
     "Wie auf Eiern gehen",
     "Der Arsch auf Grundeis",
-    "Sich die Pfoten verbrennen",
     "Von der Schippe springen",
+    "Sich die Pfoten verbrennen",
     "Um Kopf und Kragen",
     "Ins offene Messer laufen",
     "Ins gewetzte Messer rennen"
@@ -54526,8 +54526,8 @@
     "Die Ruhe weg haben",
     "Jemandem die Suppe versalzen",
     "In die Wolle geraten",
-    "Die Pferde scheu machen",
-    "In ein Wespennest stechen"
+    "Gift und Galle spucken",
+    "Die Pferde scheu machen"
    ],
    "image": [
     "Öl ins Feuer gießen",
@@ -54539,7 +54539,7 @@
     "Auf die Spitze treiben",
     "Der Tropfen, der das Fass zum Überlaufen bringt",
     "Stille Wasser sind tief",
-    "Wasser auf die Mühle"
+    "Mit Haut und Haaren"
    ],
    "sound": [
     "Schlafende Hunde wecken",
@@ -54636,11 +54636,11 @@
    "image": [
     "Ach du grüne Neune",
     "Hinter dem Mond leben",
-    "Im Wald stehen",
     "Auf Wolke sieben schweben",
-    "Am Sankt-Nimmerleins-Tag",
+    "Im Wald stehen",
     "Luftschlösser bauen",
     "Es ist noch kein Meister vom Himmel gefallen",
+    "Am Sankt-Nimmerleins-Tag",
     "Eulen nach Athen tragen",
     "Soll mich der Kuckuck holen",
     "In Gänsefüßchen"
@@ -54802,10 +54802,10 @@
     "In Gänsefüßchen",
     "An allen Ecken und Enden",
     "Jemandem den Marsch blasen",
-    "Seemannsgarn",
     "Es ist noch kein Meister vom Himmel gefallen",
     "Haus und Hof verspielen",
-    "Ach du heilig's Blechle"
+    "Ach du heilig's Blechle",
+    "Seemannsgarn"
    ],
    "sound": [
     "Etwas aus dem Boden stampfen",
@@ -54919,8 +54919,8 @@
     "Im wahrsten Sinne des Wortes",
     "Ein Zacken in der Krone",
     "Auf die Spitze treiben",
-    "In der Tinte sitzen",
-    "Der Mantel der Geschichte"
+    "Der Mantel der Geschichte",
+    "In der Tinte sitzen"
    ],
    "sound": [
     "Soll mich doch der Geier holen",
@@ -54966,8 +54966,8 @@
     "Schuster, bleib bei deinen Leisten",
     "Die erste Geige spielen",
     "Ganz Ohr sein",
-    "Die beleidigte Leberwurst spielen",
     "Den Zampano spielen",
+    "Die beleidigte Leberwurst spielen",
     "Zwischen Tür und Angel",
     "Das A und O",
     "Auf dem Schlauch stehen",
@@ -55001,9 +55001,9 @@
     "Jemandem Knüppel zwischen die Beine werfen",
     "Jemandem auf den Magen schlagen",
     "Auf die Pauke hauen",
-    "Jemanden in die Pfanne hauen",
-    "Auf die Schnauze fallen",
     "Den Hut in den Ring werfen",
+    "Auf die Schnauze fallen",
+    "Jemanden in die Pfanne hauen",
     "In den Sack hauen",
     "Mit harten Bandagen kämpfen"
    ],
@@ -55041,9 +55041,9 @@
     "Das schwarze Schaf",
     "In der Kreide stehen",
     "Im wahrsten Sinne des Wortes",
-    "Von der Rolle sein",
-    "Wie auf Eiern gehen",
     "Das Blaue vom Himmel lügen",
+    "Wie auf Eiern gehen",
+    "Von der Rolle sein",
     "Sein letztes Hemd geben",
     "Weg vom Fenster sein",
     "Von den Socken sein"
@@ -55107,8 +55107,8 @@
     "Saures geben",
     "Aus dem Kreuz leiern",
     "In jemandes Fußstapfen treten",
-    "Das Blatt hat sich gewendet",
-    "Von der Rolle sein"
+    "Von der Rolle sein",
+    "Das Blatt hat sich gewendet"
    ],
    "sound": [
     "Da haben wir den Salat",
@@ -55164,9 +55164,9 @@
     "Der Sündenbock",
     "Unter aller Sau",
     "Am Arsch der Welt",
-    "Ende Gelände",
     "Die Zeche zahlen",
-    "Mit allen Wassern gewaschen sein"
+    "Ende Gelände",
+    "Auf dem Schlauch stehen"
    ],
    "sound": [
     "Sich den Arsch aufreißen",
@@ -55237,8 +55237,8 @@
    "image": [
     "Der Mantel der Geschichte",
     "Einen Gang nach Canossa machen",
-    "Am Sankt-Nimmerleins-Tag",
     "Das Ei des Kolumbus",
+    "Am Sankt-Nimmerleins-Tag",
     "Alles über einen Kamm scheren",
     "Wie es im Buche steht",
     "Ein alter Zopf",
@@ -55277,8 +55277,8 @@
    "meaning": "wenn einer nicht zu dir geht, musst du zu ihm",
    "similar": [
     "Die Pflicht ruft",
-    "Jemandem auf die Pelle rücken",
     "Die Zeit drängt",
+    "Jemandem auf die Pelle rücken",
     "Von Pontius zu Pilatus laufen",
     "Jemandem ins Gewissen reden",
     "Es ist noch kein Meister vom Himmel gefallen",
@@ -55404,8 +55404,8 @@
     "Ein Mauerblümchen sein",
     "Im siebten Himmel sein",
     "Das Gras wachsen hören",
-    "Aus den Augen, aus dem Sinn",
     "Ganz Ohr sein",
+    "Aus den Augen, aus dem Sinn",
     "Sein Herz auf der Zunge tragen"
    ],
    "sound": [
@@ -55439,9 +55439,9 @@
     "Reibach machen",
     "Die erste Geige spielen",
     "Süßholz raspeln",
-    "Das Gras wachsen hören",
     "Sich wie die Axt im Walde benehmen",
-    "Schuster, bleib bei deinen Leisten"
+    "Das Gras wachsen hören",
+    "Dicke Bretter bohren"
    ],
    "sound": [
     "Einen Gang nach Canossa machen",
@@ -55496,8 +55496,8 @@
     "In China ist ein Sack Reis umgefallen",
     "An den Haaren herbeigezogen",
     "Das Blaue vom Himmel lügen",
-    "Seemannsgarn",
     "Da fress ich einen Besen",
+    "Seemannsgarn",
     "Luftschlösser bauen",
     "Das geht auf keine Kuhhaut",
     "Da brat mir doch einer 'nen Storch",
@@ -55511,8 +55511,8 @@
     "Das Ei des Kolumbus",
     "Ich bin auf dem Zenit meines Schaffens",
     "Mir platzt der Kragen",
-    "Am Arsch der Welt",
     "Die Krone aufsetzen",
+    "Am Arsch der Welt",
     "Mit dem eisernen Rechen"
    ],
    "sound": [
@@ -55555,8 +55555,8 @@
     "Es ist höchste Eisenbahn",
     "Wie warme Semmeln weggehen",
     "Scher dich zum Henker",
-    "Die Zeit drängt",
     "Die Beine in die Hand nehmen",
+    "Die Zeit drängt",
     "In die Pötte kommen",
     "Sich auf die Socken machen",
     "Der Zug ist abgefahren",
@@ -55567,8 +55567,8 @@
     "Einen Gang nach Canossa machen",
     "Das A und O",
     "In Gänsefüßchen",
-    "Gut Ding will Weile haben",
     "Hinz und Kunz",
+    "Gut Ding will Weile haben",
     "Ein Hansdampf in allen Gassen",
     "Mit Kind und Kegel",
     "Wie Kraut und Rüben",
@@ -55596,11 +55596,11 @@
     "Nicht auf den Kopf gefallen sein",
     "Ins Auge fallen",
     "Rin in die Kartoffeln, raus aus die Kartoffeln",
-    "Viele Köche verderben den Brei",
     "Ein blindes Huhn findet auch mal ein Korn",
+    "Viele Köche verderben den Brei",
+    "Viel Porzellan zerschlagen",
     "Etwas abklappern",
-    "Jemandem die Suppe versalzen",
-    "Viel Porzellan zerschlagen"
+    "Jemandem die Suppe versalzen"
    ],
    "sound": [
     "Den Bach runter gehen",
@@ -55715,10 +55715,10 @@
     "Mit Speck fängt man Mäuse",
     "Sich wie die Axt im Walde benehmen",
     "Hinz und Kunz",
-    "Ins Gras beißen",
     "Schuster, bleib bei deinen Leisten",
-    "Kauderwelsch reden",
-    "Ach du grüne Neune"
+    "Ins Gras beißen",
+    "Ach du grüne Neune",
+    "Kauderwelsch reden"
    ],
    "sound": []
   },
@@ -55746,7 +55746,7 @@
     "Ins Schwarze treffen",
     "Kein Stein bleibt auf dem anderen",
     "Das fünfte Rad am Wagen sein",
-    "Das A und O"
+    "Schnee von gestern"
    ],
    "sound": [
     "Einem geschenkten Gaul schaut man nicht ins Maul",
@@ -55791,7 +55791,7 @@
     "Eins aufs Dach bekommen",
     "Das Fell über die Ohren ziehen",
     "Den Hut ziehen",
-    "Mir platzt der Kragen"
+    "Im Handumdrehen"
    ],
    "sound": []
   },
@@ -55869,20 +55869,20 @@
     "Ein Strohmann",
     "Die Kastanien aus dem Feuer holen",
     "Sich die Rosinen herauspicken",
-    "Ein Wolf im Schafspelz",
-    "Jemandem kein Haar krümmen"
+    "Jemandem kein Haar krümmen",
+    "Ein Wolf im Schafspelz"
    ],
    "image": [
     "Das schwarze Schaf",
-    "Die alte Leier",
     "Der Hahn im Korb sein",
+    "Die alte Leier",
     "Keinen Hund vom Ofen locken",
     "Die Kuh vom Eis holen",
     "Die Hühner satteln",
     "Alles über einen Kamm scheren",
     "In die Binsen gehen",
     "Lieber Schwan",
-    "Wie der Ochs vorm Berg stehen"
+    "Der frühe Vogel fängt den Wurm"
    ],
    "sound": [
     "Wenn der Kuchen spricht, schweigen die Krümel",
@@ -55927,8 +55927,8 @@
     "Es brennt unter den Nägeln",
     "Der Arsch auf Grundeis",
     "Auf Messers Schneide stehen",
-    "Hummeln im Hintern haben",
     "Wie ein Tiger im Käfig",
+    "Hummeln im Hintern haben",
     "Aus der Haut fahren",
     "Sich die Haare raufen",
     "Das Herz in die Hose rutschen",
@@ -56001,14 +56001,14 @@
    "image": [
     "Luftschlösser bauen",
     "Blaumachen",
-    "Große Augen machen",
     "Blau machen",
+    "Große Augen machen",
     "Etwas abklappern",
     "Ach du heilig's Blechle",
     "Ach du grüne Neune",
     "Im Wald stehen",
     "In die Binsen gehen",
-    "Das Kind schon schaukeln"
+    "Zur Schnecke machen"
    ],
    "sound": [
     "Es hängt an einem seidenen Faden",
@@ -56115,8 +56115,8 @@
     "Einen Bock schießen",
     "Keinen Heller wert sein",
     "Dumm wie Bohnenstroh",
-    "Die Schnauze voll haben",
     "Ein Brett vor dem Kopf haben",
+    "Die Schnauze voll haben",
     "Null-acht-fünfzehn",
     "Die Nase voll haben",
     "Das hat einen Bart"
@@ -56167,10 +56167,10 @@
     "Knall und Fall",
     "Zur Schnecke machen",
     "Da herrscht Sodom und Gomorrha",
-    "Ende Gelände",
-    "Den Zampano spielen",
     "Soll mich doch der Geier holen",
-    "Ins Gras beißen"
+    "Ende Gelände",
+    "Ins Gras beißen",
+    "Aufs Kreuz legen"
    ],
    "sound": [
     "Stur wie ein Esel",
@@ -56220,21 +56220,21 @@
     "Mit jemandem Pferde stehlen können",
     "Die Stange halten",
     "Ein Herz und eine Seele sein",
-    "Eine Hand wäscht die andere",
     "Das Herz am rechten Fleck haben",
+    "Eine Hand wäscht die andere",
     "Auf eigenen Beinen stehen"
    ],
    "image": [
     "Mit beiden Beinen im Leben stehen",
     "Jemandem ein Bein stellen",
     "Auf eigenen Beinen stehen",
+    "Mit jemandem durch dick und dünn gehen",
     "Etwas auf die leichte Schulter nehmen",
     "Mit etwas zu Rande kommen",
-    "Mit jemandem durch dick und dünn gehen",
     "Der Apfel fällt nicht weit vom Stamm",
     "Auf großem Fuß leben",
-    "Etwas auf die Reihe bekommen",
-    "Eine Hand wäscht die andere"
+    "Eine Hand wäscht die andere",
+    "Nicht auf den Kopf gefallen sein"
    ],
    "sound": [
     "Gott einen guten Mann sein lassen",
@@ -56280,8 +56280,8 @@
     "Jemandem einen Vogel zeigen",
     "Etwas abklappern",
     "Auf die Pauke hauen",
-    "Jemandem den Marsch blasen",
     "Jemandem auf den Schlips treten",
+    "Jemandem den Marsch blasen",
     "Rutsch mir den Buckel runter"
    ],
    "sound": [
@@ -56322,8 +56322,8 @@
     "Jemandem ein Bein stellen",
     "Jemandem um den Bart gehen",
     "Jemandem auf den Schlips treten",
-    "Schwarz auf weiß",
-    "Etwas aufs Tapet bringen"
+    "Etwas aufs Tapet bringen",
+    "Schwarz auf weiß"
    ],
    "sound": [
     "Wie ein Buch reden",
@@ -56362,8 +56362,8 @@
     "Jemandem um den Bart gehen",
     "In die Hose gehen",
     "Jemandem zeigen, wo der Hammer hängt",
-    "Auf meine Kappe nehmen",
     "Jemanden übers Ohr hauen",
+    "Auf meine Kappe nehmen",
     "Durch die Bank",
     "Jemandem ein Schnippchen schlagen",
     "Ein Dauerbrenner"
@@ -56389,8 +56389,8 @@
     "Mit Kanonen auf Spatzen schießen",
     "Viele Köche verderben den Brei",
     "Wie die Wandalen hausen",
-    "Ein Sturm im Wasserglas",
     "In die Brüche gehen",
+    "Ein Sturm im Wasserglas",
     "Kleinvieh macht auch Mist",
     "Staub aufwirbeln",
     "Etwas übers Knie brechen",
@@ -56404,8 +56404,8 @@
     "In die Pötte kommen",
     "Auf den Putz hauen",
     "Viele Köche verderben den Brei",
-    "Etwas übers Knie brechen",
     "Haus und Hof verspielen",
+    "Etwas übers Knie brechen",
     "Mir platzt der Kragen"
    ],
    "sound": [
@@ -56480,8 +56480,8 @@
     "Farbe bekennen",
     "Kein Blatt vor den Mund nehmen",
     "Alles über einen Kamm scheren",
-    "Auf Achse sein",
     "Ganz Ohr sein",
+    "Auf Achse sein",
     "Auf die Spitze treiben",
     "Mit beiden Beinen im Leben stehen",
     "Etwas auf die hohe Kante legen"
@@ -56532,12 +56532,12 @@
     "An den Kragen gehen",
     "Jemandem den Hals umdrehen",
     "Ins offene Messer laufen",
-    "Ein Schuss in den Ofen",
     "Auf Messers Schneide stehen",
     "Jemanden in die Pfanne hauen",
-    "Den Kopf verlieren",
+    "Ein Schuss in den Ofen",
     "Jemandem um den Bart gehen",
-    "Auf der Leitung stehen"
+    "Den Kopf verlieren",
+    "Jemandem auf den Schlips treten"
    ],
    "sound": [
     "Das Auge des Gesetzes",
@@ -56600,8 +56600,8 @@
     "Der Zug ist abgefahren",
     "Auf den fahrenden Zug aufspringen",
     "Ein alter Mann ist doch kein D-Zug",
-    "Wir werden das Kind schon schaukeln",
     "Das Kind zu heiß baden",
+    "Wir werden das Kind schon schaukeln",
     "In die Binsen gehen",
     "Ach du grüne Neune",
     "Im Wolkenkuckucksheim leben",
@@ -56642,8 +56642,8 @@
     "Die Schnauze voll haben",
     "Zur Schnecke machen",
     "Jemandem einen Zahn ziehen",
-    "Einen Zahn zulegen",
     "Die Zähne zusammenbeißen",
+    "Einen Zahn zulegen",
     "Den Hut ziehen"
    ],
    "sound": [
@@ -56716,21 +56716,21 @@
     "Auf die Schnauze fallen",
     "Das Hornberger Schießen",
     "Ins Wasser fallen",
-    "Wie ein Tiger im Käfig",
     "Vor die Hunde gehen",
+    "Wie ein Tiger im Käfig",
     "In die Hose gehen"
    ],
    "image": [
     "Wie ein Tiger im Käfig",
     "Das Fell über die Ohren ziehen",
     "Mit Kind und Kegel",
-    "Alles über einen Kamm scheren",
     "Wie der Ochs vorm Berg stehen",
+    "Alles über einen Kamm scheren",
     "Wie Hund und Katze",
     "Die Katze aus dem Sack lassen",
     "Für die Katz sein",
     "Alles über einen Leisten schlagen",
-    "Aufs Kreuz legen"
+    "Die Ruhe weg haben"
    ],
    "sound": [
     "Das ist ein dicker Hund",
@@ -56849,7 +56849,7 @@
     "Wie Feuer und Wasser sein",
     "Ein Fels in der Brandung",
     "Die Kastanien aus dem Feuer holen",
-    "Mit dem eisernen Rechen"
+    "In die Bresche springen"
    ],
    "sound": [
     "Brief und Siegel darauf geben",
@@ -56894,9 +56894,9 @@
     "Jemandem auf den Zahn fühlen",
     "Sich etwas unter den Nagel reißen",
     "Sich an die eigene Nase fassen",
-    "Das hat einen Haken",
     "Jemandem auf die Finger schauen",
-    "Sich die Haare raufen"
+    "Das hat einen Haken",
+    "Ein Haar in der Suppe finden"
    ],
    "sound": [
     "Es wurde auf die lange Bank geschoben",
@@ -56917,17 +56917,17 @@
     "Keinen grünen Zweig gewinnen",
     "Überflüssig wie ein Kropf",
     "Quark im Schaufenster",
-    "Für die Katz sein",
-    "Hinz und Kunz"
+    "Hinz und Kunz",
+    "Für die Katz sein"
    ],
    "image": [
     "Nicht weit her sein",
     "Kein Hahn kräht danach",
     "Der Groschen ist gefallen",
     "Das ist kein Pappenstiel",
+    "Kein Krösus sein",
     "Es ist noch kein Meister vom Himmel gefallen",
     "Nicht auf den Kopf gefallen sein",
-    "Kein Krösus sein",
     "Kein Schwein kann das lesen",
     "Kein Wässerchen trüben können",
     "Das letzte Hemd hat keine Taschen"
@@ -56974,8 +56974,8 @@
     "Sich nicht grün sein",
     "Das kommt nicht in die Tüte",
     "Keinen grünen Zweig gewinnen",
-    "Jemandem etwas unter die Nase reiben",
     "Zwei linke Hände haben",
+    "Jemandem etwas unter die Nase reiben",
     "Jemandem in die Suppe spucken"
    ],
    "image": [
@@ -57096,14 +57096,14 @@
    "image": [
     "Alles über einen Kamm scheren",
     "Die Beine in die Hand nehmen",
-    "Mit Kind und Kegel",
     "Jemandem ein Bein stellen",
+    "Mit Kind und Kegel",
     "Aufs Kreuz legen",
     "Auf den Leim gehen",
     "Leine ziehen",
     "Den Gürtel enger schnallen",
     "Nach Strich und Faden",
-    "Jemandem auf den Magen schlagen"
+    "Auf dem Schlauch stehen"
    ],
    "sound": [
     "Aus dem letzten Loch pfeifen",
@@ -57198,8 +57198,8 @@
     "Es steht Spitz auf Knopf",
     "Etwas auf dem Buckel haben",
     "Eine Marotte haben",
-    "Den Hut aufhaben",
     "Sich etwas unter den Nagel reißen",
+    "Den Hut aufhaben",
     "Große Stücke auf jemanden halten",
     "Den Hut ziehen"
    ],
@@ -57370,13 +57370,13 @@
     "Ein Mauerblümchen sein",
     "Ein Strohwitwer sein",
     "Etwas durch die Blume sagen",
+    "Mit beiden Beinen im Leben stehen",
     "Aus den Augen, aus dem Sinn",
     "Wie Pilze aus dem Boden schießen",
-    "Mit beiden Beinen im Leben stehen",
     "Auf den Wecker gehen",
     "Auf großem Fuß leben",
     "Blau sein",
-    "Der Apfel fällt nicht weit vom Stamm"
+    "Lunte riechen"
    ],
    "sound": [
     "Es ist noch nicht aller Tage Abend",
@@ -57498,12 +57498,12 @@
     "Auf dem Zahnfleisch gehen",
     "Mit Hängen und Würgen",
     "Blut und Wasser schwitzen",
-    "Ins gewetzte Messer rennen",
     "An den Haaren herbeigezogen",
+    "Ins gewetzte Messer rennen",
     "An den Kragen gehen",
     "Den Kopf verlieren",
     "Auf der Matte stehen",
-    "Das Herz blutet mir"
+    "Jemandem den Hals umdrehen"
    ],
    "sound": [
     "Auf die Barrikaden gehen",
@@ -57544,8 +57544,8 @@
     "Ein Mauerblümchen sein",
     "Der frühe Vogel fängt den Wurm",
     "Eine Schwalbe machen",
-    "Die Fliege machen",
     "Sei kein Frosch",
+    "Die Fliege machen",
     "Eine Eintagsfliege",
     "Luftschlösser bauen",
     "Flöhe husten hören",
