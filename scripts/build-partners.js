@@ -14,10 +14,12 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
+const { DEFAULT_MODEL, requestFields } = require(path.join(ROOT, "server", "models.js"));
 const OUT = path.join(ROOT, "server", "data", "partners.json");
 const BASE_URL = (process.env.LLM_BASE_URL || "https://llm.aihosting.mittwald.de/v1").replace(/\/+$/, "");
 const API_KEY = process.env.LLM_API_KEY || "";
-const CHAT_MODEL = process.env.PARTNERS_MODEL || "Qwen3.8-27B-NVFP4";
+// Dasselbe Modell wie der Automat (LLM_MODEL), sofern PARTNERS_MODEL nichts anderes vorgibt.
+const CHAT_MODEL = process.env.PARTNERS_MODEL || process.env.LLM_MODEL || DEFAULT_MODEL;
 const EMBED_MODEL = process.env.PARTNERS_EMBED_MODEL || "Qwen3-Embedding-8B";
 const NEIGHBORS = 10;
 
@@ -69,9 +71,8 @@ async function describeBatch(batch) {
   const data = await api("/chat/completions", {
     model: CHAT_MODEL,
     messages: [{ role: "system", content: MEANING_PROMPT }, { role: "user", content: batch.map((p, i) => `${i + 1}. ${p}`).join("\n") }],
-    temperature: 0.6,
-    max_tokens: 12000,
-    chat_template_kwargs: { enable_thinking: true, reasoning_effort: "low" },
+    // Denksteuerung in der Form, die das gewählte Modell versteht (server/models.js).
+    ...requestFields({ model: CHAT_MODEL, thinking: true, effort: "low", temperature: 0.6, max_tokens: 12000 }),
   });
   const raw = data.choices[0].message.content || "";
   const json = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));

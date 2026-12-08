@@ -14,7 +14,7 @@ Dann <http://localhost:8080> öffnen. Ohne Compose:
 
 ```sh
 docker build -t phrasendreher .
-docker run -p 8080:8080 -e LLM_API_KEY=sk-... -e LLM_MODEL=Qwen3.8-27B-NVFP4 phrasendreher
+docker run -p 8080:8080 -e LLM_API_KEY=sk-... -e LLM_MODEL=DeepSeek-V4.1-Flash-1017 phrasendreher
 ```
 
 Fertige Images baut der Workflow `.github/workflows/docker.yml` nach `ghcr.io/dgrieser/phrasendreher`:
@@ -33,22 +33,22 @@ hinterlegen (*Settings → Secrets and variables → Actions*). Ohne Secret wird
 
 ## Konfiguration (Umgebungsvariablen)
 
-Standardmäßig wird [mittwald AI Hosting](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/qwen3-8-27b-nvfp4)
+Standardmäßig wird [mittwald AI Hosting](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/deepseek-v4-1-flash-1017)
 verwendet (OpenAI-kompatible API). Nötig sind nur API-Key und Modell. Alle übrigen Werte folgen ohne eigene Angabe
 den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.js`).
 
 | Variable | Standard | Bedeutung |
 |---|---|---|
 | `LLM_API_KEY` | – | API-Key (ohne Key dreht nur der eingebaute Mischmotor) |
-| `LLM_MODEL` | `Qwen3.8-27B-NVFP4` | Modellname |
+| `LLM_MODEL` | `DeepSeek-V4.1-Flash-1017` | Modellname |
 | `LLM_BASE_URL` | `https://llm.aihosting.mittwald.de/v1` | Beliebiger OpenAI-kompatibler Endpunkt |
 | `LLM_ENABLE_THINKING` | je nach Modell | Thinking an/aus, sofern das Modell es erlaubt |
-| `LLM_REASONING_EFFORT` | je nach Modell | Denkstufe, z. B. `low`/`medium`/`xhigh` (Qwen3.8) oder `low`/`medium`/`high` (gpt-oss) |
+| `LLM_REASONING_EFFORT` | je nach Modell | Denkstufe, z. B. `low`/`high`/`max` (DeepSeek V4.1), `low`/`medium`/`xhigh` (Qwen3.8) oder `low`/`medium`/`high` (gpt-oss) |
 | `LLM_TEMPERATURE` | Empfehlung des Modells | |
 | `LLM_TOP_P` | Empfehlung des Modells | |
 | `LLM_TOP_K` | Empfehlung des Modells | |
 | `LLM_PRESENCE_PENALTY` | Empfehlung des Modells | |
-| `LLM_MAX_TOKENS` | `4096` | inkl. Denk-Tokens |
+| `LLM_MAX_TOKENS` | Empfehlung des Modells, sonst `4096` | inkl. Denk-Tokens |
 | `LLM_TIMEOUT_MS` | `45000` | danach greift die Notlösung |
 | `TEST_PAGE` | `true` | Testseite `/test` an/aus |
 | `TEST_USER`, `TEST_PASSWORD` | – | Sind beide gesetzt, verlangt das Testlabor eine Anmeldung (HTTP Basic Auth) |

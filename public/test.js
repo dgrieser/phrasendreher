@@ -204,6 +204,7 @@
     $("thinkingHint").textContent = {
       "template-effort": "Lässt sich pro Anfrage abschalten",
       "template-toggle": "Lässt sich pro Anfrage abschalten",
+      "template-reasoning": "Lässt sich pro Anfrage abschalten",
       effort: "Denkt immer – nur die Stufe ist wählbar",
       none: "Dieses Modell hat keinen Denkmodus",
     }[r.mode];

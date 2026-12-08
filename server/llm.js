@@ -2,7 +2,7 @@
 "use strict";
 
 const env = process.env;
-const { describe, requestFields } = require("./models");
+const { DEFAULT_MODEL, describe, requestFields } = require("./models");
 
 const num = (v, fallback) => (v === undefined || v === "" ? fallback : Number(v));
 const bool = (v, fallback) => (v === undefined || v === "" ? fallback : !/^(0|false|no|off)$/i.test(v));
@@ -10,7 +10,7 @@ const bool = (v, fallback) => (v === undefined || v === "" ? fallback : !/^(0|fa
 // Ohne eigene Werte gelten die von mittwald empfohlenen Einstellungen des gewählten Modells
 // (passendes Profil aus server/models.js); gesetzte Umgebungsvariablen haben Vorrang.
 function loadConfig() {
-  const model = env.LLM_MODEL || "Qwen3.8-27B-NVFP4";
+  const model = env.LLM_MODEL || DEFAULT_MODEL;
   const { reasoning, profiles } = describe(model);
   const thinking = bool(env.LLM_ENABLE_THINKING, reasoning.defaultOn !== false);
   const p = profiles.find((x) => !!x.thinking === thinking) || profiles[0] || {};
@@ -26,7 +26,7 @@ function loadConfig() {
       top_p: num(env.LLM_TOP_P, p.top_p),
       top_k: num(env.LLM_TOP_K, p.top_k),
       presence_penalty: num(env.LLM_PRESENCE_PENALTY, p.presence_penalty),
-      max_tokens: num(env.LLM_MAX_TOKENS, 4096),
+      max_tokens: num(env.LLM_MAX_TOKENS, p.max_tokens ?? 4096),
     },
   };
 }

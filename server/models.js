@@ -6,6 +6,8 @@
 // reasoning.mode:
 //   "template-effort"  chat_template_kwargs: enable_thinking + reasoning_effort (Qwen3.8)
 //   "template-toggle"  chat_template_kwargs: nur enable_thinking an/aus (Qwen3.5/3.6)
+//   "template-reasoning"  chat_template_kwargs: nur reasoning_effort, "none" schaltet das Denken ab;
+//                      enable_thinking wird abgelehnt (DeepSeek V4.1)
 //   "effort"           reasoning_effort als Top-Level-Parameter, Denken nicht abschaltbar (gpt-oss)
 //   "none"             keine Denksteuerung; chat_template_kwargs wird abgelehnt (Ministral)
 const QWEN_TOGGLE_PROFILES = [
@@ -15,7 +17,17 @@ const QWEN_TOGGLE_PROFILES = [
   { id: "instruct-reasoning", label: "Ohne Thinking · knifflig", thinking: false, temperature: 1.0, top_p: 1.0, top_k: 40, presence_penalty: 2.0 },
 ];
 
+// Standardmodell für den Automaten und für scripts/build-partners.js.
+const DEFAULT_MODEL = "DeepSeek-V4.1-Flash-1017";
+
 const CATALOG = {
+  "DeepSeek-V4.1-Flash-1017": {
+    reasoning: { mode: "template-reasoning", efforts: ["low", "high", "max"], defaultEffort: "high", defaultOn: true },
+    profiles: [
+      { id: "thinking", label: "Thinking", thinking: true, effort: "low", temperature: 1.0, top_p: 1.0, max_tokens: 32768 },
+      { id: "instruct", label: "Ohne Thinking", thinking: false, temperature: 1.0, top_p: 1.0, max_tokens: 4096 },
+    ],
+  },
   "Qwen3.8-27B-NVFP4": {
     reasoning: { mode: "template-effort", efforts: ["low", "medium", "xhigh"], defaultEffort: "xhigh", defaultOn: true },
     profiles: [
@@ -65,6 +77,8 @@ function requestFields(settings) {
       : { enable_thinking: false };
   } else if (reasoning.mode === "template-toggle") {
     out.chat_template_kwargs = { enable_thinking: !!settings.thinking };
+  } else if (reasoning.mode === "template-reasoning") {
+    out.chat_template_kwargs = { reasoning_effort: settings.thinking ? effort || reasoning.defaultEffort : "none" };
   } else if (reasoning.mode === "effort" && effort) {
     out.reasoning_effort = effort;
   }
@@ -123,4 +137,4 @@ async function listModels(cfg) {
   return models;
 }
 
-module.exports = { describe, requestFields, listModels };
+module.exports = { DEFAULT_MODEL, describe, requestFields, listModels };
