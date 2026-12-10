@@ -42,7 +42,7 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
 | `LLM_API_KEY` | – | API-Key (ohne Key dreht nur der eingebaute Mischmotor) |
 | `LLM_MODEL` | `DeepSeek-V4.1-Flash-1017` | Modellname |
 | `LLM_BASE_URL` | `https://llm.aihosting.mittwald.de/v1` | Beliebiger OpenAI-kompatibler Endpunkt |
-| `LLM_ENABLE_THINKING` | je nach Modell | Thinking an/aus, sofern das Modell es erlaubt |
+| `LLM_ENABLE_THINKING` | je nach Modell (DeepSeek V4.1: aus) | Thinking an/aus, sofern das Modell es erlaubt |
 | `LLM_REASONING_EFFORT` | je nach Modell | Denkstufe, z. B. `low`/`high`/`max` (DeepSeek V4.1), `low`/`medium`/`xhigh` (Qwen3.8) oder `low`/`medium`/`high` (gpt-oss) |
 | `LLM_TEMPERATURE` | Empfehlung des Modells | |
 | `LLM_TOP_P` | Empfehlung des Modells | |
@@ -50,6 +50,7 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
 | `LLM_PRESENCE_PENALTY` | Empfehlung des Modells | |
 | `LLM_MAX_TOKENS` | Empfehlung des Modells, sonst `4096` | inkl. Denk-Tokens |
 | `LLM_TIMEOUT_MS` | `45000` | danach greift die Notlösung |
+| `LLM_ATTEMPTS` | `3` | Versuche pro Dreh (1–9): so viele Paare verdreht das Modell in einer Anfrage, das lustigste Ergebnis gewinnt |
 | `TEST_PAGE` | `true` | Testseite `/test` an/aus |
 | `TEST_USER`, `TEST_PASSWORD` | – | Sind beide gesetzt, verlangt das Testlabor eine Anmeldung (HTTP Basic Auth) |
 | `RATE_LIMIT_SPIN` | `20/min` | Anfragen pro IP an den Automaten (`/api/dreh`); `off` schaltet ab |
@@ -72,9 +73,14 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
    | `grammar` | gleicher Artikel vor einem Substantiv oder gemeinsames Gelenkwort („in den“, „wie“) | Mischmotor `public/dreher.js` |
 
    Die Quelle wird nach `PAIR_WEIGHTS` gewürfelt – nur unter denen, die für die Redewendung Partner haben.
-   Kürzlich verwendete Paare werden ausgelassen.
-3. Der Server (`server/`) schickt beide an das LLM, das daraus eine neue Redewendung macht
-   (Prompt in `server/llm.js`).
+   Kürzlich gezeigte Paare werden ausgelassen.
+3. **Drei Versuche, der beste gewinnt:** Für jeden Dreh zieht der Server drei solche Paare (`LLM_ATTEMPTS`) – jedes
+   über eine andere Quelle. Welche drei der vier Quellen zum Zug kommen, entscheidet `PAIR_WEIGHTS`. Ab fünf
+   Versuchen kommt als fünftes Paar ein reiner Zufallspartner dazu. Alle Paare gehen in einer
+   einzigen Anfrage an das LLM. Das verdreht jedes Paar zu einer neuen Redewendung und nennt
+   die lustigste – nur die kommt auf die Walzen (Prompt in `server/llm.js`, seine Beispiele in
+   `server/data/examples.json`). Die übrigen Paare gelten als nicht verwendet: Sie sind nicht gesperrt, und ihre
+   Redewendung kommt zurück in den Stapel.
 4. Die Walzen drehen, bis die Antwort da ist. Fällt das LLM aus, nimmt der Server die eigene Mischung des
    Mischmotors – es kommt also immer etwas heraus.
 
@@ -124,7 +130,8 @@ klingt schon der erste Zug richtig, samt Ratsche.
 
 Unter `/test` lassen sich Prompt und Modell ausprobieren: zwei Redewendungen wählen (oder würfeln),
 den System-Prompt bearbeiten und zusehen, wie das Modell live denkt und antwortet. Die Änderungen am
-Prompt gelten nur für diesen Testlauf – dauerhaft wird er in `server/llm.js` geändert.
+Prompt gelten nur für diesen Testlauf – dauerhaft wird er in `server/llm.js` geändert. Das Testlabor verdreht
+immer ein einzelnes Paar; der Automat nutzt denselben Prompt in der Fassung für mehrere Paare.
 Modell, Profil, Thinking, Denkstufe und Sampling-Parameter sind dort wählbar. Die Modellliste kommt live aus
 `/v1/models` (was der Key darf) und der mittwald-API (Anzeigename, Reifegrad, Token-Faktor, Doku-Link). Wie ein
 Modell sein Denken steuert und welche Einstellungen mittwald empfiehlt, steht in `server/models.js` – die Profile

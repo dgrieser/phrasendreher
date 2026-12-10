@@ -10,6 +10,8 @@
 //                      enable_thinking wird abgelehnt (DeepSeek V4.1)
 //   "effort"           reasoning_effort als Top-Level-Parameter, Denken nicht abschaltbar (gpt-oss)
 //   "none"             keine Denksteuerung; chat_template_kwargs wird abgelehnt (Ministral)
+// automat: Profil, mit dem der Automat ohne eigene Einstellungen läuft. Fehlt die Angabe, entscheidet
+//   reasoning.defaultOn (das Verhalten des Modells ohne Vorgabe).
 const QWEN_TOGGLE_PROFILES = [
   { id: "thinking", label: "Thinking · allgemein", thinking: true, temperature: 1.0, top_p: 0.95, top_k: 20, presence_penalty: 1.5 },
   { id: "thinking-precise", label: "Thinking · präzise", thinking: true, temperature: 0.6, top_p: 0.95, top_k: 20, presence_penalty: 0.0 },
@@ -23,6 +25,8 @@ const DEFAULT_MODEL = "DeepSeek-V4.1-Flash-1017";
 const CATALOG = {
   "DeepSeek-V4.1-Flash-1017": {
     reasoning: { mode: "template-reasoning", efforts: ["low", "high", "max"], defaultEffort: "high", defaultOn: true },
+    // Ohne Thinking: im Blindvergleich nicht weniger lustig, aber rund zehnmal schneller (0,3 s statt 3,6 s).
+    automat: "instruct",
     profiles: [
       { id: "thinking", label: "Thinking", thinking: true, effort: "low", temperature: 1.0, top_p: 1.0, max_tokens: 32768 },
       { id: "instruct", label: "Ohne Thinking", thinking: false, temperature: 1.0, top_p: 1.0, max_tokens: 4096 },

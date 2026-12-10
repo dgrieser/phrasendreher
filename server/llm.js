@@ -11,17 +11,21 @@ const bool = (v, fallback) => (v === undefined || v === "" ? fallback : !/^(0|fa
 // (passendes Profil aus server/models.js); gesetzte Umgebungsvariablen haben Vorrang.
 function loadConfig() {
   const model = env.LLM_MODEL || DEFAULT_MODEL;
-  const { reasoning, profiles } = describe(model);
-  const thinking = bool(env.LLM_ENABLE_THINKING, reasoning.defaultOn !== false);
+  const { reasoning, profiles, automat } = describe(model);
+  const preferred = profiles.find((x) => x.id === automat);
+  const thinking = bool(env.LLM_ENABLE_THINKING, preferred ? !!preferred.thinking : reasoning.defaultOn !== false);
   const p = profiles.find((x) => !!x.thinking === thinking) || profiles[0] || {};
+  const attempts = Math.round(num(env.LLM_ATTEMPTS, 3));
   return {
     apiKey: env.LLM_API_KEY || "",
     baseUrl: (env.LLM_BASE_URL || "https://llm.aihosting.mittwald.de/v1").replace(/\/+$/, ""),
     timeoutMs: num(env.LLM_TIMEOUT_MS, 45000),
+    // Versuche pro Dreh: so viele Paare verdreht das Modell in einer Anfrage, das lustigste Ergebnis gewinnt.
+    attempts: Number.isFinite(attempts) ? Math.min(9, Math.max(1, attempts)) : 3,
     settings: {
       model,
       thinking,
-      effort: env.LLM_REASONING_EFFORT || p.effort || "medium",
+      effort: env.LLM_REASONING_EFFORT || p.effort || (profiles.find((x) => x.thinking && x.effort) || {}).effort || "medium",
       temperature: num(env.LLM_TEMPERATURE, p.temperature),
       top_p: num(env.LLM_TOP_P, p.top_p),
       top_k: num(env.LLM_TOP_K, p.top_k),
@@ -31,7 +35,15 @@ function loadConfig() {
   };
 }
 
-const SYSTEM_PROMPT = `Du bist ein Meister der verdrehten Redewendung. Du bekommst zwei deutsche Redewendungen und verschmilzt sie zu genau EINER neuen, verdrehten Redewendung – so, wie Menschen im Eifer des Gefechts zwei Sprüche durcheinanderbringen und es trotzdem völlig selbstbewusst sagen.
+// Die Beispiele im Prompt stehen in server/data/examples.json: je Eintrag die beiden Ausgangs-Redewendungen
+// (a, b) und die Verdrehung (text).
+const EXAMPLES = require("./data/examples.json")
+  .map((e) => `„${e.a}“ + „${e.b}“ → ${e.text}`)
+  .join("\n");
+
+// Ein Prompt, zwei Fassungen: für ein einzelnes Paar (Testlabor, ein Versuch pro Dreh) und für mehrere Paare
+// in einer Anfrage (mehrere Versuche pro Dreh). Sie unterscheiden sich nur in Aufgabe und Antwortform.
+const prompt = (task, answer) => `Du bist ein Meister der verdrehten Redewendung. ${task} – so, wie Menschen im Eifer des Gefechts zwei Sprüche durcheinanderbringen und es trotzdem völlig selbstbewusst sagen.
 
 Erlaubte Kniffe (gern kombiniert):
 - Gerüst der einen Redewendung nehmen und ein markantes Bild aus der anderen einsetzen („Nicht das Gelbe vom Daumen“).
@@ -48,26 +60,19 @@ Regeln:
 - Der Witz entsteht durch den schiefen Bildbruch oder den Beinahe-Treffer, nie durch Erklärungen oder Zusätze.
 - Kurz und knackig: höchstens 12 Wörter.
 - Überlege dir mehrere Varianten und nimm die lustigste.
-- Antworte ausschließlich mit der neuen Redewendung: keine Anführungszeichen, keine Erklärung, kein Satz davor oder danach.
+${answer}
 
 Beispiele:
-„Jemandem Knüppel zwischen die Beine werfen“ + „Jemandem Steine in den Weg legen“ → Da haben sie mir Stöcke vor die Füße geworfen
-„Jemandem ein Schnippchen schlagen“ + „Ein Schnäppchen machen“ → Da hat uns die Natur wieder ein Schnäppchen geschlagen!
-„Das ist ein schmaler Grat“ + „Einen Spagat machen“ → Das ist nur ein ganz schmaler Spagat
-„Das Leben ist kein Ponyhof“ + „Das Leben ist kein Zuckerschlecken“ → Das Leben ist kein Ponyschlecken
-„Das Pferd von hinten aufzäumen“ + „Einen Fall von hinten aufrollen“ → Das Pferd von hinten aufrollen
-„Das schlägt dem Fass den Boden aus“ + „Das ist ein Schlag ins Gesicht“ → Das schlägt dem Fass den Boden ins Gesicht
-„Das ist die Spitze des Eisbergs“ + „Das setzt der Sache die Krone auf“ → Das setzt dem Eisberg die Spitze auf
-„Auf dem Schlauch stehen“ + „Vor einem Rätsel stehen“ → Da steh’ ich mal wieder vor’m Schlauch
-„Der frühe Vogel fängt den Wurm“ + „Der Apfel fällt nicht weit vom Stamm“ → Der frühe Vogel fällt nicht weit vom Stamm
-„Die Zeit drängt“ + „Die Pflicht ruft“ → Die Zeit ruft
-„Ich bin auf dem Zenit meines Schaffens“ + „Das übersteigt meinen Horizont“ → Ich bin auf dem Zenit meines Horizonts
-„Ich gehe mal an die frische Luft“ + „Ich gehe mal in die Sonne“ → Ich geh mal an die frische Sonne!
-„Lange Rede, kurzer Sinn“ + „Alter Schwede“ → Langer Schwede, kurzer Finn
-„Nicht das Gelbe vom Ei“ + „Pi mal Daumen“ → Nicht das Gelbe vom Daumen
-„Nicht das Gelbe vom Ei“ + „Einen grünen Daumen haben“ → Nicht das Grüne vom Ei
-„Schwamm drüber“ + „Scherz beiseite“ → Schwamm beiseite
-„Der Zahn der Zeit“ + „Der Mantel der Geschichte“ → Der Mantel der Zeit zog an mir vorüber`;
+${EXAMPLES}`;
+
+const SYSTEM_PROMPT = prompt(
+  "Du bekommst zwei deutsche Redewendungen und verschmilzt sie zu genau EINER neuen, verdrehten Redewendung",
+  "- Antworte ausschließlich mit der neuen Redewendung: keine Anführungszeichen, keine Erklärung, kein Satz davor oder danach.",
+);
+const SYSTEM_PROMPT_MANY = prompt(
+  "Du bekommst mehrere nummerierte Paare deutscher Redewendungen und verschmilzt jedes Paar für sich zu genau EINER neuen, verdrehten Redewendung",
+  "- Antworte ausschließlich in dieser Form: je Paar eine Zeile „Nummer. neue Redewendung“, danach eine letzte Zeile „Beste: Nummer“ mit der Nummer der Verdrehung, über die Menschen am ehesten laut lachen. Keine Anführungszeichen, keine Erklärung.",
+);
 
 const userMessage = (a, b) => `„${a}“ + „${b}“ →`;
 
@@ -111,6 +116,44 @@ async function combine(a, b, cfg = loadConfig()) {
   return text;
 }
 
+// ---------- Mehrere Versuche, der beste gewinnt ----------
+// Verdreht mehrere Paare in EINER Anfrage: Das Modell schreibt zu jedem Paar eine Verdrehung und nennt die
+// lustigste. Eine Anfrage statt mehrerer, weil der Endpunkt die Anfragen pro Minute begrenzt.
+// Liefert { index, text } des Siegers; index zeigt in pairs. Nennt das Modell keinen (gültigen) Sieger,
+// gewinnt die erste lesbare Verdrehung. Wirft, wenn keine lesbar ist.
+async function combineBest(pairs, cfg = loadConfig()) {
+  if (pairs.length === 1) return { index: 0, text: await combine(pairs[0].a, pairs[0].b, cfg) };
+  if (!cfg.apiKey) throw new Error("LLM_API_KEY fehlt");
+  const body = {
+    model: cfg.settings.model,
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT_MANY },
+      { role: "user", content: pairs.map((p, i) => `${i + 1}. ${userMessage(p.a, p.b)}`).join("\n") },
+    ],
+    ...requestFields(cfg.settings),
+  };
+  const res = await request(body, cfg, AbortSignal.timeout(cfg.timeoutMs));
+  if (!res.ok) throw new Error(`LLM antwortet mit HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const data = await res.json();
+  const choice = data.choices && data.choices[0];
+  const { texts, best } = parseMany((choice && choice.message && choice.message.content) || "", pairs.length);
+  const index = texts[best] ? best : texts.findIndex(Boolean);
+  if (index < 0) throw new Error(`Leere LLM-Antwort (finish_reason: ${choice && choice.finish_reason})`);
+  return { index, text: texts[index] };
+}
+
+// Liest die Antwort auf SYSTEM_PROMPT_MANY: texts[i] ist die Verdrehung zu Paar i ("" wenn sie fehlt),
+// best der genannte Sieger (-1 wenn keiner genannt ist).
+function parseMany(content, count) {
+  const answer = String(content).replace(/<think>[\s\S]*?<\/think>/g, "");
+  const texts = Array.from({ length: count }, (_, i) => {
+    const m = answer.match(new RegExp(`^[ \\t]*${i + 1}[.):][ \\t]*(.+)$`, "m"));
+    return m ? clean(m[1]) : "";
+  });
+  const m = answer.match(/^[ \t*]*Beste[ \t*]*:\D*(\d+)/im);
+  return { texts, best: m ? Number(m[1]) - 1 : -1 };
+}
+
 // Wie combine(), aber gestreamt: meldet Denk- und Antwort-Häppchen einzeln über onEvent.
 // Für die Testseite – dort darf der System-Prompt überschrieben werden.
 async function combineStream(a, b, { system, signal, settings } = {}, onEvent, cfg = loadConfig()) {
@@ -147,4 +190,4 @@ async function combineStream(a, b, { system, signal, settings } = {}, onEvent, c
   return { raw: content, text: clean(content), finish, usage };
 }
 
-module.exports = { loadConfig, combine, combineStream, clean, userMessage, SYSTEM_PROMPT };
+module.exports = { loadConfig, combine, combineBest, parseMany, combineStream, clean, userMessage, SYSTEM_PROMPT, SYSTEM_PROMPT_MANY };
