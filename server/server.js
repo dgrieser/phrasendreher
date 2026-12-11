@@ -5,7 +5,7 @@ const http = require("http");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
-const { loadConfig, combine, combineStream, userMessage, SYSTEM_PROMPT } = require("./llm");
+const { loadConfig, combineBest, combineStream, userMessage, SYSTEM_PROMPT } = require("./llm");
 const { parse, createLimiter, clientIp } = require("./ratelimit");
 const { listModels } = require("./models");
 const { createPicker, parseWeights } = require("./pairs");
@@ -87,19 +87,24 @@ function sendJson(res, status, data) {
 }
 
 async function dreh(res) {
-  // Das Paar kommt aus dem Stapel mit passendem Partner (server/pairs.js).
+  // Die Paare kommen aus dem Stapel mit passendem Partner (server/pairs.js), jedes über eine andere Quelle:
+  // mehrere Versuche in einer Anfrage, danach wählt die Jury (zweite Anfrage) den lustigsten – ohne Jury das Modell selbst.
+  // Nur das gezeigte Paar bleibt gesperrt – die übrigen sind wieder frei.
   // Der Mischmotor liefert die Notlösung, falls das LLM streikt.
-  const pair = picker.next();
-  const local = dreher.spin();
   if (config.apiKey) {
+    const pairs = await picker.takeSet(config.attempts);
+    let winner = -1;
     try {
-      const text = await combine(pair.a, pair.b, config);
-      return sendJson(res, 200, { text, by: "llm" });
+      const best = await combineBest(pairs, config);
+      winner = best.index;
+      return sendJson(res, 200, { text: best.text, by: "llm" });
     } catch (err) {
       console.error("LLM-Fehler, nehme Notlösung:", err.message, err.cause ? `(${err.cause.code || err.cause.message})` : "");
+    } finally {
+      picker.settle(pairs, winner);
     }
   }
-  sendJson(res, 200, { text: local.text, by: "local" });
+  sendJson(res, 200, { text: dreher.spin().text, by: "local" });
 }
 
 // ---------- Testseite ----------
@@ -113,7 +118,11 @@ function readJson(req, limit = 16 * 1024) {
       chunks.push(c);
     });
     req.on("end", () => {
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}")); } catch (e) { reject(e); }
+      try {
+        const data = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("kein JSON-Objekt");
+        resolve(data);
+      } catch (e) { reject(e); }
     });
     req.on("error", reject);
   });
@@ -216,10 +225,10 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Phrasendreher läuft auf Port ${PORT}`);
   console.log(config.apiKey
-    ? `LLM: ${config.settings.model} @ ${config.baseUrl} (Thinking: ${config.settings.thinking ? config.settings.effort : "aus"})`
+    ? `LLM: ${config.settings.model} @ ${config.baseUrl} (Thinking: ${config.settings.thinking ? config.settings.effort : "aus"}, Versuche pro Dreh: ${config.attempts}, Jury: ${config.judge && config.attempts > 1 ? "an" : "aus"})`
     : "Kein LLM_API_KEY gesetzt – es dreht nur der eingebaute Mischmotor.");
   console.log(`Paare: ${Object.entries(picker.weights).map(([k, v]) => `${k} ${v}`).join(", ")}`
-    + (picker.missing ? ` – ${picker.missing} Redewendungen fehlen in server/data/partners.json (scripts/build-partners.js ausführen)` : ""));
+    + (picker.missing ? ` – ${picker.missing} Redewendungen fehlen in server/data/partners.json (make partners ausführen)` : ""));
   const show = (r) => (r ? `${r.limit} pro ${r.windowMs / 1000} s` : "aus");
   console.log(`Ratenbegrenzung: Automat ${show(limits.dreh)}, Testlabor ${show(limits.test)} (Proxy-IP: ${TRUST_PROXY ? "ja" : "nein"})`);
   if (TEST_PAGE) {

@@ -4,8 +4,12 @@
 // Die zweite ist ein Partner, der zur ersten passt – aus einer von vier Quellen:
 //   meaning  ähnliche Bedeutung   (server/data/partners.json, per LLM + Embeddings)
 //   image    ähnliches Bild/Wort  (server/data/partners.json, per Embeddings)
-//   sound    ähnlicher Klang      (hier berechnet: Kölner Phonetik und Reime)
+//   sound    ähnlicher Klang      (server/data/partners.json, Kölner Phonetik und Reime)
 //   grammar  grammatisch kombinierbar (Mischmotor in public/dreher.js)
+// partners.json erzeugt scripts/build-partners.js (make partners).
+//
+// Für mehrere Versuche pro Dreh (nextSet) kommt jedes Paar über eine andere Quelle zustande; reichen die
+// Quellen nicht, ist ein Versuch ein reiner Zufallspartner.
 "use strict";
 
 const fs = require("fs");
@@ -15,82 +19,7 @@ const DATA = path.join(__dirname, "data", "partners.json");
 const DEFAULT_WEIGHTS = { meaning: 50, image: 25, sound: 10, grammar: 15 };
 const SOURCE_LABELS = { meaning: "Bedeutung", image: "Bild", sound: "Klang", grammar: "Grammatik", random: "Zufall" };
 const RECENT = 300;
-
-// ---------- Klang ----------
-const STOP = new Set(("aber alle alles als also auch auf aus bei beim bin bis da dann das dass dein dem den der des die dich dir doch "
-  + "dort du ein eine einem einen einer eines einmal er es etwas für gar geht hat hin ich ihm ihn ihr im in ins ist jede jemand "
-  + "jemandem jemanden kann kein keine keinen man mal mehr mein mich mir mit nach nicht noch nur oder ohne schon sein seine "
-  + "seinen sich sie sind so über um und uns unter vom von vor war was weg wenn wer wie wird wo zu zum zur zwei").split(" "));
-
-// Kölner Phonetik: gleicher Code = ähnlich klingende Konsonanten (Schnippchen ≈ Schnäppchen).
-function koelner(word) {
-  const w = word.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "s").replace(/[^a-z]/g, "");
-  let code = "";
-  for (let i = 0; i < w.length; i++) {
-    const c = w[i], prev = w[i - 1] || "", next = w[i + 1] || "";
-    let d;
-    if ("aeijouy".includes(c)) d = "0";
-    else if (c === "h") d = "";
-    else if (c === "b") d = "1";
-    else if (c === "p") d = next === "h" ? "3" : "1";
-    else if (c === "d" || c === "t") d = "csz".includes(next) ? "8" : "2";
-    else if ("fvw".includes(c)) d = "3";
-    else if ("gkq".includes(c)) d = "4";
-    else if (c === "c") {
-      if (i === 0) d = "ahkloqrux".includes(next) ? "4" : "8";
-      else d = "sz".includes(prev) || !"ahkoqux".includes(next) ? "8" : "4";
-    } else if (c === "x") d = "ckq".includes(prev) ? "8" : "48";
-    else if (c === "l") d = "5";
-    else if (c === "m" || c === "n") d = "6";
-    else if (c === "r") d = "7";
-    else if (c === "s" || c === "z") d = "8";
-    else d = "";
-    code += d;
-  }
-  code = code.replace(/(\d)\1+/g, "$1");
-  return code[0] + code.slice(1).replace(/0/g, "");
-}
-
-// Reim: ab dem letzten betonten Vokal, Endungen wie -e/-en/-er zählen nicht (Rede ↔ Schwede, Sinn ↔ Finn).
-function rhyme(word) {
-  const w = word.toLowerCase().replace(/(e|en|er|el|es|ern|eln|chen)$/, "");
-  const m = w.match(/[aeiouäöüy]+[^aeiouäöüy]*$/);
-  return m && m[0].length >= 2 ? m[0] : null;
-}
-
-function soundIndex(list) {
-  const words = new Map(); // Redewendung → Schlüsselwörter
-  const byCode = new Map(), byRhyme = new Map();
-  const add = (map, key, entry) => { if (!map.has(key)) map.set(key, []); map.get(key).push(entry); };
-  for (const phrase of list) {
-    const keys = phrase.split(/[\s,–-]+/).map((w) => w.replace(/[^A-Za-zÄÖÜäöüß]/g, ""))
-      .filter((w) => w.length >= 4 && !STOP.has(w.toLowerCase()));
-    words.set(phrase, keys);
-    for (const w of keys) {
-      add(byCode, koelner(w), { phrase, word: w.toLowerCase() });
-      const r = rhyme(w);
-      if (r) add(byRhyme, r, { phrase, word: w.toLowerCase() });
-    }
-  }
-  return function soundPartners(phrase) {
-    const out = new Set();
-    for (const w of words.get(phrase) || []) {
-      const lw = w.toLowerCase();
-      const r = rhyme(w);
-      // Nur seltene Klänge – „-ung“ reimt sich auf alles und ist kein Witz.
-      const sameCode = byCode.get(koelner(w)) || [];
-      const sameRhyme = (r && byRhyme.get(r)) || [];
-      if (sameCode.length <= 40) {
-        for (const e of sameCode) if (e.word !== lw) out.add(e.phrase);            // Schnippchen ≈ Schnäppchen
-      }
-      if (sameRhyme.length <= 40) {
-        for (const e of sameRhyme) if (e.word !== lw && e.word[0] !== lw[0]) out.add(e.phrase); // Sinn ↔ Finn
-      }
-    }
-    out.delete(phrase);
-    return [...out];
-  };
-}
+const TRIES = 6; // so viele Karten probiert next(), bis eine einen Partner aus der gewünschten Quelle hat
 
 // ---------- Auswahl ----------
 function parseWeights(spec) {
@@ -106,23 +35,28 @@ function loadPartners(list) {
   let data = null;
   try { data = JSON.parse(fs.readFileSync(DATA, "utf8")); } catch (e) { /* fehlt – dann eben ohne */ }
   const entries = (data && data.entries) || {};
-  const missing = list.filter((p) => !entries[p]).length;
+  const missing = list.filter((p) => !entries[p] || !Array.isArray(entries[p].sound)).length;
   return { entries, missing };
 }
 
 function createPicker(list, dreher, { weights = DEFAULT_WEIGHTS, rnd = Math.random } = {}) {
   const known = new Set(list);
   const { entries, missing } = loadPartners(list);
-  const sound = soundIndex(list);
   const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
 
   let deck = [];
+  const held = new Set(); // Paare aus nextSet, über die noch nicht entschieden ist
+  const waiting = [];     // Drehs, die auf die Rückkehr solcher Paare warten
+  const drawn = new WeakMap(); // Paar → seine Redewendung aus dem Stapel, bis es freigegeben wird
   const recent = [];
   const recentSet = new Set();
   const remember = (key) => {
     recent.push(key);
     recentSet.add(key);
-    if (recent.length > RECENT) recentSet.delete(recent.shift());
+    if (recent.length > RECENT) {
+      const old = recent.shift();
+      if (!recent.includes(old)) recentSet.delete(old);
+    }
   };
 
   function draw() {
@@ -142,32 +76,125 @@ function createPicker(list, dreher, { weights = DEFAULT_WEIGHTS, rnd = Math.rand
     return {
       meaning: clean(e.similar),
       image: clean(e.image),
-      sound: clean(sound(a)),
+      sound: clean(e.sound),
       grammar: clean(dreher.partners(a)),
     };
   }
+
+  const blocked = (a, b) => recentSet.has(a + "\u0000" + b) || recentSet.has(b + "\u0000" + a);
+  const anyPartner = (a) => {
+    const free = list.filter((p) => p !== a && !blocked(a, p));
+    return { source: "random", b: pick(free.length ? free : list.filter((p) => p !== a)) };
+  };
 
   // Quelle nach Gewicht wählen – nur unter denen, die für diese Redewendung überhaupt Partner haben.
   function choose(a) {
     const cands = candidates(a);
     const usable = Object.keys(weights).filter((k) => weights[k] > 0 && cands[k].length);
-    if (!usable.length) return { source: "random", b: pick(list.filter((p) => p !== a)) };
+    if (!usable.length) return anyPartner(a);
     const total = usable.reduce((s, k) => s + weights[k], 0);
     let r = rnd() * total;
     const source = usable.find((k) => (r -= weights[k]) < 0) || usable[usable.length - 1];
     return { source, b: pick(cands[source]) };
   }
 
-  function next() {
-    const a = draw();
-    const { source, b } = choose(a);
+  // Partner aus genau dieser Quelle – null, wenn die Redewendung dort keinen hat.
+  function chooseFrom(a, source) {
+    if (source === "random") return anyPartner(a);
+    const cands = candidates(a)[source];
+    return cands.length ? { source, b: pick(cands) } : null;
+  }
+
+  const putBack = (card) => { if (!deck.includes(card)) deck.splice(Math.floor(rnd() * (deck.length + 1)), 0, card); };
+
+  // want: gewünschte Quelle (für nextSet). Hat die gezogene Redewendung dort keinen Partner, kommt sie zurück
+  // in den Stapel und die nächste ist dran; nach TRIES Karten entscheidet wie sonst das Gewicht.
+  function next(want) {
+    let a = draw();
+    let found = want ? chooseFrom(a, want) : null;
+    // Nur solange noch Karten da sind: ein leerer Stapel würde neu gemischt, bevor alle einmal dran waren.
+    for (let i = 1; want && !found && i < TRIES && deck.length; i++) {
+      const skipped = a;
+      a = draw();
+      putBack(skipped);
+      found = chooseFrom(a, want);
+    }
+    const { source, b } = found || choose(a);
     remember(a + "\u0000" + b);
     // Reihenfolge würfeln, damit die Stapel-Redewendung nicht immer vorn steht.
     const [first, second] = rnd() < 0.5 ? [a, b] : [b, a];
-    return { a: first, b: second, source, label: SOURCE_LABELS[source] };
+    const pair = { a: first, b: second, source, label: SOURCE_LABELS[source] };
+    drawn.set(pair, a);
+    return pair;
   }
 
-  return { next, candidates, missing, weights };
+  // Mehrere Paare für einen Dreh, jedes über eine andere Quelle: zuerst die Quellen mit Gewicht (bei weniger
+  // Paaren als Quellen gewinnt eher die schwerere), dann einmal reiner Zufall, darüber hinaus nach Gewicht.
+  // Die Reihenfolge ist gemischt, damit keine Quelle immer an derselben Stelle steht.
+  // Am Ende eines Durchgangs gibt es nur noch so viele Paare, wie Karten im Stapel sind – sonst würde neu
+  // gemischt, bevor die zurückgelegten Karten der Verlierer dran waren.
+  // Die Paare gelten als offen, bis settle() sagt, welches gezeigt wurde.
+  function nextSet(wanted) {
+    const count = deck.length ? Math.min(wanted, deck.length) : wanted;
+    const open = Object.keys(weights).filter((k) => weights[k] > 0);
+    const ways = [];
+    while (ways.length < count && open.length) {
+      let r = rnd() * open.reduce((s, k) => s + weights[k], 0);
+      const i = Math.max(0, open.findIndex((k) => (r -= weights[k]) < 0));
+      ways.push(open.splice(i, 1)[0]);
+    }
+    if (ways.length < count) ways.push("random");
+    while (ways.length < count) ways.push(undefined);
+    for (let i = ways.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [ways[i], ways[j]] = [ways[j], ways[i]];
+    }
+    const pairs = ways.map((way) => next(way));
+    pairs.forEach((pair) => held.add(pair));
+    return pairs;
+  }
+
+  // Schließt einen Dreh ab: Das Paar an der Stelle winner wurde gezeigt (-1: keines), alle anderen sind wieder frei.
+  function settle(pairs, winner) {
+    pairs.forEach((pair, i) => { if (i !== winner) release(pair); });
+    pairs.forEach((pair) => held.delete(pair));
+    wake();
+  }
+
+  // Wie nextSet, wartet aber, wenn der Stapel leer ist und noch Paare offen sind: Deren Verlierer kommen gleich
+  // zurück und sind in diesem Durchgang noch dran. Ohne das Warten würde bei gleichzeitigen Drehs zu früh neu
+  // gemischt. Prüfen und Ziehen geschehen in einem Zug, damit kein anderer Dreh dazwischenkommt.
+  // wait: längste Wartezeit in Millisekunden, danach geht es auch so weiter.
+  async function takeSet(wanted, wait = 10000) {
+    const until = Date.now() + wait;
+    while (!deck.length && held.size && Date.now() < until) {
+      await new Promise((resolve) => {
+        const timer = setTimeout(resolve, until - Date.now());
+        waiting.push(() => { clearTimeout(timer); resolve(); });
+      });
+    }
+    return nextSet(wanted);
+  }
+  const wake = () => waiting.splice(0).forEach((go) => go());
+
+  // Gibt ein gezogenes, aber nicht gezeigtes Paar wieder frei: Es ist nicht mehr gesperrt, und seine
+  // Stapel-Redewendung kommt zurück in den Stapel (an eine zufällige Stelle).
+  function release(pair) {
+    const card = drawn.get(pair);
+    if (!card) return false; // nicht von hier oder schon freigegeben
+    drawn.delete(pair);
+    const key = card + "\u0000" + (card === pair.a ? pair.b : pair.a);
+    const i = recent.lastIndexOf(key);
+    if (i >= 0) {
+      recent.splice(i, 1);
+      if (!recent.includes(key)) recentSet.delete(key);
+    }
+    putBack(card);
+    if (held.delete(pair)) wake();
+    return true;
+  }
+
+  return { next, nextSet, takeSet, settle, release, candidates, missing, weights };
 }
 
-module.exports = { createPicker, parseWeights, koelner, rhyme, SOURCE_LABELS, DEFAULT_WEIGHTS };
+module.exports = { createPicker, parseWeights, SOURCE_LABELS, DEFAULT_WEIGHTS };

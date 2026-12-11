@@ -14,7 +14,7 @@ Dann <http://localhost:8080> öffnen. Ohne Compose:
 
 ```sh
 docker build -t phrasendreher .
-docker run -p 8080:8080 -e LLM_API_KEY=sk-... -e LLM_MODEL=Qwen3.8-27B-NVFP4 phrasendreher
+docker run -p 8080:8080 -e LLM_API_KEY=sk-... -e LLM_MODEL=DeepSeek-V4.1-Flash-1017 phrasendreher
 ```
 
 Fertige Images baut der Workflow `.github/workflows/docker.yml` nach `ghcr.io/dgrieser/phrasendreher`:
@@ -33,23 +33,25 @@ hinterlegen (*Settings → Secrets and variables → Actions*). Ohne Secret wird
 
 ## Konfiguration (Umgebungsvariablen)
 
-Standardmäßig wird [mittwald AI Hosting](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/qwen3-8-27b-nvfp4)
+Standardmäßig wird [mittwald AI Hosting](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/deepseek-v4-1-flash-1017)
 verwendet (OpenAI-kompatible API). Nötig sind nur API-Key und Modell. Alle übrigen Werte folgen ohne eigene Angabe
 den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.js`).
 
 | Variable | Standard | Bedeutung |
 |---|---|---|
 | `LLM_API_KEY` | – | API-Key (ohne Key dreht nur der eingebaute Mischmotor) |
-| `LLM_MODEL` | `Qwen3.8-27B-NVFP4` | Modellname |
+| `LLM_MODEL` | `DeepSeek-V4.1-Flash-1017` | Modellname |
 | `LLM_BASE_URL` | `https://llm.aihosting.mittwald.de/v1` | Beliebiger OpenAI-kompatibler Endpunkt |
-| `LLM_ENABLE_THINKING` | je nach Modell | Thinking an/aus, sofern das Modell es erlaubt |
-| `LLM_REASONING_EFFORT` | je nach Modell | Denkstufe, z. B. `low`/`medium`/`xhigh` (Qwen3.8) oder `low`/`medium`/`high` (gpt-oss) |
+| `LLM_ENABLE_THINKING` | je nach Modell (DeepSeek V4.1: aus) | Thinking an/aus, sofern das Modell es erlaubt |
+| `LLM_REASONING_EFFORT` | je nach Modell | Denkstufe, z. B. `low`/`high`/`max` (DeepSeek V4.1), `low`/`medium`/`xhigh` (Qwen3.8) oder `low`/`medium`/`high` (gpt-oss) |
 | `LLM_TEMPERATURE` | Empfehlung des Modells | |
 | `LLM_TOP_P` | Empfehlung des Modells | |
 | `LLM_TOP_K` | Empfehlung des Modells | |
 | `LLM_PRESENCE_PENALTY` | Empfehlung des Modells | |
-| `LLM_MAX_TOKENS` | `4096` | inkl. Denk-Tokens |
+| `LLM_MAX_TOKENS` | Empfehlung des Modells, sonst `4096` | inkl. Denk-Tokens |
 | `LLM_TIMEOUT_MS` | `45000` | danach greift die Notlösung |
+| `LLM_ATTEMPTS` | `3` | Versuche pro Dreh (1–9): so viele Paare verdreht das Modell in einer Anfrage, das lustigste Ergebnis gewinnt |
+| `LLM_JUDGE` | `true` | Jury: Eine zweite Anfrage wählt unter den Versuchen den lustigsten (zwei Anfragen pro Dreh, rund eine Sekunde mehr). `false`: Das Modell wählt selbst |
 | `TEST_PAGE` | `true` | Testseite `/test` an/aus |
 | `TEST_USER`, `TEST_PASSWORD` | – | Sind beide gesetzt, verlangt das Testlabor eine Anmeldung (HTTP Basic Auth) |
 | `RATE_LIMIT_SPIN` | `20/min` | Anfragen pro IP an den Automaten (`/api/dreh`); `off` schaltet ab |
@@ -68,20 +70,28 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
    |---|---|---|
    | `meaning` | ähnliche Bedeutung („Nur Bahnhof verstehen“ ↔ „Auf dem Schlauch stehen“) | `server/data/partners.json` |
    | `image` | ähnliches Bild oder Wort („Auf Granit beißen“ ↔ „Ins Gras beißen“) | `server/data/partners.json` |
-   | `sound` | ähnlicher Klang oder Reim („Sinn“ ↔ „Finn“, „Schnippchen“ ↔ „Schnäppchen“) | Kölner Phonetik, beim Start berechnet |
+   | `sound` | ähnlicher Klang oder Reim („Sinn“ ↔ „Finn“, „Schnippchen“ ↔ „Schnäppchen“) | `server/data/partners.json` (Kölner Phonetik, Reime) |
    | `grammar` | gleicher Artikel vor einem Substantiv oder gemeinsames Gelenkwort („in den“, „wie“) | Mischmotor `public/dreher.js` |
 
    Die Quelle wird nach `PAIR_WEIGHTS` gewürfelt – nur unter denen, die für die Redewendung Partner haben.
-   Kürzlich verwendete Paare werden ausgelassen.
-3. Der Server (`server/`) schickt beide an das LLM, das daraus eine neue Redewendung macht
-   (Prompt in `server/llm.js`).
-4. Die Walzen drehen, bis die Antwort da ist. Fällt das LLM aus, nimmt der Server die eigene Mischung des
+   Kürzlich gezeigte Paare werden ausgelassen.
+3. **Drei Versuche, der beste gewinnt:** Für jeden Dreh zieht der Server drei solche Paare (`LLM_ATTEMPTS`) – jedes
+   über eine andere Quelle. Welche drei der vier Quellen zum Zug kommen, entscheidet `PAIR_WEIGHTS`. Ab fünf
+   Versuchen kommt als fünftes Paar ein reiner Zufallspartner dazu. Alle Paare gehen in einer
+   einzigen Anfrage an das LLM. Das verdreht jedes Paar zu einer neuen Redewendung (Prompt in `server/llm.js`,
+   seine Beispiele in `server/data/examples.json`). Die übrigen Paare gelten als nicht verwendet: Sie sind nicht
+   gesperrt, und ihre Redewendung kommt zurück in den Stapel.
+4. **Die Jury wählt:** Eine zweite Anfrage bekommt alle Verdrehungen des Drehs, schreibt zu jeder einen Satz und
+   nennt die lustigste – nur die kommt auf die Walzen (`LLM_JUDGE`, Prompt `JUDGE_PROMPT` in `server/llm.js`).
+   Fällt die Jury aus oder ist sie abgeschaltet, gilt die Wahl, die das Modell beim Verdrehen selbst getroffen hat.
+   Ein Dreh kostet mit Jury zwei Anfragen an das LLM – wichtig, wenn der Endpunkt die Anfragen pro Minute begrenzt.
+5. Die Walzen drehen, bis die Antwort da ist. Fällt das LLM aus, nimmt der Server die eigene Mischung des
    Mischmotors – es kommt also immer etwas heraus.
 
 `server/data/partners.json` enthält zu jeder Redewendung eine Umschreibung ihrer Bedeutung (per LLM, von Hand
-korrigiert) und die jeweils zehn nächsten Nachbarn nach Bedeutung und nach Bild (Embeddings mit
-`Qwen3-Embedding-8B`). Erzeugt wird die Datei mit `scripts/build-partners.js` – nach jeder Änderung an der
-Liste, siehe [`AGENT.md`](AGENT.md).
+korrigiert), die jeweils zehn nächsten Nachbarn nach Bedeutung und nach Bild (Embeddings mit
+`Qwen3-Embedding-8B`) und die Klang-Partner. Erzeugt wird die Datei mit `make partners`
+(`scripts/build-partners.js`) – nach jeder Änderung an der Liste, siehe [`AGENT.md`](AGENT.md).
 
 ## Der Automat in 3D
 
@@ -124,7 +134,8 @@ klingt schon der erste Zug richtig, samt Ratsche.
 
 Unter `/test` lassen sich Prompt und Modell ausprobieren: zwei Redewendungen wählen (oder würfeln),
 den System-Prompt bearbeiten und zusehen, wie das Modell live denkt und antwortet. Die Änderungen am
-Prompt gelten nur für diesen Testlauf – dauerhaft wird er in `server/llm.js` geändert.
+Prompt gelten nur für diesen Testlauf – dauerhaft wird er in `server/llm.js` geändert. Das Testlabor verdreht
+immer ein einzelnes Paar; der Automat nutzt denselben Prompt in der Fassung für mehrere Paare.
 Modell, Profil, Thinking, Denkstufe und Sampling-Parameter sind dort wählbar. Die Modellliste kommt live aus
 `/v1/models` (was der Key darf) und der mittwald-API (Anzeigename, Reifegrad, Token-Faktor, Doku-Link). Wie ein
 Modell sein Denken steuert und welche Einstellungen mittwald empfiehlt, steht in `server/models.js` – die Profile
@@ -143,4 +154,4 @@ mit der Handmischung des Mischmotors statt des LLM –, das Testlabor zeigt die 
 Die Zähler liegen im Speicher und gelten pro Container-Instanz.
 
 Neue Redewendungen: eine Zeile in `public/redewendungen.js` ergänzen und danach die Partnerdaten aktualisieren
-(`LLM_API_KEY=… node scripts/build-partners.js`, Details in [`AGENT.md`](AGENT.md)).
+(`LLM_API_KEY=… make partners`, Details in [`AGENT.md`](AGENT.md)).

@@ -9,17 +9,18 @@ der Liste müssen diese Daten nachgezogen werden:**
 1. Partnerdaten aktualisieren (braucht einen API-Key für mittwald AI Hosting):
 
    ```sh
-   LLM_API_KEY=… node scripts/build-partners.js
+   LLM_API_KEY=… make partners
    ```
 
-   Das Skript erzeugt nur für neue Einträge eine Umschreibung der Bedeutung (`meaning`), übernimmt alle
-   vorhandenen – auch von Hand korrigierte – und berechnet danach die Nachbarn (`similar`, `image`) für die
+   Das ruft `scripts/build-partners.js` auf und prüft danach mit `--check`. Das Skript erzeugt nur für neue
+   Einträge eine Umschreibung der Bedeutung (`meaning`), übernimmt alle vorhandenen – auch von Hand
+   korrigierte – und berechnet danach die Nachbarn (`similar`, `image`) und die Klang-Partner (`sound`) für die
    ganze Liste neu. Entfernte Redewendungen fallen dabei automatisch heraus. Bei einer geänderten Redewendung
    gilt der neue Wortlaut als neuer Eintrag.
 
 2. Die neuen Umschreibungen in `server/data/partners.json` prüfen. Das LLM liegt bei Ironie, Regionalismen
    und seltenen Redewendungen öfter daneben (z. B. „Reibach machen“ = großer Gewinn, nicht Verlust). Falsche
-   Umschreibungen direkt in der Datei korrigieren und das Skript erneut ausführen, damit die Nachbarn zur
+   Umschreibungen direkt in der Datei korrigieren und `make partners` erneut ausführen, damit die Nachbarn zur
    Korrektur passen.
 
 3. Prüfen, dass Liste und Daten zusammenpassen:
@@ -30,8 +31,8 @@ der Liste müssen diese Daten nachgezogen werden:**
 
 4. `public/redewendungen.js` und `server/data/partners.json` gemeinsam committen.
 
-Klang-Partner (Kölner Phonetik, Reime) und grammatische Partner (Mischmotor in `public/dreher.js`) berechnet der
-Server beim Start selbst – dafür ist nichts zu tun.
+Grammatische Partner (Mischmotor in `public/dreher.js`) berechnet der Server beim Start selbst – dafür ist
+nichts zu tun.
 
 `--all` erzeugt alle Umschreibungen neu und **überschreibt dabei alle Handkorrekturen**. Nur verwenden, wenn
 das ausdrücklich gewünscht ist.
@@ -64,7 +65,12 @@ Texturen, Umgebung und Schrift lädt das Skript beim ersten Lauf nach `blender/a
 
 ## Sonst
 
-- Prompt und Beispiele: `server/llm.js` (`SYSTEM_PROMPT`). Beispiele mit beiden Ausgangs-Redewendungen angeben;
-  fehlen diese in der Liste, dort ergänzen (und Schritt 1–4 oben).
-- Modellkatalog (Denksteuerung, empfohlene Einstellungen je Modell): `server/models.js`.
+- Prompt: `server/llm.js` (Vorlage `prompt`, daraus `SYSTEM_PROMPT` für ein Paar und
+  `SYSTEM_PROMPT_MANY` für mehrere Versuche pro Dreh – Änderungen an der Vorlage gelten für beide).
+- Jury: `JUDGE_PROMPT` und `judgeBest` in `server/llm.js` – eine zweite Anfrage wählt unter den Versuchen eines
+  Drehs den lustigsten (`LLM_JUDGE`). Die Form „erst ein Satz je Kandidat, dann die Wahl“ ist gemessen: Ohne die
+  Sätze fällt die Wahl meist auf den zweiten Kandidaten.
+- Beispiele im Prompt: `server/data/examples.json`, je Eintrag beide Ausgangs-Redewendungen (`a`, `b`) und die
+  Verdrehung (`text`). Fehlen die Redewendungen in der Liste, dort ergänzen (und Schritt 1–4 oben).
+- Modellkatalog (Denksteuerung, empfohlene Einstellungen je Modell, Profil des Automaten `automat`): `server/models.js`.
 - Paarauswahl und Gewichte der Quellen: `server/pairs.js`, Umgebungsvariable `PAIR_WEIGHTS`.

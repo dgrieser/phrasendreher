@@ -3,9 +3,11 @@
 //   meaning   kurze Umschreibung der Bedeutung (per LLM, von Hand korrigierbar)
 //   similar   die 10 Redewendungen mit der ähnlichsten Bedeutung (Embeddings der Umschreibungen)
 //   image     die 10 Redewendungen mit dem ähnlichsten Bild/Wortlaut (Embeddings der Redewendung selbst)
-// Klang-Partner braucht es hier nicht – die berechnet der Server selbst (server/pairs.js).
+//   sound     die Redewendungen mit einem ähnlich klingenden Wort (Kölner Phonetik und Reime, ohne API)
+// Grammatische Partner stehen nicht in der Datei – die liefert der Mischmotor (public/dreher.js) zur Laufzeit.
 //
-//   LLM_API_KEY=… node scripts/build-partners.js          nur fehlende Umschreibungen erzeugen, Nachbarn neu berechnen
+//   make partners                                         aktualisieren und prüfen in einem Schritt
+//   LLM_API_KEY=… node scripts/build-partners.js          nur fehlende Umschreibungen erzeugen, Nachbarn und Klang neu berechnen
 //   LLM_API_KEY=… node scripts/build-partners.js --all    alle Umschreibungen neu erzeugen (überschreibt Korrekturen!)
 //   node scripts/build-partners.js --check                prüft ohne API, ob die Datei zur Liste passt
 "use strict";
@@ -14,10 +16,12 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
+const { DEFAULT_MODEL, requestFields } = require(path.join(ROOT, "server", "models.js"));
 const OUT = path.join(ROOT, "server", "data", "partners.json");
 const BASE_URL = (process.env.LLM_BASE_URL || "https://llm.aihosting.mittwald.de/v1").replace(/\/+$/, "");
 const API_KEY = process.env.LLM_API_KEY || "";
-const CHAT_MODEL = process.env.PARTNERS_MODEL || "Qwen3.8-27B-NVFP4";
+// Dasselbe Modell wie der Automat (LLM_MODEL), sofern PARTNERS_MODEL nichts anderes vorgibt.
+const CHAT_MODEL = process.env.PARTNERS_MODEL || process.env.LLM_MODEL || DEFAULT_MODEL;
 const EMBED_MODEL = process.env.PARTNERS_EMBED_MODEL || "Qwen3-Embedding-8B";
 const NEIGHBORS = 10;
 
@@ -36,7 +40,7 @@ function loadExisting() {
 function diff(list, data) {
   const entries = (data && data.entries) || {};
   return {
-    missing: list.filter((p) => !entries[p]),
+    missing: list.filter((p) => !entries[p] || !Array.isArray(entries[p].sound)),
     extra: Object.keys(entries).filter((p) => !list.includes(p)),
   };
 }
@@ -69,9 +73,8 @@ async function describeBatch(batch) {
   const data = await api("/chat/completions", {
     model: CHAT_MODEL,
     messages: [{ role: "system", content: MEANING_PROMPT }, { role: "user", content: batch.map((p, i) => `${i + 1}. ${p}`).join("\n") }],
-    temperature: 0.6,
-    max_tokens: 12000,
-    chat_template_kwargs: { enable_thinking: true, reasoning_effort: "low" },
+    // Denksteuerung in der Form, die das gewählte Modell versteht (server/models.js).
+    ...requestFields({ model: CHAT_MODEL, thinking: true, effort: "low", temperature: 0.6, max_tokens: 12000 }),
   });
   const raw = data.choices[0].message.content || "";
   const json = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
@@ -137,6 +140,82 @@ function neighbors(list, vectors) {
   return out;
 }
 
+// ---------- Klang ----------
+const STOP = new Set(("aber alle alles als also auch auf aus bei beim bin bis da dann das dass dein dem den der des die dich dir doch "
+  + "dort du ein eine einem einen einer eines einmal er es etwas für gar geht hat hin ich ihm ihn ihr im in ins ist jede jemand "
+  + "jemandem jemanden kann kein keine keinen man mal mehr mein mich mir mit nach nicht noch nur oder ohne schon sein seine "
+  + "seinen sich sie sind so über um und uns unter vom von vor war was weg wenn wer wie wird wo zu zum zur zwei").split(" "));
+
+// Kölner Phonetik: gleicher Code = ähnlich klingende Konsonanten (Schnippchen ≈ Schnäppchen).
+function koelner(word) {
+  const w = word.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "s").replace(/[^a-z]/g, "");
+  let code = "";
+  for (let i = 0; i < w.length; i++) {
+    const c = w[i], prev = w[i - 1] || "", next = w[i + 1] || "";
+    let d;
+    if ("aeijouy".includes(c)) d = "0";
+    else if (c === "h") d = "";
+    else if (c === "b") d = "1";
+    else if (c === "p") d = next === "h" ? "3" : "1";
+    else if (c === "d" || c === "t") d = "csz".includes(next) ? "8" : "2";
+    else if ("fvw".includes(c)) d = "3";
+    else if ("gkq".includes(c)) d = "4";
+    else if (c === "c") {
+      if (i === 0) d = "ahkloqrux".includes(next) ? "4" : "8";
+      else d = "sz".includes(prev) || !"ahkoqux".includes(next) ? "8" : "4";
+    } else if (c === "x") d = "ckq".includes(prev) ? "8" : "48";
+    else if (c === "l") d = "5";
+    else if (c === "m" || c === "n") d = "6";
+    else if (c === "r") d = "7";
+    else if (c === "s" || c === "z") d = "8";
+    else d = "";
+    code += d;
+  }
+  code = code.replace(/(\d)\1+/g, "$1");
+  return code[0] + code.slice(1).replace(/0/g, "");
+}
+
+// Reim: ab dem letzten betonten Vokal, Endungen wie -e/-en/-er zählen nicht (Rede ↔ Schwede, Sinn ↔ Finn).
+function rhyme(word) {
+  const w = word.toLowerCase().replace(/(e|en|er|el|es|ern|eln|chen)$/, "");
+  const m = w.match(/[aeiouäöüy]+[^aeiouäöüy]*$/);
+  return m && m[0].length >= 2 ? m[0] : null;
+}
+
+function soundIndex(list) {
+  const words = new Map(); // Redewendung → Schlüsselwörter
+  const byCode = new Map(), byRhyme = new Map();
+  const add = (map, key, entry) => { if (!map.has(key)) map.set(key, []); map.get(key).push(entry); };
+  for (const phrase of list) {
+    const keys = phrase.split(/[\s,–-]+/).map((w) => w.replace(/[^A-Za-zÄÖÜäöüß]/g, ""))
+      .filter((w) => w.length >= 4 && !STOP.has(w.toLowerCase()));
+    words.set(phrase, keys);
+    for (const w of keys) {
+      add(byCode, koelner(w), { phrase, word: w.toLowerCase() });
+      const r = rhyme(w);
+      if (r) add(byRhyme, r, { phrase, word: w.toLowerCase() });
+    }
+  }
+  return function soundPartners(phrase) {
+    const out = new Set();
+    for (const w of words.get(phrase) || []) {
+      const lw = w.toLowerCase();
+      const r = rhyme(w);
+      // Nur seltene Klänge – „-ung“ reimt sich auf alles und ist kein Witz.
+      const sameCode = byCode.get(koelner(w)) || [];
+      const sameRhyme = (r && byRhyme.get(r)) || [];
+      if (sameCode.length <= 40) {
+        for (const e of sameCode) if (e.word !== lw) out.add(e.phrase);            // Schnippchen ≈ Schnäppchen
+      }
+      if (sameRhyme.length <= 40) {
+        for (const e of sameRhyme) if (e.word !== lw && e.word[0] !== lw[0]) out.add(e.phrase); // Sinn ↔ Finn
+      }
+    }
+    out.delete(phrase);
+    return [...out];
+  };
+}
+
 // ---------- Ablauf ----------
 async function main() {
   const list = loadList();
@@ -149,7 +228,7 @@ async function main() {
     console.error(`partners.json ist veraltet – fehlend: ${missing.length}, überzählig: ${extra.length}`);
     if (missing.length) console.error("  fehlend: " + missing.slice(0, 20).join(" | "));
     if (extra.length) console.error("  überzählig: " + extra.slice(0, 20).join(" | "));
-    console.error("Bitte ausführen: LLM_API_KEY=… node scripts/build-partners.js");
+    console.error("Bitte ausführen: make partners");
     process.exit(1);
   }
   if (!API_KEY) { console.error("LLM_API_KEY fehlt."); process.exit(1); }
@@ -169,9 +248,13 @@ async function main() {
   const similar = neighbors(list, await embed(list.map((p) => instruct + p + " – " + (meanings[p] || "")), "Bedeutung"));
   const image = neighbors(list, await embed(list, "Bild"));
 
+  const sound = soundIndex(list);
+
   const entries = {};
-  for (const p of list) entries[p] = { meaning: meanings[p] || "", similar: similar[p], image: image[p] };
-  const data = { generated: new Date().toISOString(), models: { meaning: CHAT_MODEL, embeddings: EMBED_MODEL }, entries };
+  for (const p of list) entries[p] = { meaning: meanings[p] || "", similar: similar[p], image: image[p], sound: sound(p) };
+  // Ohne neue Umschreibungen bleibt das Modell stehen, von dem die vorhandenen stammen.
+  const meaningModel = todo.length ? CHAT_MODEL : (existing && existing.models && existing.models.meaning) || CHAT_MODEL;
+  const data = { generated: new Date().toISOString(), models: { meaning: meaningModel, embeddings: EMBED_MODEL }, entries };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + "\n");
   console.log(`Geschrieben: ${path.relative(ROOT, OUT)}`);
