@@ -88,7 +88,8 @@ function sendJson(res, status, data) {
 
 async function dreh(res) {
   // Die Paare kommen aus dem Stapel mit passendem Partner (server/pairs.js), jedes über eine andere Quelle:
-  // mehrere Versuche in einer Anfrage, das Modell wählt den lustigsten. Nur das gezeigte Paar bleibt gesperrt – die übrigen sind wieder frei.
+  // mehrere Versuche in einer Anfrage, danach wählt die Jury (zweite Anfrage) den lustigsten – ohne Jury das Modell selbst.
+  // Nur das gezeigte Paar bleibt gesperrt – die übrigen sind wieder frei.
   // Der Mischmotor liefert die Notlösung, falls das LLM streikt.
   if (config.apiKey) {
     const pairs = await picker.takeSet(config.attempts);
@@ -224,7 +225,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Phrasendreher läuft auf Port ${PORT}`);
   console.log(config.apiKey
-    ? `LLM: ${config.settings.model} @ ${config.baseUrl} (Thinking: ${config.settings.thinking ? config.settings.effort : "aus"}, Versuche pro Dreh: ${config.attempts})`
+    ? `LLM: ${config.settings.model} @ ${config.baseUrl} (Thinking: ${config.settings.thinking ? config.settings.effort : "aus"}, Versuche pro Dreh: ${config.attempts}, Jury: ${config.judge && config.attempts > 1 ? "an" : "aus"})`
     : "Kein LLM_API_KEY gesetzt – es dreht nur der eingebaute Mischmotor.");
   console.log(`Paare: ${Object.entries(picker.weights).map(([k, v]) => `${k} ${v}`).join(", ")}`
     + (picker.missing ? ` – ${picker.missing} Redewendungen fehlen in server/data/partners.json (make partners ausführen)` : ""));

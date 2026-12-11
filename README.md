@@ -51,6 +51,7 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
 | `LLM_MAX_TOKENS` | Empfehlung des Modells, sonst `4096` | inkl. Denk-Tokens |
 | `LLM_TIMEOUT_MS` | `45000` | danach greift die Notlösung |
 | `LLM_ATTEMPTS` | `3` | Versuche pro Dreh (1–9): so viele Paare verdreht das Modell in einer Anfrage, das lustigste Ergebnis gewinnt |
+| `LLM_JUDGE` | `true` | Jury: Eine zweite Anfrage wählt unter den Versuchen den lustigsten (zwei Anfragen pro Dreh, rund eine Sekunde mehr). `false`: Das Modell wählt selbst |
 | `TEST_PAGE` | `true` | Testseite `/test` an/aus |
 | `TEST_USER`, `TEST_PASSWORD` | – | Sind beide gesetzt, verlangt das Testlabor eine Anmeldung (HTTP Basic Auth) |
 | `RATE_LIMIT_SPIN` | `20/min` | Anfragen pro IP an den Automaten (`/api/dreh`); `off` schaltet ab |
@@ -77,11 +78,14 @@ den mittwald-Empfehlungen für das gewählte Modell (Katalog in `server/models.j
 3. **Drei Versuche, der beste gewinnt:** Für jeden Dreh zieht der Server drei solche Paare (`LLM_ATTEMPTS`) – jedes
    über eine andere Quelle. Welche drei der vier Quellen zum Zug kommen, entscheidet `PAIR_WEIGHTS`. Ab fünf
    Versuchen kommt als fünftes Paar ein reiner Zufallspartner dazu. Alle Paare gehen in einer
-   einzigen Anfrage an das LLM. Das verdreht jedes Paar zu einer neuen Redewendung und nennt
-   die lustigste – nur die kommt auf die Walzen (Prompt in `server/llm.js`, seine Beispiele in
-   `server/data/examples.json`). Die übrigen Paare gelten als nicht verwendet: Sie sind nicht gesperrt, und ihre
-   Redewendung kommt zurück in den Stapel.
-4. Die Walzen drehen, bis die Antwort da ist. Fällt das LLM aus, nimmt der Server die eigene Mischung des
+   einzigen Anfrage an das LLM. Das verdreht jedes Paar zu einer neuen Redewendung (Prompt in `server/llm.js`,
+   seine Beispiele in `server/data/examples.json`). Die übrigen Paare gelten als nicht verwendet: Sie sind nicht
+   gesperrt, und ihre Redewendung kommt zurück in den Stapel.
+4. **Die Jury wählt:** Eine zweite Anfrage bekommt alle Verdrehungen des Drehs, schreibt zu jeder einen Satz und
+   nennt die lustigste – nur die kommt auf die Walzen (`LLM_JUDGE`, Prompt `JUDGE_PROMPT` in `server/llm.js`).
+   Fällt die Jury aus oder ist sie abgeschaltet, gilt die Wahl, die das Modell beim Verdrehen selbst getroffen hat.
+   Ein Dreh kostet mit Jury zwei Anfragen an das LLM – wichtig, wenn der Endpunkt die Anfragen pro Minute begrenzt.
+5. Die Walzen drehen, bis die Antwort da ist. Fällt das LLM aus, nimmt der Server die eigene Mischung des
    Mischmotors – es kommt also immer etwas heraus.
 
 `server/data/partners.json` enthält zu jeder Redewendung eine Umschreibung ihrer Bedeutung (per LLM, von Hand

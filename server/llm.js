@@ -22,6 +22,8 @@ function loadConfig() {
     timeoutMs: num(env.LLM_TIMEOUT_MS, 45000),
     // Versuche pro Dreh: so viele Paare verdreht das Modell in einer Anfrage, das lustigste Ergebnis gewinnt.
     attempts: Number.isFinite(attempts) ? Math.min(9, Math.max(1, attempts)) : 3,
+    // Jury: Eine zweite Anfrage wählt unter den Versuchen eines Drehs die lustigste Verdrehung aus.
+    judge: bool(env.LLM_JUDGE, true),
     settings: {
       model,
       thinking,
@@ -119,10 +121,12 @@ async function combine(a, b, cfg = loadConfig()) {
 // ---------- Mehrere Versuche, der beste gewinnt ----------
 // Verdreht mehrere Paare in EINER Anfrage: Das Modell schreibt zu jedem Paar eine Verdrehung und nennt die
 // lustigste. Eine Anfrage statt mehrerer, weil der Endpunkt die Anfragen pro Minute begrenzt.
-// Liefert { index, text } des Siegers; index zeigt in pairs. Nennt das Modell keinen (gültigen) Sieger,
-// gewinnt die erste lesbare Verdrehung. Wirft, wenn keine lesbar ist.
+// Mit Jury (cfg.judge) entscheidet danach eine zweite Anfrage, welche Verdrehung gewinnt; die Wahl des
+// Modells gilt dann nur noch, wenn die Jury ausfällt oder keinen Sieger nennt.
+// Liefert { index, text, judged } des Siegers; index zeigt in pairs, judged sagt, ob die Jury gewählt hat.
+// Nennt auch das Modell keinen (gültigen) Sieger, gewinnt die erste lesbare Verdrehung. Wirft, wenn keine lesbar ist.
 async function combineBest(pairs, cfg = loadConfig()) {
-  if (pairs.length === 1) return { index: 0, text: await combine(pairs[0].a, pairs[0].b, cfg) };
+  if (pairs.length === 1) return { index: 0, text: await combine(pairs[0].a, pairs[0].b, cfg), judged: false };
   if (!cfg.apiKey) throw new Error("LLM_API_KEY fehlt");
   const body = {
     model: cfg.settings.model,
@@ -137,9 +141,57 @@ async function combineBest(pairs, cfg = loadConfig()) {
   const data = await res.json();
   const choice = data.choices && data.choices[0];
   const { texts, best } = parseMany((choice && choice.message && choice.message.content) || "", pairs.length);
-  const index = texts[best] ? best : texts.findIndex(Boolean);
+  let index = texts[best] ? best : texts.findIndex(Boolean);
   if (index < 0) throw new Error(`Leere LLM-Antwort (finish_reason: ${choice && choice.finish_reason})`);
-  return { index, text: texts[index] };
+  let judged = false;
+  const candidates = texts.map((text, i) => ({ a: pairs[i].a, b: pairs[i].b, text, i })).filter((c) => c.text);
+  if (cfg.judge && candidates.length > 1) {
+    try {
+      const pick = await judgeBest(candidates, cfg);
+      if (pick >= 0) { index = candidates[pick].i; judged = true; }
+    } catch (err) {
+      console.error("Jury-Fehler, es gilt die Wahl des Modells:", err.message);
+    }
+  }
+  return { index, text: texts[index], judged };
+}
+
+// ---------- Jury ----------
+// Wählt unter fertigen Verdrehungen die lustigste. Im Vergleich mit Bewertungen von Menschen schnitt diese
+// Form am besten ab: erst zu jedem Kandidaten ein Satz, dann die Wahl. Die Wahl ohne Begründung fällt meist
+// auf den zweiten Kandidaten, egal welcher es ist; mehrere Rollen, andere Modelle oder Noten halfen nicht.
+const JUDGE_PROMPT = `Du bist die Jury für verdrehte Redewendungen. Du bekommst mehrere nummerierte Kandidaten. Jeder zeigt zwei deutsche Redewendungen und die daraus verdrehte neue Redewendung.
+
+Es geht darum, über welchen Kandidaten Menschen am ehesten laut lachen. Schreibe zu jedem Kandidaten einen kurzen Satz, was daran lustig oder schwach ist. Schreibe danach in eine letzte Zeile: Beste: Nummer`;
+const JUDGE_TIMEOUT_MS = 15000;
+
+// candidates: [{ a, b, text }]. Liefert den Index des Siegers oder -1, wenn die Antwort keinen gültigen nennt.
+// Die Jury urteilt ohne Thinking und ohne Zufall, unabhängig von den Einstellungen für das Verdrehen.
+async function judgeBest(candidates, cfg = loadConfig()) {
+  if (!cfg.apiKey) throw new Error("LLM_API_KEY fehlt");
+  const settings = { model: cfg.settings.model, thinking: false, effort: "low", temperature: 0, max_tokens: 1024 };
+  const body = {
+    model: settings.model,
+    messages: [
+      { role: "system", content: JUDGE_PROMPT },
+      { role: "user", content: candidates.map((c, i) => `${i + 1}. ${userMessage(c.a, c.b)} ${c.text}`).join("\n") },
+    ],
+    ...requestFields(settings),
+  };
+  const res = await request(body, cfg, AbortSignal.timeout(Math.min(cfg.timeoutMs, JUDGE_TIMEOUT_MS)));
+  if (!res.ok) throw new Error(`LLM antwortet mit HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const data = await res.json();
+  const choice = data.choices && data.choices[0];
+  return parseBest((choice && choice.message && choice.message.content) || "", candidates.length);
+}
+
+// Liest die Zeile „Beste: Nummer“: Index des Siegers, -1 wenn sie fehlt oder die Nummer nicht passt.
+// Steht die Zeile mehrfach da, gilt die letzte.
+function parseBest(content, count) {
+  const answer = String(content).replace(/<think>[\s\S]*?<\/think>/g, "");
+  const all = [...answer.matchAll(/^[ \t*]*Beste[ \t*]*:\D*?(\d+)/gim)];
+  const best = all.length ? Number(all[all.length - 1][1]) - 1 : -1;
+  return best >= 0 && best < count ? best : -1;
 }
 
 // Liest die Antwort auf SYSTEM_PROMPT_MANY: texts[i] ist die Verdrehung zu Paar i ("" wenn sie fehlt),
@@ -150,8 +202,7 @@ function parseMany(content, count) {
     const m = answer.match(new RegExp(`^[ \\t]*${i + 1}[.):][ \\t]*(.+)$`, "m"));
     return m ? clean(m[1]) : "";
   });
-  const m = answer.match(/^[ \t*]*Beste[ \t*]*:\D*(\d+)/im);
-  return { texts, best: m ? Number(m[1]) - 1 : -1 };
+  return { texts, best: parseBest(answer, count) };
 }
 
 // Wie combine(), aber gestreamt: meldet Denk- und Antwort-Häppchen einzeln über onEvent.
@@ -190,4 +241,4 @@ async function combineStream(a, b, { system, signal, settings } = {}, onEvent, c
   return { raw: content, text: clean(content), finish, usage };
 }
 
-module.exports = { loadConfig, combine, combineBest, parseMany, combineStream, clean, userMessage, SYSTEM_PROMPT, SYSTEM_PROMPT_MANY };
+module.exports = { loadConfig, combine, combineBest, judgeBest, parseMany, parseBest, combineStream, clean, userMessage, SYSTEM_PROMPT, SYSTEM_PROMPT_MANY, JUDGE_PROMPT };

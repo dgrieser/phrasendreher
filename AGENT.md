@@ -67,6 +67,9 @@ Texturen, Umgebung und Schrift lädt das Skript beim ersten Lauf nach `blender/a
 
 - Prompt: `server/llm.js` (Vorlage `prompt`, daraus `SYSTEM_PROMPT` für ein Paar und
   `SYSTEM_PROMPT_MANY` für mehrere Versuche pro Dreh – Änderungen an der Vorlage gelten für beide).
+- Jury: `JUDGE_PROMPT` und `judgeBest` in `server/llm.js` – eine zweite Anfrage wählt unter den Versuchen eines
+  Drehs den lustigsten (`LLM_JUDGE`). Die Form „erst ein Satz je Kandidat, dann die Wahl“ ist gemessen: Ohne die
+  Sätze fällt die Wahl meist auf den zweiten Kandidaten.
 - Beispiele im Prompt: `server/data/examples.json`, je Eintrag beide Ausgangs-Redewendungen (`a`, `b`) und die
   Verdrehung (`text`). Fehlen die Redewendungen in der Liste, dort ergänzen (und Schritt 1–4 oben).
 - Modellkatalog (Denksteuerung, empfohlene Einstellungen je Modell, Profil des Automaten `automat`): `server/models.js`.
